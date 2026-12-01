@@ -27,6 +27,8 @@ func _ready() -> void:
 	dv.base_font = digits
 	dv.variation_transform = Transform2D(Vector2(1.28, 0), Vector2(0, 1.28), Vector2.ZERO)
 	font.fallbacks = [dv]
+	# semua tombol (di mana pun) memakai animasi tekan yang sama
+	get_tree().node_added.connect(_on_node_added)
 	var j: JSON = load("res://assets/ui/tata_letak.json") as JSON
 	if j != null:
 		layout = j.data as Dictionary
@@ -209,10 +211,7 @@ func menu_button(text: String, w: float, long: bool = true, fs: int = 0) -> Text
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	b.add_child(l)
-	b.button_down.connect(func() -> void:
-		b.scale = Vector2(0.95, 0.95)
-		sfx("klik"))
-	b.button_up.connect(func() -> void: b.scale = Vector2.ONE)
+	b.button_down.connect(func() -> void: sfx("klik"))
 	return b
 
 
@@ -255,10 +254,7 @@ func icon_button(path: String, w: float) -> TextureButton:
 	b.size = Vector2(w, w * ts.y / ts.x)
 	b.custom_minimum_size = b.size
 	b.pivot_offset = b.size / 2.0
-	b.button_down.connect(func() -> void:
-		b.scale = Vector2(0.92, 0.92)
-		sfx("klik"))
-	b.button_up.connect(func() -> void: b.scale = Vector2.ONE)
+	b.button_down.connect(func() -> void: sfx("klik"))
 	return b
 
 
@@ -372,3 +368,40 @@ func version_label() -> Label:
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	l.modulate.a = 0.8
 	return l
+
+
+# ---------------- animasi tekan yang seragam untuk semua tombol ----------------
+func _on_node_added(n: Node) -> void:
+	if n is BaseButton and not n.has_meta("press_anim"):
+		var b: BaseButton = n as BaseButton
+		b.set_meta("press_anim", true)
+		b.button_down.connect(_press_down.bind(b))
+		b.button_up.connect(_press_up.bind(b))
+
+
+func _press_tween(b: BaseButton) -> Tween:
+	if b.has_meta("press_tw"):
+		var old: Tween = b.get_meta("press_tw") as Tween
+		if old != null and old.is_valid():
+			old.kill()
+	b.pivot_offset = b.size / 2.0
+	var tw: Tween = b.create_tween()
+	b.set_meta("press_tw", tw)
+	return tw
+
+
+## Ditekan: mengecil sedikit.
+func _press_down(b: BaseButton) -> void:
+	if not is_instance_valid(b) or not b.is_inside_tree():
+		return
+	var tw: Tween = _press_tween(b)
+	tw.tween_property(b, "scale", Vector2(0.9, 0.9), 0.06).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+
+
+## Dilepas: memantul sedikit lalu kembali ke ukuran normal.
+func _press_up(b: BaseButton) -> void:
+	if not is_instance_valid(b) or not b.is_inside_tree():
+		return
+	var tw: Tween = _press_tween(b)
+	tw.tween_property(b, "scale", Vector2(1.06, 1.06), 0.08).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tw.tween_property(b, "scale", Vector2.ONE, 0.1).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)

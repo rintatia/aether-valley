@@ -100,10 +100,8 @@ func _choose(g: String) -> void:
 		if k == g:
 			tw.tween_property(c, "modulate", Color.WHITE, 0.15)
 			tw.tween_property(c, "position:y", bp.y - 4.0, 0.15).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-			tw.tween_property(c, "scale", Vector2(1.02, 1.02), 0.15).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 		else:
 			tw.tween_property(c, "position:y", bp.y, 0.2).set_trans(Tween.TRANS_SINE)
-			tw.tween_property(c, "scale", Vector2.ONE, 0.2)
 			tw.tween_property(c, "modulate", Color(0.8, 0.8, 0.8), 0.2)
 	hint.text = ""
 
