@@ -739,7 +739,7 @@ func _selftest() -> void:
 	Game.coins = 1234
 	hud.call("_refresh_status", true)
 	_check((cc[2] as Label).text == "" and (cc[3] as Label).text == "1" and (cc[6] as Label).text == "4", "angka rata kanan di kotak koin")
-	_check(UIKit.font.fallbacks.size() == 1 and UIKit.font.has_char(65), "font Gome Pixel (angka dari font cadangan)")
+	_check(UIKit.font.resource_path.ends_with("PixelArt.ttf") and UIKit.font.has_char(65) and UIKit.font.has_char(48), "semua teks memakai font pixelart (huruf & angka)")
 	# level & EXP
 	Game.level = 1
 	Game.xp = 0

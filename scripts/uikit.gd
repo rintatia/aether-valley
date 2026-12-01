@@ -1,5 +1,5 @@
 extends Node
-## Autoload "UIKit": tema, font pixel (Jersey 15, OFL — tebal & jelas), kotak/tombol bergaya piksel, tata letak aset UI.
+## Autoload "UIKit": tema, font pixel ("pixelart"), kotak/tombol bergaya piksel, tata letak aset UI.
 ## Semua gambar UI = pixel art asli (grid kecil) yang ditampilkan NEAREST -> tajam.
 
 var font: FontFile
@@ -15,18 +15,11 @@ const CREAM: Color = Color("#F8F1EA")
 
 
 func _ready() -> void:
-	# huruf: Gome Pixel (lisensi pribadi). Versi demo ini tidak punya angka -> angka 0-9 dihapus dari font
-	# dan diambil dari Jersey 15 (OFL) sebagai cadangan, sedikit diperbesar agar setinggi huruf Gome.
-	font = load("res://assets/font/GomePixel.otf") as FontFile
-	var digits: FontFile = load("res://assets/font/Jersey15.ttf") as FontFile
-	for f: FontFile in [font, digits]:
-		f.antialiasing = TextServer.FONT_ANTIALIASING_NONE
-		f.hinting = TextServer.HINTING_NONE
-		f.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
-	var dv: FontVariation = FontVariation.new()
-	dv.base_font = digits
-	dv.variation_transform = Transform2D(Vector2(1.28, 0), Vector2(0, 1.28), Vector2.ZERO)
-	font.fallbacks = [dv]
+	# huruf: "pixelart" (Lepusculus, FontStruct Non-Commercial License) untuk semua teks
+	font = load("res://assets/font/PixelArt.ttf") as FontFile
+	font.antialiasing = TextServer.FONT_ANTIALIASING_NONE
+	font.hinting = TextServer.HINTING_NONE
+	font.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
 	# semua tombol (di mana pun) memakai animasi tekan yang sama
 	get_tree().node_added.connect(_on_node_added)
 	var j: JSON = load("res://assets/ui/tata_letak.json") as JSON
