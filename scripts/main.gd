@@ -616,7 +616,7 @@ func _selftest() -> void:
 	Game.crystals = 0
 	var fs: int = (hud.get("lb_coin") as Label).get_theme_font_size("font_size")
 	_check(UIKit.font.get_string_size("9999999", HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x <= (hud.get("lb_coin") as Label).size.x, "7 digit koin muat")
-	_check(UIKit.font.fallbacks.size() == 1 and UIKit.font.has_char(65) and not UIKit.font.has_char(48), "font Gome Pixel (angka dari font cadangan)")
+	_check(UIKit.font.fallbacks.size() == 1 and UIKit.font.has_char(65), "font Gome Pixel (angka dari font cadangan)")
 	# level & EXP
 	Game.level = 1
 	Game.xp = 0

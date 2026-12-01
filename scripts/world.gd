@@ -796,7 +796,7 @@ func cycle_zoom() -> String:
 	for i: int in range(lv.size()):
 		if absf(lv[i] - zoom_now) < absf(lv[cur] - zoom_now):
 			cur = i
-	var nxt: int = [2, 0, 1][cur]   # Out->Normal, Normal->In, In->Out
+	var nxt: int = [1, 2, 0][cur]   # Out->Normal, Normal->In, In->Out
 	_tween_zoom(lv[nxt])
 	return ZOOM_NAMES[nxt]
 
