@@ -176,8 +176,6 @@ func _mode_page() -> void:
 		_choose_gender())
 	root.add_child(back)
 	root.add_child(ok)
-	if Game.MODES.has(Game.mode):
-		select.call(Game.mode)
 
 
 func _clear() -> void:
@@ -297,7 +295,6 @@ func _screenshots() -> void:
 	Game.delete_save()
 	_title()
 	await _shot(pre + "01_judul.png")
-	Game.mode = "Hard"
 	_mode_page()
 	await _shot(pre + "02_mode.png")
 	Game.mode = "Normal"
