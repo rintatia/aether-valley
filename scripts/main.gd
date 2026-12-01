@@ -110,35 +110,74 @@ func _confirm_new(root: Control) -> void:
 	inner.add_child(no)
 
 
-## 2. Pilih mode: Easy .. Extreme (kelipatan kesulitan).
+## 2. Pilih mode: Easy .. Extreme. Ketuk satu mode lalu Confirm.
 func _mode_page() -> void:
 	var root: Control = _root_layer()
 	var vs: Vector2 = root.get_viewport_rect().size
 	root.add_child(UIKit.menu_bg(vs))
+	var bw: float = 320.0
+	var bh: float = bw * 275.0 / 1326.0
+	var gap: float = 6.0
+	var total: float = 56.0 + 12.0 + Game.MODES.size() * (bh + gap) - gap + 10.0 + 26.0 + 20.0 + 64.0
+	var y: float = maxf(10.0, (vs.y - total) / 2.0)
 	var t: Label = UIKit.pixel_label("Select Mode", 44, Color("#FFD65A"), 8, Color("#43251D"))
-	t.position = Vector2(0, vs.y * 0.035)
+	t.position = Vector2(0, y)
 	t.size = Vector2(vs.x, 56)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	root.add_child(t)
-	var bw: float = 320.0
-	var y: float = t.position.y + 66.0
-	for m: String in Game.MODES:
-		var b: TextureButton = UIKit.menu_button("%s  x%d" % [m, int(Game.MODE_MULT[m])], bw)
-		b.position = Vector2((vs.x - b.size.x) / 2.0, y)
-		y += b.size.y + 6.0
-		b.pressed.connect(func() -> void:
-			Game.mode = m
-			_choose_gender())
-		root.add_child(b)
+	y += 56.0 + 12.0
+	var btns: Dictionary = {}
+	var pick: Dictionary = {"m": ""}
 	var info: Label = UIKit.pixel_label("Harder modes: crops & animals grow slower, harvests are smaller", 18, UIKit.CREAM, 5, Color("#1E3F2B"))
-	info.position = Vector2(0, y + 2.0)
+	var select: Callable = func(m: String) -> void:
+		pick["m"] = m
+		for k: String in btns.keys():
+			var bb: TextureButton = btns[k] as TextureButton
+			var on: bool = k == m
+			bb.modulate = Color.WHITE if on else Color(0.78, 0.78, 0.78)
+			(bb.get_node("Pilih") as Control).visible = on
+		info.text = "Harder modes: crops & animals grow slower, harvests are smaller"
+	for m: String in Game.MODES:
+		var b: TextureButton = UIKit.menu_button(m, bw)
+		b.position = Vector2((vs.x - b.size.x) / 2.0, y)
+		y += bh + gap
+		# garis kuning tipis saat dipilih
+		var gl: Panel = Panel.new()
+		gl.name = "Pilih"
+		var sb: StyleBoxFlat = StyleBoxFlat.new()
+		sb.bg_color = Color(0, 0, 0, 0)
+		sb.border_color = Color("#FFD65A")
+		sb.set_border_width_all(3)
+		sb.set_corner_radius_all(12)
+		gl.add_theme_stylebox_override("panel", sb)
+		UIKit.place(gl, b.size, [0.0, 0.17, 1.0, 1.0])
+		gl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		gl.visible = false
+		b.add_child(gl)
+		b.pressed.connect(func() -> void: select.call(m))
+		btns[m] = b
+		root.add_child(b)
+	y += 10.0 - gap
+	info.position = Vector2(0, y)
 	info.size = Vector2(vs.x, 26)
 	info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	root.add_child(info)
-	var back: TextureButton = UIKit.menu_button("Back", 150.0, false)
-	back.position = Vector2(24.0, vs.y - back.size.y - 18.0)
+	y += 26.0 + 20.0
+	var back: TextureButton = UIKit.menu_button("Back", 170.0, false)
+	var ok: TextureButton = UIKit.menu_button("Confirm", 170.0, false)
+	back.position = Vector2(vs.x / 2.0 - back.size.x - 20.0, y)
+	ok.position = Vector2(vs.x / 2.0 + 20.0, y)
 	back.pressed.connect(_title)
+	ok.pressed.connect(func() -> void:
+		if str(pick["m"]) == "":
+			info.text = "Choose a mode first"
+			return
+		Game.mode = str(pick["m"])
+		_choose_gender())
 	root.add_child(back)
+	root.add_child(ok)
+	if Game.MODES.has(Game.mode):
+		select.call(Game.mode)
 
 
 func _clear() -> void:
@@ -258,6 +297,7 @@ func _screenshots() -> void:
 	Game.delete_save()
 	_title()
 	await _shot(pre + "01_judul.png")
+	Game.mode = "Hard"
 	_mode_page()
 	await _shot(pre + "02_mode.png")
 	Game.mode = "Normal"
