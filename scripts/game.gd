@@ -47,6 +47,20 @@ var raining: bool = false
 # uang & tas
 const START_COINS: int = 1000000
 const START_CRYSTALS: int = 10000
+const MAX_COINS: int = 9999999
+const MAX_CRYSTALS: int = 99999
+## Mode kesulitan: waktu tumbuh/dewasa dikali, jumlah hasil dibagi dengan angka ini.
+const MODES: Array[String] = ["Easy", "Normal", "Hard", "Very Hard", "Extreme"]
+const MODE_MULT: Dictionary = {"Easy": 1, "Normal": 2, "Hard": 4, "Very Hard": 6, "Extreme": 8}
+var mode: String = "Normal"
+# level pemain: EXP dari semua aktivitas kecuali berjalan & tidur
+var level: int = 1
+var xp: int = 0
+signal leveled(lv: int)
+# pesan yang menunggu ditampilkan HUD (tanaman mati, ternak mati, pingsan ...)
+var notices: Array[String] = []
+var starter_house: bool = false
+var return_pos: Vector2 = Vector2(-1, -1)   # posisi pintu bangunan di Farm saat masuk interior
 var coins: int = START_COINS
 var crystals: int = START_CRYSTALS
 var bag: Array = []                       # BAG_PAGES * BAG_PER_PAGE slot: {} atau {"id":..,"n":..}
@@ -95,6 +109,9 @@ func _load_katalog() -> void:
 	resep = katalog["resep"] as Array
 	for k: String in (katalog["items"] as Dictionary).keys():
 		ITEMS[k] = (katalog["items"] as Dictionary)[k]
+	# pakan ternak
+	ITEMS["hay"] = {"nama": "Hay", "kategori": "Animals", "ikon": "res://assets/katalog/hay_roll.png", "harga": 30, "kristal": 0,
+		"tumpuk": 999, "desk": "Animal feed. Hold it and tap an animal once a day (Wheat works too)."}
 
 
 func new_game() -> void:
@@ -113,8 +130,56 @@ func new_game() -> void:
 	minute = START_MINUTE
 	coins = START_COINS
 	crystals = START_CRYSTALS
+	level = 1
+	xp = 0
+	notices = []
+	starter_house = false
+	return_pos = Vector2(-1, -1)
 	_roll_weather()
 	bag_changed.emit()
+
+
+# ---------------- mode, uang, EXP ----------------
+func mult() -> int:
+	return int(MODE_MULT.get(mode, 2))
+
+
+## Jumlah hasil sesuai mode: dasar (Easy) dibagi pengali, sisa pecahan jadi peluang; minimal 1.
+func yield_amount(base_easy: int) -> int:
+	var e: float = float(base_easy) / float(mult())
+	var n: int = int(floor(e))
+	if randf() < e - float(n):
+		n += 1
+	return maxi(1, n)
+
+
+func add_coins(n: int) -> void:
+	coins = clampi(coins + n, 0, MAX_COINS)
+
+
+func add_crystals(n: int) -> void:
+	crystals = clampi(crystals + n, 0, MAX_CRYSTALS)
+
+
+func exp_need(lv: int) -> int:
+	return 100 * lv
+
+
+func add_exp(n: int) -> void:
+	xp += n
+	while xp >= exp_need(level):
+		xp -= exp_need(level)
+		level += 1
+		leveled.emit(level)
+		notices.append("Level up! You are now Lv %d" % level)
+
+
+func crop_days(id: String) -> int:
+	return maxi(1, int(ceil(float((tanaman[id] as Dictionary)["hari"]) / 2.0))) * mult()
+
+
+func adult_days(jenis: String) -> int:
+	return int((ternak[jenis] as Dictionary)["dewasa"]) * mult()
 
 
 # ---------------- simpan / muat (lokal di perangkat) ----------------
@@ -152,18 +217,21 @@ func save_game(map_id: String, pos: Vector2) -> bool:
 	var cr: Dictionary = {}
 	for cv: Variant in crops.keys():
 		var c: Dictionary = crops[cv] as Dictionary
-		cr[_cell_key(cv as Vector2i)] = {"id": str(c["id"]), "days": int(c["days"])}
+		cr[_cell_key(cv as Vector2i)] = {"id": str(c["id"]), "days": int(c["days"]), "dry": int(c.get("dry", 0)), "dead": bool(c.get("dead", false))}
 	var an: Array = []
 	for av: Variant in animals:
 		var a: Dictionary = av as Dictionary
 		var ap: Vector2 = a["pos"] as Vector2
-		an.append({"jenis": str(a["jenis"]), "age": int(a["age"]), "x": ap.x, "y": ap.y, "product": str(a.get("product", ""))})
+		an.append({"jenis": str(a["jenis"]), "age": int(a["age"]), "x": ap.x, "y": ap.y, "product": str(a.get("product", "")),
+			"n": int(a.get("n", 1)), "fed": bool(a.get("fed", false)), "hungry": int(a.get("hungry", 0))})
 	var data: Dictionary = {
 		"v": SAVE_VERSION, "time": int(Time.get_unix_time_from_system()),
 		"gender": gender, "name": player_name, "day": day, "minute": minute, "raining": raining,
 		"coins": coins, "crystals": crystals, "bag": bag, "slot": selected_slot,
 		"tilled": td, "placed": pl, "crops": cr, "animals": an,
 		"map": map_id, "px": pos.x, "py": pos.y,
+		"mode": mode, "level": level, "xp": xp, "starter_house": starter_house,
+		"rx": return_pos.x, "ry": return_pos.y,
 	}
 	var tmp: String = SAVE_PATH + ".tmp"
 	var f: FileAccess = FileAccess.open(tmp, FileAccess.WRITE)
@@ -224,16 +292,36 @@ func load_game() -> bool:
 	for k2: String in cr.keys():
 		var c: Dictionary = cr[k2] as Dictionary
 		if tanaman.has(str(c.get("id", ""))):
-			crops[_key_cell(k2)] = {"id": str(c["id"]), "days": int(c.get("days", 0))}
+			crops[_key_cell(k2)] = {"id": str(c["id"]), "days": int(c.get("days", 0)), "dry": int(c.get("dry", 0)), "dead": bool(c.get("dead", false))}
 	animals = []
 	for av: Variant in d.get("animals", []) as Array:
 		var a: Dictionary = av as Dictionary
 		if ternak.has(str(a.get("jenis", ""))):
 			animals.append({"jenis": str(a["jenis"]), "age": int(a.get("age", 0)), "pos": Vector2(float(a.get("x", 0)), float(a.get("y", 0))),
-				"product": str(a.get("product", ""))})
+				"product": str(a.get("product", "")), "n": int(a.get("n", 1)), "fed": bool(a.get("fed", false)), "hungry": int(a.get("hungry", 0))})
+	mode = str(d.get("mode", "Normal"))
+	level = int(d.get("level", 1))
+	xp = int(d.get("xp", 0))
+	starter_house = bool(d.get("starter_house", false))
+	return_pos = Vector2(float(d.get("rx", -1)), float(d.get("ry", -1)))
+	coins = clampi(coins, 0, MAX_COINS)
+	crystals = clampi(crystals, 0, MAX_CRYSTALS)
 	resume_map = str(d.get("map", "ladang"))
 	resume_pos = Vector2(float(d.get("px", -1)), float(d.get("py", -1)))
 	last_saved_unix = int(d.get("time", 0))
+	# waktu berjalan saat tidak bermain
+	var away: float = float(int(Time.get_unix_time_from_system()) - last_saved_unix)
+	var passed: int = advance_offline(away) if last_saved_unix > 0 else 0
+	if passed > 0:
+		notices.append("While you were away, %d day%s passed" % [passed, "" if passed == 1 else "s"])
+	# malam hari (22:00-06:00): bangun di My Room
+	if minute >= 22.0 * 60.0 or minute < START_MINUTE:
+		if minute >= 22.0 * 60.0:
+			day += 1
+			new_day(true)
+		minute = START_MINUTE
+		resume_map = "my_room"
+		resume_pos = Vector2(-1, -1)
 	bag_changed.emit()
 	return true
 
@@ -294,25 +382,77 @@ func tick(delta: float) -> void:
 		day_changed.emit()
 
 
-## Hari baru: tanaman yang kemarin disiram (atau kena hujan) tumbuh 1 hari; ternak bertambah umur & menghasilkan.
-func new_day() -> void:
+## Hari baru. Tanaman: disiram/hujan -> tumbuh 1 hari; tidak disiram 1 hari -> layu, 2 hari berturut-turut -> mati.
+## Ternak: diberi makan -> bertambah umur & menghasilkan; tidak diberi makan 2 hari berturut-turut -> mati.
+## offline = hari yang lewat saat pemain tidak bermain: tanaman & ternak tetap tumbuh/menghasilkan, tidak mati.
+func new_day(offline: bool = false) -> void:
 	var farm: Dictionary = tilled_of("ladang")
 	for cv: Variant in crops.keys():
 		var cr: Dictionary = crops[cv] as Dictionary
-		if raining or bool((farm.get(cv, {}) as Dictionary).get("wet", false)):
+		if bool(cr.get("dead", false)) or crop_ready(cr):
+			continue
+		if offline or raining or bool((farm.get(cv, {}) as Dictionary).get("wet", false)):
 			cr["days"] = int(cr["days"]) + 1
+			cr["dry"] = 0
+		else:
+			cr["dry"] = int(cr.get("dry", 0)) + 1
+			if int(cr["dry"]) >= 2:
+				cr["dead"] = true
+				notices.append("Your %s died - it was not watered" % str((tanaman[str(cr["id"])] as Dictionary)["nama"]))
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 	rng.seed = day * 31337
-	for av: Variant in animals:
+	for av: Variant in animals.duplicate():
 		var a: Dictionary = av as Dictionary
-		a["age"] = int(a["age"]) + 1
-		if is_adult(a) and str(a.get("product", "")) == "":
-			a["product"] = _roll_product(str(a["jenis"]), rng)
+		var nm: String = str((ternak[str(a["jenis"])] as Dictionary)["nama"])
+		if offline or bool(a.get("fed", false)):
+			a["hungry"] = 0
+			a["age"] = int(a["age"]) + 1
+			if is_adult(a) and str(a.get("product", "")) == "":
+				a["product"] = _roll_product(str(a["jenis"]), rng)
+				a["n"] = yield_amount(2)
+		else:
+			a["hungry"] = int(a.get("hungry", 0)) + 1
+			if int(a["hungry"]) >= 2:
+				animals.erase(a)
+				notices.append("Your %s died of hunger" % nm)
+				continue
+			notices.append("Your %s is hungry! Feed it Hay or Wheat" % nm)
+		a["fed"] = false
 	_roll_weather()
 	# tanah yang disiram kering lagi di hari baru
 	for mp: Variant in tilled.values():
 		for cv: Variant in (mp as Dictionary).values():
 			(cv as Dictionary)["wet"] = raining
+
+
+## Tidur sampai jam 06:00 (hari berikutnya bila sudah lewat jam 06:00).
+func sleep_until_morning() -> void:
+	if minute >= START_MINUTE:
+		day += 1
+		new_day()
+		day_changed.emit()
+	minute = START_MINUTE
+
+
+## Pingsan (di luar rumah jam 22:00-06:00): denda koin & kristal lalu tidur.
+func pass_out() -> void:
+	add_coins(-10000)
+	add_crystals(-500)
+	notices.append("You passed out! -10,000 coins  -500 crystals")
+	sleep_until_morning()
+
+
+## Waktu tetap berjalan saat tidak bermain: 1 hari = 5 menit nyata. Dipanggil sesudah memuat simpanan.
+func advance_offline(seconds: float) -> int:
+	if seconds <= 1.0:
+		return 0
+	var total: float = minute + seconds * 1440.0 / DAY_SECONDS
+	var days: int = int(total / 1440.0)
+	for i: int in range(mini(days, 3650)):
+		day += 1
+		new_day(true)
+	minute = fmod(total, 1440.0)
+	return days
 
 
 func hour() -> int:
@@ -479,8 +619,8 @@ func buy(id: String, n: int = 1) -> String:
 		return "Not enough " + ("crystals" if kr > crystals else "coins")
 	if add_item(id, n) < n:
 		return "Bag is full"
-	crystals -= kr
-	coins -= co
+	add_crystals(-kr)
+	add_coins(-co)
 	return ""
 
 
@@ -488,24 +628,25 @@ func sell(id: String, n: int = 1) -> int:
 	var price: int = int(item(id).get("jual", 0))
 	if price <= 0 or not remove_item(id, n):
 		return 0
-	coins += price * n
+	add_coins(price * n)
 	return price * n
 
 
 func crop_stage(cr: Dictionary) -> int:
 	var t: Dictionary = tanaman[str(cr["id"])] as Dictionary
 	var n: int = (t["tahap"] as Array).size()
-	if int(cr["days"]) >= int(t["hari"]):
+	var need: int = crop_days(str(cr["id"]))
+	if int(cr["days"]) >= need:
 		return n - 1
-	return clampi(int(float(cr["days"]) / float(t["hari"]) * float(n - 1)), 0, n - 2)
+	return clampi(int(float(cr["days"]) / float(need) * float(n - 1)), 0, n - 2)
 
 
 func crop_ready(cr: Dictionary) -> bool:
-	return int(cr["days"]) >= int((tanaman[str(cr["id"])] as Dictionary)["hari"])
+	return not bool(cr.get("dead", false)) and int(cr["days"]) >= crop_days(str(cr["id"]))
 
 
 func is_adult(a: Dictionary) -> bool:
-	return int(a["age"]) >= int((ternak[str(a["jenis"])] as Dictionary)["dewasa"])
+	return int(a["age"]) >= adult_days(str(a["jenis"]))
 
 
 func _roll_product(jenis: String, rng: RandomNumberGenerator) -> String:

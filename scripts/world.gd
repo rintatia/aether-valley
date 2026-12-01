@@ -5,10 +5,12 @@ extends Node2D
 
 const T: int = 32
 const SPEED: float = 128.0  # piksel seni per detik (4 petak/detik)
-const ZOOM_MAX: float = 6.0
+## Zoom 3 tingkat: Zoom Out (normal / 3), Normal, Zoom In (normal x 3)
 const ZOOM_DEFAULT: float = 2.0
-const ZOOM_STEPS: Array[float] = [1.5, 2.0, 3.0, 4.0, 6.0]
-const ZOOM_MIN_ALLOWED: float = 1.5   # kamera tidak boleh terlalu jauh
+const ZOOM_OUT: float = ZOOM_DEFAULT / 3.0
+const ZOOM_MAX: float = ZOOM_DEFAULT * 3.0
+const ZOOM_STEPS: Array[float] = [ZOOM_OUT, ZOOM_DEFAULT, ZOOM_MAX]
+const ZOOM_NAMES: Array[String] = ["Zoom Out", "Normal", "Zoom In"]
 const TAP_DIST: float = 24.0
 const TAP_TIME: float = 0.45
 
@@ -71,6 +73,12 @@ var tint: CanvasModulate
 var toast: Label
 var toast_tw: Tween
 var fade: ColorRect
+var interior: bool = false
+var bed_rect: Rect2i = Rect2i()
+var glass_plots: Dictionary = {}
+var marker: Node2D
+var marker_t: float = 0.0
+var passing_out: bool = false
 const AUTOSAVE_SEC: float = 60.0           # simpan otomatis setiap 1 menit
 var autosave_t: float = 0.0
 
@@ -106,8 +114,11 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(func() -> void:
 		_fit_zoom()
 		_set_zoom(zoom_now))
+	_ensure_marker()
 	if Game.resume_map != "":
 		load_map(Game.resume_map, "")
+		if Game.resume_pos.x < 0.0 and bed_rect.size.x > 0:
+			player.position = _center(_nearest_free(Vector2i(bed_rect.end.x, bed_rect.position.y + 1)))
 		if Game.resume_pos.x >= 0.0:
 			var rc: Vector2i = _nearest_free(_cell(Game.resume_pos))
 			player.position = _center(rc)
@@ -173,6 +184,16 @@ func load_map(id: String, from_gate: String) -> void:
 				st = Vector2i(0, 4)
 			spawn = _nearest_free(arrive + st)
 	player.position = _center(spawn)
+	if id == "ladang" and (from_gate == "my_room" or from_gate == "glass_house") and Game.return_pos.x >= 0.0:
+		player.position = _center(_nearest_free(_cell(Game.return_pos)))
+	interior = bool(m.get("interior", false))
+	bed_rect = Rect2i()
+	if m.has("kasur"):
+		var kr: Array = m["kasur"] as Array
+		bed_rect = Rect2i(int(kr[0]), int(kr[1]), int(kr[2]) - int(kr[0]) + 1, int(kr[3]) - int(kr[1]) + 1)
+	glass_plots = {}
+	for pv: Variant in m.get("plot", []) as Array:
+		glass_plots[Vector2i(int((pv as Array)[0]), int((pv as Array)[1]))] = true
 	cam.limit_left = 0
 	cam.limit_top = 0
 	cam.limit_right = mw * T
@@ -556,6 +577,7 @@ func chop_hit(i: int) -> void:
 	if node == null or str(ct["state"]) == "hilang":
 		return
 	ct["hp"] = int(ct["hp"]) - 1
+	Game.add_exp(2)
 	UIKit.sfx("tok", 1.0 if str(ct["state"]) == "berdiri" else 1.2)
 	player.call("face", (ct["node"] as Node2D).position - player.position)
 	player.call("use_tool", Game.item_icon("kapak"), "kapak")
@@ -617,7 +639,7 @@ func _clear_fallen(ct: Dictionary) -> void:
 	for lc: Variant in ct["log_cells"] as Array:
 		astar.set_point_solid(lc as Vector2i, false)
 	ct["log_cells"] = []
-	var got: int = [2, 4, 6][int(ct["size"])] + randi() % 2
+	var got: int = Game.yield_amount([4, 8, 12][int(ct["size"])])
 	kayu += got
 	Game.add_item("kayu", got)
 	show_toast("+%d Wood" % got)
@@ -723,7 +745,8 @@ func _fit_zoom() -> void:
 	var vs: Vector2 = get_viewport_rect().size
 	if mw == 0 or mh == 0:
 		return
-	zoom_min = maxf(ZOOM_MIN_ALLOWED, maxf(vs.x / float(mw * T), vs.y / float(mh * T)))
+	# peta kecil (interior): kamera tidak boleh lebih jauh dari seluruh peta
+	zoom_min = maxf(ZOOM_OUT, maxf(vs.x / float(mw * T), vs.y / float(mh * T)))
 
 
 func _set_zoom(z: float) -> void:
@@ -749,21 +772,33 @@ func _tween_zoom(target: float) -> void:
 
 
 func _levels() -> Array[float]:
-	var out: Array[float] = [zoom_min]
+	var out: Array[float] = []
 	for z: float in ZOOM_STEPS:
-		if z > zoom_min * 1.08 and z <= ZOOM_MAX:
-			out.append(z)
+		out.append(maxf(z, zoom_min))
 	return out
 
 
-## Jari dilepas: di >= x1.5 menempel ke angka bulat terdekat (piksel tajam); lebih jauh dari itu dibiarkan.
+## Jari dilepas: menempel ke tingkat zoom terdekat (Zoom Out / Normal / Zoom In).
 func _pinch_end() -> void:
 	pinching = false
-	var z: float = cam.zoom.x
-	if z >= 1.5:
-		_tween_zoom(roundf(z))
-	else:
-		_set_zoom(z)
+	var lv: Array[float] = _levels()
+	var best: int = 0
+	for i: int in range(lv.size()):
+		if absf(log(lv[i]) - log(cam.zoom.x)) < absf(log(lv[best]) - log(cam.zoom.x)):
+			best = i
+	_tween_zoom(lv[best])
+
+
+## Tombol zoom HUD: berputar Normal -> Zoom In -> Zoom Out -> Normal. Hasil: nama tingkat.
+func cycle_zoom() -> String:
+	var lv: Array[float] = _levels()
+	var cur: int = 0
+	for i: int in range(lv.size()):
+		if absf(lv[i] - zoom_now) < absf(lv[cur] - zoom_now):
+			cur = i
+	var nxt: int = [2, 0, 1][cur]   # Out->Normal, Normal->In, In->Out
+	_tween_zoom(lv[nxt])
+	return ZOOM_NAMES[nxt]
 
 
 func change_zoom(d: int) -> void:
@@ -836,6 +871,18 @@ func tap_world(wp: Vector2) -> void:
 		if hit.has_point(c):
 			walk_to(b["door"] as Vector2i, {"type": "door", "b": b})
 			return
+	if bed_rect.size.x > 0 and bed_rect.grow(1).has_point(c):
+		if bed_rect.grow(2).has_point(_cell(player.position)):
+			hud.call("ask_sleep")
+		else:
+			walk_to(Vector2i(bed_rect.end.x, bed_rect.end.y), {"type": "bed"})
+		return
+	if glass_plots.has(c):
+		if Game.is_seed(Game.held_item()):
+			show_toast("Only rare seeds from Monster Plants grow here (coming soon)")
+		else:
+			show_toast("Glass House beds - for rare seeds from Monster Plant hunting")
+		return
 	if bool(farm.call("tap", wp)):
 		return
 	var ti: int = _tree_at(wp) if Game.held_tool() == "kapak" else -1
@@ -860,6 +907,7 @@ func tap_world(wp: Vector2) -> void:
 func walk_to(c: Vector2i, act: Dictionary) -> void:
 	pending = act
 	path = find_path(_cell(player.position), c)
+	_show_marker(_center(c) if path.size() > 1 else Vector2(-1, -1))
 	if path.size() > 0 and path[0].distance_to(player.position) < 2.0:
 		path.remove_at(0)
 	if path.is_empty():
@@ -868,17 +916,22 @@ func walk_to(c: Vector2i, act: Dictionary) -> void:
 
 func _arrived() -> void:
 	player.set("walking", false)
+	_show_marker(Vector2(-1, -1))
 	var a: Dictionary = pending
 	pending = {}
 	if a.is_empty():
 		return
 	if str(a["type"]) == "door":
 		var b: Dictionary = a["b"] as Dictionary
-		show_toast("%s - segera dibuka" % str(b["label"]))
+		show_toast("%s - coming soon" % str(b["label"]))
 	elif str(a["type"]) == "chop":
 		chop_hit(int(a["i"]))
 	elif str(a["type"]) == "farm":
 		farm.call("arrived", a["wp"] as Vector2)
+	elif str(a["type"]) == "enter":
+		enter_building(str(a["map"]), a["door"] as Vector2)
+	elif str(a["type"]) == "bed":
+		hud.call("ask_sleep")
 	elif str(a["type"]) == "gate":
 		var to: String = str(gates.get(_cell(player.position), ""))
 		if to != "":
@@ -905,9 +958,13 @@ func _process(delta: float) -> void:
 	if autosave_t >= AUTOSAVE_SEC and not busy:
 		autosave_t = 0.0
 		save_now(false)
+	_anim_marker(delta)
 	if bool(hud.get("modal_open")):
 		return
 	Game.tick(delta)
+	# jam 22:00-06:00 belum di rumah -> pingsan, bangun di My Room
+	if not passing_out and not busy and map_id != "my_room" and (Game.minute >= 22.0 * 60.0 or Game.minute < Game.START_MINUTE):
+		pass_out()
 	tint.color = Game.ambient()
 	_regrow(delta)
 	_move_bugs(delta)
@@ -1024,6 +1081,7 @@ func use_tool(tool: String, wp: Vector2) -> void:
 	match tool:
 		"cangkul":
 			if _can_till(c):
+				Game.add_exp(2)
 				td[c] = {"wet": Game.raining}
 				soil.queue_redraw()
 				UIKit.sfx("gali")
@@ -1036,6 +1094,7 @@ func use_tool(tool: String, wp: Vector2) -> void:
 				UIKit.sfx("ayun")
 				show_toast("A crop is growing here")
 			elif td.has(c):
+				Game.add_exp(1)
 				td.erase(c)
 				soil.queue_redraw()
 				UIKit.sfx("gali", 1.2)
@@ -1047,6 +1106,8 @@ func use_tool(tool: String, wp: Vector2) -> void:
 			UIKit.sfx("air")
 			_splash(_center(c))
 			if td.has(c):
+				if not bool((td[c] as Dictionary)["wet"]):
+					Game.add_exp(1)
 				(td[c] as Dictionary)["wet"] = true
 				soil.queue_redraw()
 			else:
@@ -1059,6 +1120,7 @@ func use_tool(tool: String, wp: Vector2) -> void:
 				cut.resize(1)
 			for it: Dictionary in cut:
 				_cut_flora(it)
+				Game.add_exp(1)
 			if cut.is_empty():
 				show_toast("Nothing to cut here")
 		"jaring":
@@ -1144,8 +1206,9 @@ func rock_hit(i: int) -> void:
 	r["node"] = null
 	for cv: Variant in r["cells"] as Array:
 		astar.set_point_solid(cv as Vector2i, false)
-	var got: int = 1 + randi() % 2
+	var got: int = Game.yield_amount(4)
 	Game.add_item("batu", got)
+	Game.add_exp(5)
 	show_toast("+%d Stone" % got)
 	var tw: Tween = create_tween().set_parallel(true)
 	tw.tween_property(node, "scale", Vector2(1.2, 0.3), 0.2)
@@ -1355,6 +1418,7 @@ func _catch_bug(i: int) -> void:
 	var n: Node2D = b["node"] as Node2D
 	UIKit.sfx("tangkap")
 	Game.add_item("kupu", 1)
+	Game.add_exp(4)
 	show_toast("+1 Butterfly")
 	var tw: Tween = create_tween().set_parallel(true)
 	tw.tween_property(n, "scale", Vector2(0.2, 0.2), 0.25)
@@ -1382,3 +1446,89 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
 		if is_inside_tree() and player != null and map_id != "":
 			Game.save_game(map_id, player.position)
+
+
+# ---------------- penanda tujuan jalan ----------------
+func _ensure_marker() -> void:
+	marker = Node2D.new()
+	marker.z_index = 4
+	marker.visible = false
+	marker.draw.connect(func() -> void:
+		var k: float = 0.5 + 0.5 * sin(marker_t * 6.0)
+		var r: float = 9.0 + 3.0 * k
+		marker.draw_arc(Vector2.ZERO, r, 0.0, TAU, 20, Color(1, 0.93, 0.55, 0.85), 2.0)
+		marker.draw_arc(Vector2.ZERO, r * 0.55, 0.0, TAU, 14, Color(1, 1, 1, 0.6), 1.5)
+		var by: float = -18.0 - 5.0 * absf(sin(marker_t * 4.0))
+		var pts: PackedVector2Array = PackedVector2Array([Vector2(-6, by - 8), Vector2(6, by - 8), Vector2(0, by)])
+		marker.draw_colored_polygon(pts, Color("#FFD65A"))
+		marker.draw_polyline(PackedVector2Array([pts[0], pts[1], pts[2], pts[0]]), Color("#43251D"), 1.5))
+	add_child(marker)
+
+
+func _show_marker(p: Vector2) -> void:
+	if marker == null:
+		return
+	marker.visible = p.x >= 0.0
+	if marker.visible:
+		marker.position = p
+		marker_t = 0.0
+
+
+func _anim_marker(delta: float) -> void:
+	if marker != null and marker.visible:
+		marker_t += delta
+		marker.queue_redraw()
+
+
+# ---------------- bangunan, tidur, pingsan ----------------
+## Masuk rumah (My Room) / rumah kaca (My Glass House). door = titik pintu di Farm untuk kembali.
+func enter_building(to: String, door: Vector2) -> void:
+	if busy:
+		return
+	Game.return_pos = door
+	_go(to)
+
+
+## Tidur di kasur: layar gelap, pagi jam 06:00, simpan otomatis.
+func sleep() -> void:
+	if busy:
+		return
+	busy = true
+	var tw: Tween = create_tween()
+	tw.tween_property(fade, "modulate:a", 1.0, 0.5)
+	await tw.finished
+	Game.sleep_until_morning()
+	farm.call("rebuild")
+	soil.queue_redraw()
+	save_now(false)
+	await get_tree().create_timer(0.5).timeout
+	var tw2: Tween = create_tween()
+	tw2.tween_property(fade, "modulate:a", 0.0, 0.6)
+	await tw2.finished
+	busy = false
+	show_toast("Good morning! Day %d" % Game.day)
+
+
+## Pingsan di luar rumah (22:00-06:00): denda, bangun di My Room pagi hari.
+func pass_out() -> void:
+	passing_out = true
+	busy = true
+	path = PackedVector2Array()
+	pending = {}
+	_show_marker(Vector2(-1, -1))
+	var tw: Tween = create_tween()
+	tw.tween_property(fade, "modulate:a", 1.0, 0.6)
+	await tw.finished
+	if map_id == "ladang":
+		Game.return_pos = player.position
+	Game.pass_out()
+	load_map("my_room", "")
+	if bed_rect.size.x > 0:
+		player.position = _center(_nearest_free(Vector2i(bed_rect.end.x, bed_rect.position.y + 1)))
+	save_now(false)
+	await get_tree().create_timer(0.6).timeout
+	var tw2: Tween = create_tween()
+	tw2.tween_property(fade, "modulate:a", 0.0, 0.6)
+	await tw2.finished
+	busy = false
+	passing_out = false

@@ -117,7 +117,7 @@ for i, (nm, ds, pr) in PROPS.items():
     tambah(slug(nm), nm, 'Decor', im, k, tapak_auto(im.width, im.height, k), pr, ds, lewat=i in LEWAT_PROPS)
 
 # ---------------- bangunan ----------------
-BANG = [('bangunan', 0, 'Windmill', 'Grinds wheat into flour.', 0, 200), ('bangunan', 1, 'Greenhouse', 'Grow crops in any season.', 0, 300),
+BANG = [('bangunan', 0, 'Windmill', 'Grinds wheat into flour.', 0, 200), ('bangunan', 1, 'Greenhouse', 'Enter to plant rare seeds dropped by Monster Plants.', 0, 300),
         ('bangunan', 2, 'Silo', 'Stores hay for your animals.', 45000, 0), ('bangunan', 3, 'Kitchen Hut', 'A stone kitchen for cooking recipes.', 60000, 0),
         ('bangunan', 4, 'Blacksmith', 'Upgrade and repair tools.', 80000, 0), ('bangunan', 5, 'Storehouse', 'Extra storage for your goods.', 40000, 0),
         ('bangunan', 6, 'Stable', 'A home for horses.', 90000, 0), ('bangunan', 7, 'Well', 'Refill your watering can here.', 12000, 0),

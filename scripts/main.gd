@@ -15,7 +15,7 @@ func _ready() -> void:
 	_title()
 
 
-func _title() -> void:
+func _root_layer() -> Control:
 	_clear()
 	layer = CanvasLayer.new()
 	layer.layer = 10
@@ -24,48 +24,60 @@ func _title() -> void:
 	root.theme = UIKit.theme()
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	layer.add_child(root)
-	var bg: ColorRect = ColorRect.new()
-	bg.color = Color("#1E3F2B")
-	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	root.add_child(bg)
+	return root
+
+
+## 1. Main menu: latar + logo, tombol New / Load / Exit.
+func _title() -> void:
+	var root: Control = _root_layer()
 	var vs: Vector2 = root.get_viewport_rect().size
-	var t: Label = UIKit.pixel_label("Aether Valley", 72, Color("#FFD65A"), 10, Color("#43251D"))
-	t.position = Vector2(0, vs.y * 0.24)
-	t.size = Vector2(vs.x, 90)
-	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	root.add_child(t)
-	var sub: Label = UIKit.pixel_label("a cozy little valley", 24, Color("#C4EBF7"))
-	sub.position = Vector2(0, vs.y * 0.24 + 92)
-	sub.size = Vector2(vs.x, 30)
-	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	root.add_child(sub)
-	# ada simpanan -> Continue (lanjutkan) + New Game; belum ada -> Start
-	if Game.has_save():
-		var cont: TextureButton = UIKit.pill_button("Continue", 300.0)
-		cont.position = Vector2((vs.x - cont.size.x) / 2.0, vs.y * 0.56)
-		cont.pressed.connect(_continue)
-		root.add_child(cont)
-		var nb: TextureButton = UIKit.pill_button("New Game", 300.0)
-		nb.position = Vector2((vs.x - nb.size.x) / 2.0, cont.position.y + cont.size.y + 16.0)
-		nb.pressed.connect(func() -> void: _confirm_new(root))
-		root.add_child(nb)
-	else:
-		var b: TextureButton = UIKit.pill_button("Start", 300.0)
-		b.position = Vector2((vs.x - b.size.x) / 2.0, vs.y * 0.62)
-		b.pressed.connect(_choose_gender)
+	root.add_child(UIKit.menu_bg(vs))
+	var logo: TextureRect = UIKit.image_hq("res://assets/ui/logo.png", minf(vs.x * 0.46, 600.0))
+	logo.position = Vector2((vs.x - logo.size.x) / 2.0, vs.y * 0.04)
+	root.add_child(logo)
+	var bw: float = 330.0
+	var y: float = logo.position.y + logo.size.y + 6.0
+	var has: bool = Game.has_save()
+	for k: String in ["New", "Load", "Exit"]:
+		var b: TextureButton = UIKit.menu_button(k, bw)
+		b.position = Vector2((vs.x - b.size.x) / 2.0, y)
+		y += b.size.y + 8.0
 		root.add_child(b)
-	var v: Label = UIKit.pixel_label(UIKit.version(), 16, Color(1, 1, 1, 0.75))
+		match k:
+			"New":
+				b.pressed.connect(func() -> void:
+					if Game.has_save():
+						_confirm_new(root)
+					else:
+						_mode_page())
+			"Load":
+				if not has:
+					b.modulate = Color(0.6, 0.6, 0.6)
+				b.pressed.connect(func() -> void:
+					if Game.has_save():
+						_loading(func() -> bool: return Game.load_game())
+					else:
+						_menu_toast(root, "No saved game yet - tap New"))
+			"Exit":
+				b.pressed.connect(func() -> void: get_tree().quit())
+	var v: Label = UIKit.pixel_label(UIKit.version(), 16, Color(1, 1, 1, 0.85), 4, Color("#1E3F2B"))
 	v.position = Vector2(0, vs.y - 34)
 	v.size = Vector2(vs.x - 24, 24)
 	v.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	root.add_child(v)
 
 
-func _continue() -> void:
-	if Game.load_game():
-		_start_world()
-	else:
-		_choose_gender()
+func _menu_toast(root: Control, t: String) -> void:
+	var vs: Vector2 = root.get_viewport_rect().size
+	var l: Label = UIKit.pixel_label(t, 24, UIKit.CREAM, 6, Color("#2B2730"))
+	l.position = Vector2(0, vs.y - 80)
+	l.size = Vector2(vs.x, 34)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	root.add_child(l)
+	var tw: Tween = l.create_tween()
+	tw.tween_interval(1.4)
+	tw.tween_property(l, "modulate:a", 0.0, 0.4)
+	tw.tween_callback(l.queue_free)
 
 
 ## Permainan baru menimpa simpanan lama: minta konfirmasi dulu.
@@ -75,7 +87,7 @@ func _confirm_new(root: Control) -> void:
 	cover.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.add_child(cover)
 	var vs: Vector2 = root.get_viewport_rect().size
-	var fr: Array = UIKit.frame("bingkai_21", 260.0)
+	var fr: Array = UIKit.frame("bingkai_21", 280.0)
 	var p: TextureRect = fr[0] as TextureRect
 	var inner: Control = fr[1] as Control
 	p.position = ((vs - p.size) / 2.0).round()
@@ -86,20 +98,47 @@ func _confirm_new(root: Control) -> void:
 	q.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	q.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	inner.add_child(q)
-	var row: HBoxContainer = HBoxContainer.new()
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation", 30)
-	row.position = Vector2(0, inner.size.y - 74)
-	row.size = Vector2(inner.size.x, 60)
-	inner.add_child(row)
-	var yes: TextureButton = UIKit.pill_button("New Game", 200.0)
+	var yes: TextureButton = UIKit.menu_button("New", 150.0, false)
+	var no: TextureButton = UIKit.menu_button("Cancel", 150.0, false)
+	yes.position = Vector2(inner.size.x / 2.0 - yes.size.x - 16.0, inner.size.y - yes.size.y - 6.0)
+	no.position = Vector2(inner.size.x / 2.0 + 16.0, yes.position.y)
 	yes.pressed.connect(func() -> void:
 		Game.delete_save()
-		_choose_gender())
-	row.add_child(yes)
-	var no: TextureButton = UIKit.pill_button("Cancel", 200.0)
+		_mode_page())
 	no.pressed.connect(cover.queue_free)
-	row.add_child(no)
+	inner.add_child(yes)
+	inner.add_child(no)
+
+
+## 2. Pilih mode: Easy .. Extreme (kelipatan kesulitan).
+func _mode_page() -> void:
+	var root: Control = _root_layer()
+	var vs: Vector2 = root.get_viewport_rect().size
+	root.add_child(UIKit.menu_bg(vs))
+	var t: Label = UIKit.pixel_label("Select Mode", 44, Color("#FFD65A"), 8, Color("#43251D"))
+	t.position = Vector2(0, vs.y * 0.035)
+	t.size = Vector2(vs.x, 56)
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	root.add_child(t)
+	var bw: float = 320.0
+	var y: float = t.position.y + 66.0
+	for m: String in Game.MODES:
+		var b: TextureButton = UIKit.menu_button("%s  x%d" % [m, int(Game.MODE_MULT[m])], bw)
+		b.position = Vector2((vs.x - b.size.x) / 2.0, y)
+		y += b.size.y + 6.0
+		b.pressed.connect(func() -> void:
+			Game.mode = m
+			_choose_gender())
+		root.add_child(b)
+	var info: Label = UIKit.pixel_label("Harder modes: crops & animals grow slower, harvests are smaller", 18, UIKit.CREAM, 5, Color("#1E3F2B"))
+	info.position = Vector2(0, y + 2.0)
+	info.size = Vector2(vs.x, 26)
+	info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	root.add_child(info)
+	var back: TextureButton = UIKit.menu_button("Back", 150.0, false)
+	back.position = Vector2(24.0, vs.y - back.size.y - 18.0)
+	back.pressed.connect(_title)
+	root.add_child(back)
 
 
 func _clear() -> void:
@@ -122,21 +161,69 @@ func _screen(script_path: String) -> Control:
 	return c
 
 
+## 3. Pilih karakter.
 func _choose_gender() -> void:
 	var c: Control = _screen("res://scripts/layar_pilih.gd")
 	c.connect("confirmed", func(g: String) -> void:
+		var md: String = Game.mode
 		Game.gender = g
 		Game.colors = {}
 		Game.new_game()
-		# layar kustom karakter (scripts/layar_kustom.gd) disimpan untuk nanti; sekarang langsung masuk ladang
-		_start_world())
-	c.connect("closed", _title)
+		Game.mode = md
+		_loading(func() -> bool: return true))
+	c.connect("closed", _mode_page)
 
 
 func _customize() -> void:
 	var c: Control = _screen("res://scripts/layar_kustom.gd")
 	c.connect("done", _start_world)
 	c.connect("back", _choose_gender)
+
+
+## 4. Loading: layar hitam, tulisan "Loading", bar beranimasi; dunia dibuat di belakangnya.
+func _loading(prepare: Callable) -> void:
+	var root: Control = _root_layer()
+	layer.layer = 20
+	var vs: Vector2 = root.get_viewport_rect().size
+	var bg: ColorRect = ColorRect.new()
+	bg.color = Color.BLACK
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	root.add_child(bg)
+	var l: Label = UIKit.pixel_label("Loading", 40, UIKit.CREAM)
+	l.position = Vector2(0, vs.y * 0.5 - 70.0)
+	l.size = Vector2(vs.x, 50)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	root.add_child(l)
+	var gb: Array = UIKit.gold_bar(minf(vs.x * 0.5, 560.0))
+	var bar_root: Control = gb[0] as Control
+	var setv: Callable = gb[1] as Callable
+	bar_root.position = Vector2((vs.x - bar_root.size.x) / 2.0, vs.y * 0.5)
+	root.add_child(bar_root)
+	var my_layer: CanvasLayer = layer
+	var p: Dictionary = {"v": 0.0}
+	var step: Callable = func(to: float, dur: float) -> void:
+		var t: float = 0.0
+		var from: float = float(p["v"])
+		while t < dur:
+			await get_tree().process_frame
+			t += get_process_delta_time()
+			p["v"] = lerpf(from, to, clampf(t / dur, 0.0, 1.0))
+			setv.call(float(p["v"]))
+			l.text = "Loading" + ".".repeat(int(Time.get_ticks_msec() / 350) % 4)
+	await step.call(0.35, 0.45)
+	var ok: bool = bool(prepare.call())
+	if not ok:
+		_title()
+		return
+	world = (load("res://scripts/world.gd") as GDScript).new()
+	add_child(world)
+	await step.call(1.0, 0.8)
+	var tw: Tween = root.create_tween()
+	tw.tween_property(root, "modulate:a", 0.0, 0.35)
+	await tw.finished
+	my_layer.queue_free()
+	if layer == my_layer:
+		layer = null
 
 
 func _start_world() -> void:
@@ -168,16 +255,24 @@ func _screenshots() -> void:
 	get_tree().create_timer(240.0).timeout.connect(func() -> void:
 		push_error("screenshot watchdog: keluar paksa")
 		get_tree().quit(2))
+	Game.delete_save()
 	_title()
 	await _shot(pre + "01_judul.png")
+	_mode_page()
+	await _shot(pre + "02_mode.png")
+	Game.mode = "Normal"
 	_choose_gender()
-	await _shot(pre + "02_pilih.png")
+	await _shot(pre + "03_pilih.png")
 	var pil: Control = layer.get_child(0) as Control
 	pil.call("_choose", "female")
 	await get_tree().create_timer(0.45).timeout
-	await _shot(pre + "03_pilih_female.png")
+	await _shot(pre + "04_pilih_female.png")
 	pil.call("_confirm")
+	await get_tree().create_timer(0.75).timeout
+	await _shot(pre + "04_loading.png")
+	await get_tree().create_timer(1.6).timeout
 	var w: Node2D = world
+	Game.add_exp(140)
 	Game.add_item("kayu", 37)
 	await get_tree().create_timer(0.3).timeout
 	w.call("_set_zoom", 2.0)
@@ -332,6 +427,18 @@ func _screenshots() -> void:
 	await get_tree().create_timer(0.3).timeout
 	await _shot(pre + "32_resep.png")
 	hud.call("close_popup")
+	# interior: My Glass House & My Room (+ tanya tidur)
+	w.call("load_map", "glass_house", "ladang")
+	w.call("_set_zoom", 2.0)
+	await get_tree().create_timer(0.4).timeout
+	await _shot(pre + "33_glass_house.png")
+	w.call("load_map", "my_room", "ladang")
+	w.call("_set_zoom", 2.0)
+	await get_tree().create_timer(0.4).timeout
+	await _shot(pre + "34_my_room.png")
+	hud.call("ask_sleep")
+	await get_tree().create_timer(0.2).timeout
+	await _shot(pre + "35_tidur.png")
 	get_tree().quit(0)
 
 
@@ -388,11 +495,14 @@ func _selftest() -> void:
 		var n: int = int(Art.info(k).get("frames", 1))
 		_check(tx != null and tx.get_width() == sz.x * n and tx.get_height() == sz.y, "tekstur %s %dx%d%s" % [k, sz.x * n, sz.y, "" if Art.has_file(k) else " (placeholder)"])
 	Game.new_game()
+	Game.mode = "Normal"
 	_check(Game.held_tool() == "cangkul" and Game.count("kapak") == 1 and Game.count("beliung") == 1 and Game.count("pancing") == 1, "permainan baru: 10 alat di tas")
 	world = (load("res://scripts/world.gd") as GDScript).new()
 	add_child(world)
 	await get_tree().process_frame
 	_check(world.mw == 155 and world.mh == 116, "peta ladang 155x116 (15x lebih luas)")
+	_check(Game.starter_house and Game.placed.size() == 1 and str((Game.placed[0] as Dictionary)["id"]) == "cottage", "permainan baru: rumah awal (Cottage) sudah berdiri")
+	_check(world.farm.door_target(Game.placed[0] as Dictionary) == "my_room" and world.farm.door_target({"id": "greenhouse"}) == "glass_house" and world.farm.door_target({"id": "windmill"}) == "", "Houses -> My Room, Greenhouse -> My Glass House")
 	_check(world.chunk_root.get_child_count() == 20, "20 potongan lanskap terpasang")
 	var pd: Dictionary = Art.load_json("res://data/maps/ladang_pohon.json")
 	var solid_ok: int = 0
@@ -495,14 +605,31 @@ func _selftest() -> void:
 	_check(Game.clock_text() == "18:00" and Game.is_night(), "setengah hari = 12 jam -> 18:00 malam")
 	Game.day = 29
 	_check(Game.season_name() == "Summer" and Game.date_in_season() == 1, "hari 29 = Summer 1")
-	Game.coins = 99999999
-	Game.crystals = 999999
+	Game.coins = 0
+	Game.crystals = 0
+	Game.add_coins(Game.MAX_COINS + 500)
+	Game.add_crystals(Game.MAX_CRYSTALS + 500)
 	hud.call("_refresh_status", true)
-	_check((hud.get("lb_coin") as Label).text == "99999999" and (hud.get("lb_crystal") as Label).text == "999999", "koin 8 digit, kristal 6 digit")
+	_check(Game.coins == 9999999 and Game.crystals == 99999, "koin maks 9,999,999, kristal maks 99,999")
+	_check((hud.get("lb_coin") as Label).text == "9999999" and (hud.get("lb_crystal") as Label).text == "99999", "status bar: koin 7 digit, kristal 5 digit")
 	Game.coins = 500
 	Game.crystals = 0
 	var fs: int = (hud.get("lb_coin") as Label).get_theme_font_size("font_size")
-	_check(UIKit.font.get_string_size("99999999", HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x <= (hud.get("lb_coin") as Label).size.x, "8 digit koin muat")
+	_check(UIKit.font.get_string_size("9999999", HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x <= (hud.get("lb_coin") as Label).size.x, "7 digit koin muat")
+	_check(UIKit.font.fallbacks.size() == 1 and UIKit.font.has_char(65) and not UIKit.font.has_char(48), "font Gome Pixel (angka dari font cadangan)")
+	# level & EXP
+	Game.level = 1
+	Game.xp = 0
+	Game.add_exp(150)
+	_check(Game.level == 2 and Game.xp == 50, "EXP 150 -> Lv 2 (sisa 50)")
+	hud.call("_process", 0.016)
+	_check((hud.get("lb_level") as Label).text == "Lv 2", "bar level tampil: Lv 2")
+	# zoom: 3 tingkat
+	var lv: Array[float] = world._levels()
+	_check(lv.size() == 3 and is_equal_approx(lv[1], world.ZOOM_DEFAULT) and is_equal_approx(lv[2], world.ZOOM_DEFAULT * 3.0) and lv[0] <= world.ZOOM_DEFAULT / 3.0 + 0.3, "zoom: Out %.2f / Normal %.2f / In %.2f" % [lv[0], lv[1], lv[2]])
+	world.zoom_now = lv[1]
+	_check(world.cycle_zoom() == "Zoom In", "tombol zoom: Normal -> Zoom In")
+	world._set_zoom(lv[1])
 	for st: String in ["spring", "summer", "autumn", "winter", "rainy"]:
 		_check(ResourceLoader.exists("res://assets/ui/lencana_%s.png" % st), "lencana %s ada" % st)
 	_check((hud.get("badge") as TextureRect).texture != null, "lencana tampil di status bar")
@@ -637,7 +764,16 @@ func _selftest() -> void:
 	Game.save_settings()
 	# --- katalog, Shop, Build, tanam, ternak, resep ---
 	Game.new_game()
+	Game.starter_house = true
 	_check(Game.coins == 1000000 and Game.crystals == 10000, "koin awal 1.000.000, kristal 10.000")
+	# mode: kelipatan kesulitan
+	Game.mode = "Easy"
+	_check(Game.crop_days("carrot") == 2 and Game.yield_amount(4) == 4 and Game.adult_days("chicken") == 2, "Easy: Carrot 2 hari, panen 4, ayam dewasa 2 hari")
+	Game.mode = "Extreme"
+	_check(Game.crop_days("carrot") == 16 and Game.yield_amount(4) == 1 and Game.adult_days("chicken") == 16, "Extreme (8x): Carrot 16 hari, panen 1, ayam 16 hari")
+	Game.mode = "Hard"
+	_check(Game.crop_days("carrot") == 8, "Hard (4x): Carrot 8 hari")
+	Game.mode = "Normal"
 	_check(Game.ITEMS.size() > 250 and Game.tanaman.size() == 30 and Game.ternak.size() == 5, "katalog: %d barang, 30 tanaman, 5 ternak" % Game.ITEMS.size())
 	var miss: int = 0
 	for k: String in Game.ITEMS.keys():
@@ -651,7 +787,6 @@ func _selftest() -> void:
 	_check(Game.buy("carrot") != "", "hasil panen tidak dijual di Shop")
 	world.load_map("ladang", "")
 	var fm: Node2D = world.farm
-	_check(world.zoom_min >= 1.5, "zoom out dibatasi (min %.2f)" % world.zoom_min)
 	fm.set_build_mode(true)
 	_check(bool(fm.build_mode) and not (hud.get("bar") as Control).visible, "Build mode: panel Build tampil")
 	var farm_c: Vector2i = world._cell(world.player.position)
@@ -675,10 +810,11 @@ func _selftest() -> void:
 	Game.buy("bibit_carrot", 3)
 	_check(fm.plant("bibit_carrot", tcell) and Game.crops.has(tcell) and Game.count("bibit_carrot") == 2, "tabur bibit Carrot")
 	var st0: int = Game.crop_stage(Game.crops[tcell] as Dictionary)
-	for d: int in range(3):
+	var cd: int = Game.crop_days("carrot")
+	for d: int in range(cd):
 		world.use_tool("penyiram", tc)
 		Game.new_day()
-	_check(Game.crop_ready(Game.crops[tcell] as Dictionary) and Game.crop_stage(Game.crops[tcell] as Dictionary) > st0, "disiram 3 hari: Carrot matang")
+	_check(Game.crop_ready(Game.crops[tcell] as Dictionary) and Game.crop_stage(Game.crops[tcell] as Dictionary) > st0, "Normal: disiram %d hari -> Carrot matang" % cd)
 	var c0: int = Game.count("carrot")
 	_check(fm.harvest(tcell) and Game.count("carrot") > c0 and not Game.crops.has(tcell), "panen Carrot")
 	var dry: Vector2i = tcell + Vector2i(1, 0)
@@ -688,19 +824,74 @@ func _selftest() -> void:
 	(Game.tilled_of("ladang")[dry] as Dictionary)["wet"] = false
 	Game.new_day()
 	_check(int((Game.crops[dry] as Dictionary)["days"]) == 0 or Game.raining, "tanpa disiram tidak tumbuh")
+	Game.raining = false
+	(Game.crops[dry] as Dictionary)["dry"] = 1
+	(Game.tilled_of("ladang")[dry] as Dictionary)["wet"] = false
+	Game.raining = false
+	Game.new_day()
+	_check(bool((Game.crops[dry] as Dictionary)["dead"]) or Game.raining, "2 hari tidak disiram -> tanaman mati")
+	if bool((Game.crops[dry] as Dictionary)["dead"]):
+		fm.rebuild()
+		var dwp: Vector2 = Vector2((dry.x + 0.5) * 32, (dry.y + 0.5) * 32)
+		world.player.position = dwp + Vector2(0, -32)
+		fm.tap(dwp)
+		_check(not Game.crops.has(dry), "tanaman mati dibersihkan")
 	_check(Game.sell("carrot", 1) > 0, "jual hasil panen di Shop")
 	# ternak: beli -> letakkan -> dewasa -> hasil harian
 	Game.buy("ternak_chicken")
 	_check(_place_near(fm, "ternak_chicken", farm_c + Vector2i(5, 2)) and Game.animals.size() == 1, "ayam diletakkan di Farm")
 	var ch: Dictionary = Game.animals[0] as Dictionary
 	_check(not Game.is_adult(ch), "anak ayam belum dewasa")
-	Game.new_day()
-	Game.new_day()
-	_check(Game.is_adult(ch) and str(ch["product"]) != "", "ayam dewasa & bertelur (%s)" % str(ch["product"]))
+	for d: int in range(Game.adult_days("chicken")):
+		ch["fed"] = true
+		Game.new_day()
+	_check(Game.is_adult(ch) and str(ch["product"]) != "", "diberi makan %d hari: ayam dewasa & bertelur (%s)" % [Game.adult_days("chicken"), str(ch["product"])])
 	var pid: String = str(ch["product"])
 	var pc0: int = Game.count(pid)
+	var xp0: int = Game.xp + Game.level * 100000
 	fm.collect((fm.animal_nodes as Array)[0] as Dictionary)
-	_check(Game.count(pid) == pc0 + 1 and str(ch["product"]) == "", "ambil hasil ternak")
+	_check(Game.count(pid) >= pc0 + 1 and str(ch["product"]) == "" and Game.xp + Game.level * 100000 > xp0, "ambil hasil ternak (+EXP)")
+	# beri makan: pegang Hay lalu ketuk ternak
+	Game.add_item("hay", 3)
+	for i: int in range(Game.bag.size()):
+		if not (Game.bag[i] as Dictionary).is_empty() and str((Game.bag[i] as Dictionary)["id"]) == "hay":
+			Game.selected_slot = i
+	ch["fed"] = false
+	fm.collect((fm.animal_nodes as Array)[0] as Dictionary)
+	_check(bool(ch["fed"]) and Game.count("hay") == 2, "beri makan ayam dengan Hay")
+	Game.selected_slot = 0
+	ch["fed"] = false
+	Game.new_day()
+	_check(Game.animals.size() == 1 and int(ch["hungry"]) == 1, "1 hari tidak diberi makan: lapar")
+	Game.new_day()
+	_check(Game.animals.is_empty(), "2 hari tidak diberi makan: ternak mati")
+	fm.rebuild()
+	# waktu tetap berjalan saat offline: tumbuh tanpa mati
+	Game.notices.clear()
+	world.use_tool("cangkul", tc)
+	Game.add_item("bibit_carrot", 1)
+	fm.plant("bibit_carrot", tcell)
+	var dn: int = Game.day
+	_check(Game.advance_offline(Game.DAY_SECONDS * 3.0 + 10.0) == 3 and Game.day == dn + 3 and int((Game.crops[tcell] as Dictionary)["days"]) == 3 and not bool((Game.crops[tcell] as Dictionary)["dead"]), "offline 3 hari: tanaman tetap tumbuh, tidak mati")
+	# tidur & pingsan
+	Game.minute = 23.0 * 60.0
+	var d0: int = Game.day
+	Game.sleep_until_morning()
+	_check(Game.day == d0 + 1 and Game.clock_text() == "06:00", "tidur: pagi 06:00 hari berikutnya")
+	Game.coins = 50000
+	Game.crystals = 1000
+	Game.minute = 22.0 * 60.0 + 5.0
+	Game.pass_out()
+	_check(Game.coins == 40000 and Game.crystals == 500 and Game.clock_text() == "06:00", "pingsan jam 22:00: koin -10,000, kristal -500, bangun 06:00")
+	# masuk bangunan
+	world.load_map("my_room", "ladang")
+	_check(world.interior and world.bed_rect.size.x > 0 and world.map_id == "my_room", "My Room: interior dengan kasur")
+	world.load_map("glass_house", "ladang")
+	_check(world.interior and world.glass_plots.size() == 108, "My Glass House: 108 petak tanam")
+	Game.return_pos = Vector2(2000, 1800)
+	world.load_map("ladang", "glass_house")
+	_check(world.player.position.distance_to(Vector2(2000, 1800)) < 64.0, "keluar bangunan: kembali ke depan pintu")
+	Game.mode = "Normal"
 	Game.add_item("milk", 2)
 	var cheese: Dictionary = {}
 	for rv: Variant in Game.resep:
@@ -714,6 +905,10 @@ func _selftest() -> void:
 	# --- simpan & muat ---
 	Game.delete_save()
 	Game.new_game()
+	Game.starter_house = true
+	Game.mode = "Hard"
+	Game.level = 4
+	Game.xp = 77
 	Game.coins = 123456
 	Game.day = 9
 	Game.add_item("silo", 1)
@@ -724,7 +919,9 @@ func _selftest() -> void:
 	_check(Game.save_game("ladang", Vector2(1900, 1700)) and Game.has_save(), "simpan ke perangkat")
 	Game.new_game()
 	_check(Game.placed.is_empty() and Game.coins == 1000000, "permainan baru mengosongkan progres")
+	Game.mode = "Normal"
 	_check(Game.load_game(), "muat simpanan")
+	_check(Game.mode == "Hard" and Game.level == 4 and Game.xp == 77, "mode, level & EXP tersimpan")
 	_check(Game.coins == 123456 and Game.day == 9 and Game.count("silo") == 1, "koin, hari, tas kembali")
 	_check(Game.placed.size() == 1 and (Game.placed[0] as Dictionary)["cell"] == Vector2i(70, 50), "bangunan Farm kembali di tempatnya")
 	_check(Game.crops.has(Vector2i(60, 60)) and int((Game.crops[Vector2i(60, 60)] as Dictionary)["days"]) == 3, "tanaman kembali (hari tumbuh)")

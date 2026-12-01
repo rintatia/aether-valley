@@ -35,6 +35,13 @@ var bag_page_label: Label
 var bag_dots: Control
 var bag_title: Label             # nama + jumlah barang terpilih (pengganti tulisan "Bag")
 var last_minute: int = -1
+var lv_box: Control
+var lb_level: Label
+var lb_xp: Label
+var lv_set: Callable
+var btn_zoom: TextureButton
+var last_xp: int = -1
+var notice_wait: float = 0.0
 var btn_shop: TextureButton
 var btn_build: TextureButton
 var shop_season: String = ""
@@ -64,6 +71,7 @@ func _ready() -> void:
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(root)
 	_build_status()
+	_build_level()
 	_build_left()
 	_build_bottom()
 	_build_build_ui()
@@ -88,6 +96,7 @@ func _layout() -> void:
 	var vs: Vector2 = root.get_viewport_rect().size
 	var m: Vector4 = UIKit.safe_margin(root)
 	status.position = Vector2(vs.x - m.z - STATUS_W, m.y)
+	lv_box.position = Vector2(status.position.x + STATUS_W - lv_box.size.x, status.position.y + status.size.y + 4.0)
 	# setting & buku: hampir mepet kiri (tetap di luar poni/lengkung layar), sedikit turun
 	var lx: float = maxf(14.0, m.x - 30.0)
 	btn_set.position = Vector2(lx, m.y + 18.0)
@@ -107,6 +116,7 @@ func _layout() -> void:
 	btn_map.position = Vector2(x0, y_bar + (bar_h - btn_map.size.y) / 2.0)
 	bar.position = Vector2(x0 + btn_map.size.x + 8.0, y_bar)
 	btn_bag.position = Vector2(bar.position.x + BAR_W + 8.0, y_bar + (bar_h - btn_bag.size.y) / 2.0)
+	btn_zoom.position = Vector2(btn_map.position.x + (btn_map.size.x - btn_zoom.size.x) / 2.0, btn_map.position.y - btn_zoom.size.y - 8.0)
 	toast.position = Vector2(0, m.y + 150.0)
 	toast.size = Vector2(vs.x, 40)
 	fade.position = Vector2.ZERO
@@ -165,8 +175,8 @@ func _refresh_status(force: bool = false) -> void:
 	lb_date.text = Game.date_text()
 	lb_clock.text = Game.clock_text()
 	lb_clock.add_theme_color_override("font_color", UIKit.CREAM if night else UIKit.BROWN)
-	lb_coin.text = str(clampi(Game.coins, 0, 99999999))
-	lb_crystal.text = str(clampi(Game.crystals, 0, 999999))
+	lb_coin.text = str(clampi(Game.coins, 0, Game.MAX_COINS))
+	lb_crystal.text = str(clampi(Game.crystals, 0, Game.MAX_CRYSTALS))
 	var sn: String = Game.season_name().to_lower()
 	if sn != shop_season and btn_shop != null:
 		shop_season = sn
@@ -175,6 +185,82 @@ func _refresh_status(force: bool = false) -> void:
 	if key != badge_now:
 		badge_now = key
 		badge.texture = load("res://assets/ui/lencana_%s.png" % key) as Texture2D
+
+
+# ---------------- level pemain: "Lv N" + bar emas EXP ----------------
+func _build_level() -> void:
+	lv_box = Control.new()
+	lv_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.add_child(lv_box)
+	var gb: Array = UIKit.gold_bar(STATUS_W - 92.0)
+	var bar_root: Control = gb[0] as Control
+	lv_set = gb[1] as Callable
+	lb_level = UIKit.pixel_label("Lv 1", 22, UIKit.CREAM, 5, Color("#43251D"))
+	lb_level.position = Vector2(0, 0)
+	lb_level.size = Vector2(86, bar_root.size.y)
+	lb_level.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	lb_level.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	lv_box.add_child(lb_level)
+	bar_root.position = Vector2(92, 0)
+	lv_box.add_child(bar_root)
+	lb_xp = UIKit.pixel_label("", 14, UIKit.CREAM, 4, Color("#43251D"))
+	lb_xp.position = bar_root.position
+	lb_xp.size = bar_root.size
+	lb_xp.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	lb_xp.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	lv_box.add_child(lb_xp)
+	lv_box.size = Vector2(STATUS_W, bar_root.size.y)
+
+
+func _refresh_level() -> void:
+	var key: int = Game.level * 100000 + Game.xp
+	if key == last_xp:
+		return
+	last_xp = key
+	lb_level.text = "Lv %d" % Game.level
+	var need: int = Game.exp_need(Game.level)
+	lv_set.call(float(Game.xp) / float(need))
+	lb_xp.text = "%d / %d EXP" % [Game.xp, need]
+
+
+## Tempat tidur: tanya dulu sebelum tidur sampai pagi.
+func ask_sleep() -> void:
+	if modal_open:
+		return
+	var vs: Vector2 = root.get_viewport_rect().size
+	var cover: ColorRect = ColorRect.new()
+	cover.color = Color(0.05, 0.05, 0.12, 0.5)
+	cover.size = vs
+	cover.mouse_filter = Control.MOUSE_FILTER_STOP
+	root.add_child(cover)
+	modal_open = true
+	var fr: Array = UIKit.frame("bingkai_21", 250.0)
+	var p: TextureRect = fr[0] as TextureRect
+	var inner: Control = fr[1] as Control
+	p.position = ((vs - p.size) / 2.0).round()
+	cover.add_child(p)
+	var q: Label = UIKit.pixel_label("Go to sleep until morning?", 26, UIKit.BROWN)
+	q.position = Vector2(0, 18)
+	q.size = Vector2(inner.size.x, 40)
+	q.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	inner.add_child(q)
+	var row: HBoxContainer = HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 30)
+	row.position = Vector2(0, inner.size.y - 74)
+	row.size = Vector2(inner.size.x, 60)
+	inner.add_child(row)
+	var yes: TextureButton = UIKit.pill_button("Sleep", 190.0)
+	yes.pressed.connect(func() -> void:
+		cover.queue_free()
+		modal_open = false
+		world.call("sleep"))
+	row.add_child(yes)
+	var no: TextureButton = UIKit.pill_button("Cancel", 190.0)
+	no.pressed.connect(func() -> void:
+		cover.queue_free()
+		modal_open = false)
+	row.add_child(no)
 
 
 # ---------------- kiri atas: setting & buku ----------------
@@ -211,6 +297,10 @@ func _build_bottom() -> void:
 	btn_bag = UIKit.icon_button("res://assets/ui/ikon_tas.png", ICON_BIG)
 	btn_bag.pressed.connect(func() -> void: open_popup("tas"))
 	root.add_child(btn_bag)
+	# zoom: Normal -> Zoom In (3x) -> Zoom Out (1/3x) -> Normal
+	btn_zoom = UIKit.round_button("tombol_zoom", 56.0)
+	btn_zoom.pressed.connect(func() -> void: show_toast(str(world.call("cycle_zoom"))))
+	root.add_child(btn_zoom)
 
 
 ## Satu kotak item (dipakai di shortcut & tas): ikon + jumlah + sorot pilihan. Bisa ditekan.
@@ -662,8 +752,14 @@ func show_toast(t: String) -> void:
 	toast_tw.tween_property(toast, "modulate:a", 0.0, 0.4)
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	_refresh_status()
+	_refresh_level()
+	# pemberitahuan (naik level, tanaman mati, ternak lapar...) tampil bergiliran
+	notice_wait -= delta
+	if notice_wait <= 0.0 and not Game.notices.is_empty():
+		show_toast(Game.notices.pop_front())
+		notice_wait = 2.2
 
 
 # ================= umum: angka, tombol tab, harga =================
@@ -758,7 +854,7 @@ func on_map_changed() -> void:
 
 
 func on_build_mode(on: bool) -> void:
-	for c: Control in [bar, btn_map, btn_bag, btn_set, btn_book, btn_shop, btn_build]:
+	for c: Control in [bar, btn_map, btn_bag, btn_set, btn_book, btn_shop, btn_build, btn_zoom]:
 		c.visible = not on
 	if not on:
 		on_map_changed()

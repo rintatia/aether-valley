@@ -15,11 +15,18 @@ const CREAM: Color = Color("#F8F1EA")
 
 
 func _ready() -> void:
-	font = load("res://assets/font/Jersey15.ttf") as FontFile
-	# font pixel: tanpa penghalusan -> tepi huruf tegas & mudah dibaca
-	font.antialiasing = TextServer.FONT_ANTIALIASING_NONE
-	font.hinting = TextServer.HINTING_NONE
-	font.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
+	# huruf: Gome Pixel (lisensi pribadi). Versi demo ini tidak punya angka -> angka 0-9 dihapus dari font
+	# dan diambil dari Jersey 15 (OFL) sebagai cadangan, sedikit diperbesar agar setinggi huruf Gome.
+	font = load("res://assets/font/GomePixel.otf") as FontFile
+	var digits: FontFile = load("res://assets/font/Jersey15.ttf") as FontFile
+	for f: FontFile in [font, digits]:
+		f.antialiasing = TextServer.FONT_ANTIALIASING_NONE
+		f.hinting = TextServer.HINTING_NONE
+		f.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
+	var dv: FontVariation = FontVariation.new()
+	dv.base_font = digits
+	dv.variation_transform = Transform2D(Vector2(1.28, 0), Vector2(0, 1.28), Vector2.ZERO)
+	font.fallbacks = [dv]
 	var j: JSON = load("res://assets/ui/tata_letak.json") as JSON
 	if j != null:
 		layout = j.data as Dictionary
@@ -156,6 +163,87 @@ func mip_tex(path: String) -> Texture2D:
 	return mip_cache[path] as Texture2D
 
 
+## Gambar resolusi tinggi (latar, logo, karakter starter): mipmap + filter halus.
+func image_hq(path: String, w: float, h: float = -1.0) -> TextureRect:
+	var tr: TextureRect = TextureRect.new()
+	tr.texture = mip_tex(path)
+	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	tr.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	if h < 0.0:
+		var ts: Vector2 = tr.texture.get_size()
+		h = w * ts.y / ts.x
+	tr.size = Vector2(w, h)
+	tr.custom_minimum_size = tr.size
+	tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return tr
+
+
+## Latar menu (gambar terlampir) menutupi seluruh layar.
+func menu_bg(vs: Vector2) -> TextureRect:
+	var bg: TextureRect = TextureRect.new()
+	bg.texture = mip_tex("res://assets/ui/latar_menu.png")
+	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	bg.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	bg.position = Vector2.ZERO
+	bg.size = vs
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return bg
+
+
+## Tombol menu (desain kristal): panjang untuk menu, pendek untuk Confirm/Back.
+func menu_button(text: String, w: float, long: bool = true, fs: int = 0) -> TextureButton:
+	var b: TextureButton = TextureButton.new()
+	b.texture_normal = mip_tex("res://assets/ui/%s.png" % ("tombol_panjang" if long else "tombol_pendek"))
+	b.ignore_texture_size = true
+	b.stretch_mode = TextureButton.STRETCH_SCALE
+	b.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	var ts: Vector2 = b.texture_normal.get_size()
+	b.size = Vector2(w, w * ts.y / ts.x)
+	b.custom_minimum_size = b.size
+	b.pivot_offset = b.size / 2.0
+	var l: Label = pixel_label(text, fs if fs > 0 else int(b.size.y * 0.36), BROWN)
+	l.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	l.offset_top = b.size.y * 0.12   # hiasan kristal di atas: teks sedikit turun ke tengah papan
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	b.add_child(l)
+	b.button_down.connect(func() -> void:
+		b.scale = Vector2(0.95, 0.95)
+		sfx("klik"))
+	b.button_up.connect(func() -> void: b.scale = Vector2.ONE)
+	return b
+
+
+## Bar (desain bar emas): kosong + isi yang dipotong sesuai nilai 0..1. Hasil: [akar Control, Callable set(v)].
+func gold_bar(w: float) -> Array:
+	var root: Control = Control.new()
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var bg: TextureRect = image_hq("res://assets/ui/bar_kosong.png", w)
+	root.size = bg.size
+	root.add_child(bg)
+	var r: Array = (layout["bar"] as Dictionary)["isi"] as Array
+	var clip: Control = Control.new()
+	clip.clip_contents = true
+	clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	place(clip, bg.size, r)
+	var full_w: float = clip.size.x
+	root.add_child(clip)
+	var fill: TextureRect = TextureRect.new()
+	fill.texture = mip_tex("res://assets/ui/bar_isi.png")
+	fill.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	fill.stretch_mode = TextureRect.STRETCH_SCALE
+	fill.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	fill.size = clip.size
+	fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	clip.add_child(fill)
+	var setter: Callable = func(v: float) -> void:
+		clip.size.x = full_w * clampf(v, 0.0, 1.0)
+	setter.call(0.0)
+	return [root, setter]
+
+
 ## Tombol bergambar yang membal sedikit saat ditekan.
 func icon_button(path: String, w: float) -> TextureButton:
 	var b: TextureButton = TextureButton.new()
@@ -269,8 +357,8 @@ func button(text: String, w: float = 0.0, h: float = 60.0) -> Button:
 func version() -> String:
 	var j: JSON = load("res://data/version.json") as JSON
 	if j != null and j.data is Dictionary:
-		return "Versi " + str((j.data as Dictionary).get("versi", "?"))
-	return "Versi ?"
+		return "Version " + str((j.data as Dictionary).get("versi", "?"))
+	return "Version ?"
 
 
 func version_label() -> Label:

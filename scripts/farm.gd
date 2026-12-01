@@ -64,6 +64,22 @@ func rebuild() -> void:
 		return
 	for ev: Variant in Game.placed:
 		_spawn(ev as Dictionary)
+	# permainan baru: rumah awal (Cottage) di dekat tempat muncul
+	if not Game.starter_house:
+		Game.starter_house = true
+		var sp: Vector2i = world.call("_cell", (world.get("player") as Node2D).position) as Vector2i
+		Game.add_item("cottage", 1)
+		var done: bool = false
+		for r: int in range(0, 14):
+			for dx: int in range(-r, r + 1):
+				var o: Vector2i = origin_for("cottage", sp + Vector2i(dx, -5 - r))
+				if place_new("cottage", o):
+					done = true
+					break
+			if done:
+				break
+		if not done:
+			Game.remove_item("cottage", 1)
 	for cv: Variant in Game.crops.keys():
 		_crop_node(cv as Vector2i)
 	for av: Variant in Game.animals:
@@ -173,8 +189,10 @@ func place_new(id: String, origin: Vector2i) -> bool:
 	if Game.count(id) <= 0 or not can_place(id, origin):
 		return false
 	Game.remove_item(id, 1)
+	Game.add_exp(3)
 	if Game.item(id).has("hewan"):
-		var a: Dictionary = {"jenis": str(Game.item(id)["hewan"]), "age": 0, "pos": Vector2((origin.x + 0.5) * T, (origin.y + 1) * T - 4), "product": ""}
+		var a: Dictionary = {"jenis": str(Game.item(id)["hewan"]), "age": 0, "pos": Vector2((origin.x + 0.5) * T, (origin.y + 1) * T - 4), "product": "",
+			"fed": true, "hungry": 0}
 		Game.animals.append(a)
 		_animal_node(a)
 	else:
@@ -380,7 +398,8 @@ func plant(seed_id: String, c: Vector2i) -> bool:
 	if not Game.tanaman.has(crop):
 		return false
 	Game.remove_item(seed_id, 1)
-	Game.crops[c] = {"id": crop, "days": 0}
+	Game.add_exp(2)
+	Game.crops[c] = {"id": crop, "days": 0, "dry": 0, "dead": false}
 	_crop_node(c)
 	UIKit.sfx("gali", 1.5)
 	return true
@@ -401,6 +420,11 @@ func _crop_node(c: Vector2i) -> void:
 	sp.scale = Vector2(k, k)
 	sp.offset = Vector2(-sp.texture.get_width() / 2.0, -sp.texture.get_height())
 	holder.add_child(sp)
+	if bool(cr.get("dead", false)):
+		sp.modulate = Color(0.55, 0.42, 0.3)          # mati: cokelat kering
+		sp.scale.y *= 0.8
+	elif int(cr.get("dry", 0)) > 0:
+		sp.modulate = Color(0.85, 0.8, 0.55)          # layu: belum disiram
 	if Game.crop_ready(cr):
 		var tw: Tween = holder.create_tween().set_loops()
 		tw.tween_property(sp, "modulate", Color(1.25, 1.25, 1.1), 0.7)
@@ -414,7 +438,8 @@ func harvest(c: Vector2i) -> bool:
 		return false
 	var cr: Dictionary = Game.crops[c] as Dictionary
 	var hasil: String = str((Game.tanaman[str(cr["id"])] as Dictionary)["hasil"])
-	var n: int = 1 + (1 if randf() < 0.3 else 0)
+	var n: int = Game.yield_amount(4)
+	Game.add_exp(5)
 	Game.add_item(hasil, n)
 	Game.crops.erase(c)
 	if crop_nodes.has(c):
@@ -542,22 +567,39 @@ func collect(an: Dictionary) -> void:
 	var a: Dictionary = an["a"] as Dictionary
 	var pr: String = str(a.get("product", ""))
 	var nm: String = str((Game.ternak[str(a["jenis"])] as Dictionary)["nama"])
+	# memegang Hay / Wheat -> beri makan (sekali sehari)
+	var held: String = Game.held_item()
+	if (held == "hay" or held == "wheat") and pr == "":
+		if bool(a.get("fed", false)):
+			world.call("show_toast", "%s is already fed today" % nm)
+		else:
+			Game.remove_item(held, 1)
+			a["fed"] = true
+			a["hungry"] = 0
+			Game.add_exp(2)
+			UIKit.sfx("tangkap", 0.8)
+			world.call("show_toast", "Fed the %s" % nm)
+		return
 	if pr == "":
 		var node: Node2D = an["node"] as Node2D
 		var tw: Tween = create_tween()
 		tw.tween_property(node, "scale", Vector2(1.1, 0.9), 0.1)
 		tw.tween_property(node, "scale", Vector2.ONE, 0.15)
-		if Game.is_adult(a):
+		if not bool(a.get("fed", false)):
+			world.call("show_toast", "%s is hungry - hold Hay or Wheat and tap it" % nm)
+		elif Game.is_adult(a):
 			world.call("show_toast", "%s is happy! Come back tomorrow" % nm)
 		else:
-			var left: int = int((Game.ternak[str(a["jenis"])] as Dictionary)["dewasa"]) - int(a["age"])
+			var left: int = Game.adult_days(str(a["jenis"])) - int(a["age"])
 			world.call("show_toast", "Baby %s - grows up in %d day%s" % [nm, left, "" if left == 1 else "s"])
 		return
-	Game.add_item(pr, 1)
+	var pn: int = maxi(1, int(a.get("n", 1)))
+	Game.add_item(pr, pn)
+	Game.add_exp(4)
 	a["product"] = ""
 	_animal_look(an, Vector2.ZERO)
 	UIKit.sfx("tangkap")
-	world.call("show_toast", "+1 %s" % str(Game.item(pr)["nama"]))
+	world.call("show_toast", "+%d %s" % [pn, str(Game.item(pr)["nama"])])
 
 
 func _dust_at(p: Vector2) -> void:
@@ -580,8 +622,29 @@ func tap(wp: Vector2) -> bool:
 		return true
 	var c: Vector2i = world.call("_cell", wp) as Vector2i
 	var near: bool = pl.position.distance_to(Vector2((c.x + 0.5) * T, (c.y + 0.5) * T)) <= 1.8 * T
+	# rumah (Houses) -> My Room, Greenhouse -> My Glass House
+	var be: Dictionary = entry_at(wp)
+	if not be.is_empty():
+		var to: String = door_target(be)
+		if to != "":
+			var door: Vector2 = door_pos(be)
+			if pl.position.distance_to(door) <= 1.6 * T:
+				world.call("enter_building", to, door)
+			else:
+				world.call("walk_to", world.call("_cell", door), {"type": "enter", "map": to, "door": door})
+			return true
 	if Game.crops.has(c):
 		var cr: Dictionary = Game.crops[c] as Dictionary
+		if bool(cr.get("dead", false)):
+			if near:
+				Game.crops.erase(c)
+				if crop_nodes.has(c):
+					(crop_nodes[c] as Node2D).queue_free()
+					crop_nodes.erase(c)
+				world.call("show_toast", "Cleared the dead plant")
+			else:
+				world.call("walk_to", c, {"type": "farm", "wp": wp})
+			return true
 		if Game.crop_ready(cr):
 			if near:
 				harvest(c)
@@ -592,7 +655,7 @@ func tap(wp: Vector2) -> bool:
 		if held == "" or held == "jaring" or held == "pedang":
 			var t: Dictionary = Game.tanaman[str(cr["id"])] as Dictionary
 			var wet: bool = bool((Game.tilled_of(FARM).get(c, {}) as Dictionary).get("wet", false))
-			world.call("show_toast", "%s  %d/%d days%s" % [str(t["nama"]), int(cr["days"]), int(t["hari"]), "" if wet else " - needs water"])
+			world.call("show_toast", "%s  %d/%d days%s" % [str(t["nama"]), int(cr["days"]), Game.crop_days(str(cr["id"])), "" if wet else " - needs water"])
 			return true
 		return false
 	var item: String = Game.held_item()
@@ -616,7 +679,26 @@ func arrived(wp: Vector2) -> void:
 		collect(an)
 		return
 	var c: Vector2i = world.call("_cell", wp) as Vector2i
-	if Game.crops.has(c):
+	if Game.crops.has(c) and bool((Game.crops[c] as Dictionary).get("dead", false)):
+		tap(wp)
+	elif Game.crops.has(c):
 		harvest(c)
 	elif Game.is_seed(Game.held_item()):
 		plant(Game.held_item(), c)
+
+
+## Bangunan yang bisa dimasuki: kategori Houses -> My Room, Greenhouse -> My Glass House.
+func door_target(e: Dictionary) -> String:
+	var id: String = str(e["id"])
+	if str(Game.item(id).get("kategori", "")) == "Houses":
+		return "my_room"
+	if id == "greenhouse":
+		return "glass_house"
+	return ""
+
+
+## Titik pintu: tengah bawah tapak bangunan (satu petak di depannya).
+func door_pos(e: Dictionary) -> Vector2:
+	var tp: Vector2i = _tapak(str(e["id"]))
+	var o: Vector2i = e["cell"] as Vector2i
+	return Vector2((o.x + tp.x / 2.0) * T, (o.y + tp.y) * T + T * 0.5)
