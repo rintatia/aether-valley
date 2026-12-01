@@ -686,7 +686,9 @@ func _grow_random(ct: Dictionary) -> void:
 				break
 		if crowded:
 			continue
-		var t: Dictionary = {"obj": chop_kinds[randi() % chop_kinds.size()], "skala": randf_range(0.78, 1.0), "cermin": randf() < 0.5,
+		var kind: String = chop_kinds[randi() % chop_kinds.size()]
+		var s0: float = randf_range(0.78, 1.0)
+		var t: Dictionary = {"obj": kind, "skala": s0 * float(tree_faktor.get(kind, 1.0)), "s0": s0, "cermin": randf() < 0.5,
 			"x": (c.x + randf_range(0.25, 0.75)) * T, "y": (c.y + 1) * T - 2.0}
 		_raise_tree(ct, t)
 		var holder: Node2D = ct["node"] as Node2D

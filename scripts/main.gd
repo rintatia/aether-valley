@@ -733,12 +733,12 @@ func _selftest() -> void:
 	_check((hud.get("lb_coin") as Label).text == "9999999" and (hud.get("lb_crystal") as Label).text == "99999", "status bar: koin 7 digit, kristal 5 digit")
 	Game.coins = 500
 	Game.crystals = 0
-	var cc: Array = hud.get("coin_cells") as Array
+	var coin_c: Array = hud.get("coin_cells") as Array
 	var kc: Array = hud.get("crystal_cells") as Array
-	_check(cc.size() == 7 and kc.size() == 5 and (cc[6] as Label).text == "9" and (kc[0] as Label).text == "9", "status: koin 7 kotak, kristal 5 kotak (satu digit per kotak)")
+	_check(coin_c.size() == 7 and kc.size() == 5 and (coin_c[6] as Label).text == "9" and (kc[0] as Label).text == "9", "status: koin 7 kotak, kristal 5 kotak (satu digit per kotak)")
 	Game.coins = 1234
 	hud.call("_refresh_status", true)
-	_check((cc[2] as Label).text == "" and (cc[3] as Label).text == "1" and (cc[6] as Label).text == "4", "angka rata kanan di kotak koin")
+	_check((coin_c[2] as Label).text == "" and (coin_c[3] as Label).text == "1" and (coin_c[6] as Label).text == "4", "angka rata kanan di kotak koin")
 	_check(UIKit.font.resource_path.ends_with("PixelArt.ttf") and UIKit.font.has_char(65) and UIKit.font.has_char(48), "semua teks memakai font pixelart (huruf & angka)")
 	# level & EXP
 	Game.level = 1
