@@ -692,7 +692,7 @@ func _selftest() -> void:
 	_check(world.find_path(arrive, back).size() > 0 and str(world.gates[back]) == "ladang", "jalur hutan -> gerbang ladang")
 	# --- HUD, waktu, tas ---
 	var hud: CanvasLayer = world.get("hud") as CanvasLayer
-	_check(hud != null and (hud.get("slot_nodes") as Array).size() == 15, "shortcut bar 15 slot")
+	_check(hud != null and (hud.get("slot_nodes") as Array).size() == 14, "shortcut bar 14 slot")
 	Game.add_item("kayu", 1200)
 	_check(Game.count("kayu") >= 1200 and not (Game.bag[1] as Dictionary).is_empty(), "tas: kayu tertumpuk (maks 999/slot)")
 	hud.call("open_popup", "tas")
