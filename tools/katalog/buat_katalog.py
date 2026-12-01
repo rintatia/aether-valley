@@ -314,3 +314,6 @@ for it in ITEMS.values():
 json.dump({"items": ITEMS, "tanaman": TANI, "ternak": TERNAK, "resep": RESEP}, open(ROOT + 'data/katalog.json', 'w'), indent=1)
 from collections import Counter
 print(len(ITEMS), Counter(v['kategori'] for v in ITEMS.values()))
+
+import subprocess, sys as _s
+subprocess.run([_s.executable, __file__.replace('buat_katalog.py', 'skala_nyata.py')], check=True)

@@ -18,7 +18,15 @@
    "kristal": 0,
    "desk": "Stores your treasures in style.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/treasure_chest.png"
+   "ikon": "res://assets/katalog/treasure_chest.png",
+   "ukuran_asli": [
+    50.4,
+    42.6
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "mushroom_mailbox": {
    "nama": "Mushroom Mailbox",
@@ -38,7 +46,15 @@
    "kristal": 0,
    "desk": "A cute toadstool mailbox for letters.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/mushroom_mailbox.png"
+   "ikon": "res://assets/katalog/mushroom_mailbox.png",
+   "ukuran_asli": [
+    43.5,
+    54.3
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "arrow_signpost": {
    "nama": "Arrow Signpost",
@@ -46,8 +62,8 @@
    "musim": "",
    "gambar": "res://assets/katalog/arrow_signpost.png",
    "ukuran": [
-    37.5,
-    54.3
+    50.3,
+    72.9
    ],
    "tapak": [
     1,
@@ -58,7 +74,15 @@
    "kristal": 0,
    "desk": "Points visitors the right way.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/arrow_signpost.png"
+   "ikon": "res://assets/katalog/arrow_signpost.png",
+   "ukuran_asli": [
+    37.5,
+    54.3
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "scarecrow": {
    "nama": "Scarecrow",
@@ -66,8 +90,8 @@
    "musim": "",
    "gambar": "res://assets/katalog/scarecrow.png",
    "ukuran": [
-    46.5,
-    58.2
+    71.2,
+    89.1
    ],
    "tapak": [
     1,
@@ -78,7 +102,15 @@
    "kristal": 0,
    "desk": "Keeps crows away from your crops.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/scarecrow.png"
+   "ikon": "res://assets/katalog/scarecrow.png",
+   "ukuran_asli": [
+    46.5,
+    58.2
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "compost_bin": {
    "nama": "Compost Bin",
@@ -98,7 +130,15 @@
    "kristal": 0,
    "desk": "Turns scraps into rich soil.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/compost_bin.png"
+   "ikon": "res://assets/katalog/compost_bin.png",
+   "ukuran_asli": [
+    46.2,
+    49.2
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "beehive": {
    "nama": "Beehive",
@@ -118,7 +158,15 @@
    "kristal": 0,
    "desk": "Home for friendly honeybees.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/beehive.png"
+   "ikon": "res://assets/katalog/beehive.png",
+   "ukuran_asli": [
+    39.9,
+    48.9
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "log_pond": {
    "nama": "Log Pond",
@@ -138,7 +186,15 @@
    "kristal": 0,
    "desk": "A hollow log filled with lilies.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/log_pond.png"
+   "ikon": "res://assets/katalog/log_pond.png",
+   "ukuran_asli": [
+    89.1,
+    37.8
+   ],
+   "tapak_asli": [
+    2,
+    1
+   ]
   },
   "feed_trough": {
    "nama": "Feed Trough",
@@ -158,7 +214,15 @@
    "kristal": 0,
    "desk": "Hay trough for your animals.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/feed_trough.png"
+   "ikon": "res://assets/katalog/feed_trough.png",
+   "ukuran_asli": [
+    74.1,
+    37.8
+   ],
+   "tapak_asli": [
+    2,
+    1
+   ]
   },
   "hay_roll": {
    "nama": "Hay Roll",
@@ -178,7 +242,15 @@
    "kristal": 0,
    "desk": "A big round bale of hay.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/hay_roll.png"
+   "ikon": "res://assets/katalog/hay_roll.png",
+   "ukuran_asli": [
+    55.5,
+    49.5
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "hay_stack": {
    "nama": "Hay Stack",
@@ -198,7 +270,15 @@
    "kristal": 0,
    "desk": "Stacked bales tied with vines.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/hay_stack.png"
+   "ikon": "res://assets/katalog/hay_stack.png",
+   "ukuran_asli": [
+    51.9,
+    54.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "pumpkin_wheelbarrow": {
    "nama": "Pumpkin Wheelbarrow",
@@ -218,7 +298,15 @@
    "kristal": 0,
    "desk": "A harvest wheelbarrow full of flowers.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/pumpkin_wheelbarrow.png"
+   "ikon": "res://assets/katalog/pumpkin_wheelbarrow.png",
+   "ukuran_asli": [
+    59.7,
+    50.7
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "apple_crate": {
    "nama": "Apple Crate",
@@ -238,7 +326,15 @@
    "kristal": 0,
    "desk": "A crate of fresh apples.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/apple_crate.png"
+   "ikon": "res://assets/katalog/apple_crate.png",
+   "ukuran_asli": [
+    27.3,
+    34.2
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "heart_barrel": {
    "nama": "Heart Barrel",
@@ -258,7 +354,15 @@
    "kristal": 0,
    "desk": "A sturdy barrel with a heart mark.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/heart_barrel.png"
+   "ikon": "res://assets/katalog/heart_barrel.png",
+   "ukuran_asli": [
+    35.4,
+    45.3
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "leaf_barrel": {
    "nama": "Leaf Barrel",
@@ -278,7 +382,15 @@
    "kristal": 0,
    "desk": "A sturdy barrel with a leaf mark.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/leaf_barrel.png"
+   "ikon": "res://assets/katalog/leaf_barrel.png",
+   "ukuran_asli": [
+    35.4,
+    44.7
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "rain_barrel": {
    "nama": "Rain Barrel",
@@ -298,7 +410,15 @@
    "kristal": 0,
    "desk": "Collects rainwater for the garden.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/rain_barrel.png"
+   "ikon": "res://assets/katalog/rain_barrel.png",
+   "ukuran_asli": [
+    35.4,
+    51.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "firewood_shed": {
    "nama": "Firewood Shed",
@@ -318,7 +438,15 @@
    "kristal": 0,
    "desk": "Keeps firewood dry.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/firewood_shed.png"
+   "ikon": "res://assets/katalog/firewood_shed.png",
+   "ukuran_asli": [
+    51.6,
+    48.3
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "vine_lantern_post": {
    "nama": "Vine Lantern Post",
@@ -326,8 +454,8 @@
    "musim": "",
    "gambar": "res://assets/katalog/vine_lantern_post.png",
    "ukuran": [
-    30.9,
-    57.6
+    58.7,
+    109.4
    ],
    "tapak": [
     1,
@@ -338,7 +466,15 @@
    "kristal": 0,
    "desk": "A glowing lantern wrapped in vines.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/vine_lantern_post.png"
+   "ikon": "res://assets/katalog/vine_lantern_post.png",
+   "ukuran_asli": [
+    30.9,
+    57.6
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "twin_lantern_post": {
    "nama": "Twin Lantern Post",
@@ -346,8 +482,8 @@
    "musim": "",
    "gambar": "res://assets/katalog/twin_lantern_post.png",
    "ukuran": [
-    33.6,
-    56.7
+    64.8,
+    109.4
    ],
    "tapak": [
     1,
@@ -358,7 +494,15 @@
    "kristal": 0,
    "desk": "Two lanterns light the path.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/twin_lantern_post.png"
+   "ikon": "res://assets/katalog/twin_lantern_post.png",
+   "ukuran_asli": [
+    33.6,
+    56.7
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "dog_house": {
    "nama": "Dog House",
@@ -378,7 +522,15 @@
    "kristal": 0,
    "desk": "A cozy house for a loyal dog.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/dog_house.png"
+   "ikon": "res://assets/katalog/dog_house.png",
+   "ukuran_asli": [
+    39.9,
+    47.4
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "garden_bench": {
    "nama": "Garden Bench",
@@ -398,7 +550,15 @@
    "kristal": 0,
    "desk": "A carved bench to rest on.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/garden_bench.png"
+   "ikon": "res://assets/katalog/garden_bench.png",
+   "ukuran_asli": [
+    55.5,
+    41.4
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "pet_bowl": {
    "nama": "Pet Bowl",
@@ -418,7 +578,15 @@
    "kristal": 0,
    "desk": "A food bowl for pets.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/pet_bowl.png"
+   "ikon": "res://assets/katalog/pet_bowl.png",
+   "ukuran_asli": [
+    31.2,
+    18.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "small_rock": {
    "nama": "Small Rock",
@@ -438,7 +606,15 @@
    "kristal": 0,
    "desk": "A small decorative rock.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/small_rock.png"
+   "ikon": "res://assets/katalog/small_rock.png",
+   "ukuran_asli": [
+    24.6,
+    18.3
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "rock_pile": {
    "nama": "Rock Pile",
@@ -458,7 +634,15 @@
    "kristal": 0,
    "desk": "A pile of grey stones.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/rock_pile.png"
+   "ikon": "res://assets/katalog/rock_pile.png",
+   "ukuran_asli": [
+    33.0,
+    26.4
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "rope_bench": {
    "nama": "Rope Bench",
@@ -478,7 +662,15 @@
    "kristal": 0,
    "desk": "A rustic bench between rope posts.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/rope_bench.png"
+   "ikon": "res://assets/katalog/rope_bench.png",
+   "ukuran_asli": [
+    62.4,
+    43.5
+   ],
+   "tapak_asli": [
+    2,
+    1
+   ]
   },
   "hanging_sign": {
    "nama": "Hanging Sign",
@@ -498,7 +690,15 @@
    "kristal": 0,
    "desk": "A wooden sign with a heart.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/hanging_sign.png"
+   "ikon": "res://assets/katalog/hanging_sign.png",
+   "ukuran_asli": [
+    33.6,
+    45.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "tool_shelter": {
    "nama": "Tool Shelter",
@@ -518,7 +718,15 @@
    "kristal": 0,
    "desk": "Keeps your tools tidy.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/tool_shelter.png"
+   "ikon": "res://assets/katalog/tool_shelter.png",
+   "ukuran_asli": [
+    46.8,
+    48.6
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "seed_sack_decor": {
    "nama": "Seed Sack Decor",
@@ -538,7 +746,15 @@
    "kristal": 0,
    "desk": "A burlap sack of seeds.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/seed_sack_decor.png"
+   "ikon": "res://assets/katalog/seed_sack_decor.png",
+   "ukuran_asli": [
+    29.7,
+    37.5
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "windmill": {
    "nama": "Windmill",
@@ -546,19 +762,27 @@
    "musim": "",
    "gambar": "res://assets/katalog/windmill.png",
    "ukuran": [
-    218.2,
-    290.2
+    426.3,
+    567.0
    ],
    "tapak": [
-    6,
-    3
+    12,
+    6
    ],
    "lewat": false,
    "harga": 0,
    "kristal": 200,
    "desk": "Grinds wheat into flour.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/windmill.png"
+   "ikon": "res://assets/katalog/windmill.png",
+   "ukuran_asli": [
+    218.2,
+    290.2
+   ],
+   "tapak_asli": [
+    6,
+    3
+   ]
   },
   "greenhouse": {
    "nama": "Greenhouse",
@@ -566,8 +790,8 @@
    "musim": "",
    "gambar": "res://assets/katalog/greenhouse.png",
    "ukuran": [
-    199.6,
-    273.4
+    189.2,
+    259.2
    ],
    "tapak": [
     5,
@@ -578,7 +802,15 @@
    "kristal": 300,
    "desk": "Enter to plant rare seeds dropped by Monster Plants.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/greenhouse.png"
+   "ikon": "res://assets/katalog/greenhouse.png",
+   "ukuran_asli": [
+    199.6,
+    273.4
+   ],
+   "tapak_asli": [
+    5,
+    3
+   ]
   },
   "silo": {
    "nama": "Silo",
@@ -586,19 +818,27 @@
    "musim": "",
    "gambar": "res://assets/katalog/silo.png",
    "ukuran": [
-    109.7,
-    251.7
+    247.1,
+    567.0
    ],
    "tapak": [
-    3,
-    3
+    7,
+    7
    ],
    "lewat": false,
    "harga": 45000,
    "kristal": 0,
    "desk": "Stores hay for your animals.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/silo.png"
+   "ikon": "res://assets/katalog/silo.png",
+   "ukuran_asli": [
+    109.7,
+    251.7
+   ],
+   "tapak_asli": [
+    3,
+    3
+   ]
   },
   "kitchen_hut": {
    "nama": "Kitchen Hut",
@@ -606,19 +846,27 @@
    "musim": "",
    "gambar": "res://assets/katalog/kitchen_hut.png",
    "ukuran": [
-    169.9,
-    182.9
+    240.8,
+    259.2
    ],
    "tapak": [
-    5,
-    2
+    7,
+    3
    ],
    "lewat": false,
    "harga": 60000,
    "kristal": 0,
    "desk": "A stone kitchen for cooking recipes.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/kitchen_hut.png"
+   "ikon": "res://assets/katalog/kitchen_hut.png",
+   "ukuran_asli": [
+    169.9,
+    182.9
+   ],
+   "tapak_asli": [
+    5,
+    2
+   ]
   },
   "blacksmith": {
    "nama": "Blacksmith",
@@ -626,19 +874,27 @@
    "musim": "",
    "gambar": "res://assets/katalog/blacksmith.png",
    "ukuran": [
-    196.5,
-    199.6
+    287.1,
+    291.6
    ],
    "tapak": [
-    5,
-    2
+    7,
+    3
    ],
    "lewat": false,
    "harga": 80000,
    "kristal": 0,
    "desk": "Upgrade and repair tools.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/blacksmith.png"
+   "ikon": "res://assets/katalog/blacksmith.png",
+   "ukuran_asli": [
+    196.5,
+    199.6
+   ],
+   "tapak_asli": [
+    5,
+    2
+   ]
   },
   "storehouse": {
    "nama": "Storehouse",
@@ -646,19 +902,27 @@
    "musim": "",
    "gambar": "res://assets/katalog/storehouse.png",
    "ukuran": [
-    146.3,
-    163.7
+    246.1,
+    275.4
    ],
    "tapak": [
-    4,
-    2
+    7,
+    3
    ],
    "lewat": false,
    "harga": 40000,
    "kristal": 0,
    "desk": "Extra storage for your goods.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/storehouse.png"
+   "ikon": "res://assets/katalog/storehouse.png",
+   "ukuran_asli": [
+    146.3,
+    163.7
+   ],
+   "tapak_asli": [
+    4,
+    2
+   ]
   },
   "stable": {
    "nama": "Stable",
@@ -666,19 +930,27 @@
    "musim": "",
    "gambar": "res://assets/katalog/stable.png",
    "ukuran": [
-    241.8,
-    148.8
+    421.2,
+    259.2
    ],
    "tapak": [
-    6,
-    2
+    10,
+    3
    ],
    "lewat": false,
    "harga": 90000,
    "kristal": 0,
    "desk": "A home for horses.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/stable.png"
+   "ikon": "res://assets/katalog/stable.png",
+   "ukuran_asli": [
+    241.8,
+    148.8
+   ],
+   "tapak_asli": [
+    6,
+    2
+   ]
   },
   "well": {
    "nama": "Well",
@@ -686,8 +958,8 @@
    "musim": "",
    "gambar": "res://assets/katalog/well.png",
    "ukuran": [
-    87.4,
-    120.9
+    87.8,
+    121.5
    ],
    "tapak": [
     2,
@@ -698,7 +970,15 @@
    "kristal": 0,
    "desk": "Refill your watering can here.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/well.png"
+   "ikon": "res://assets/katalog/well.png",
+   "ukuran_asli": [
+    87.4,
+    120.9
+   ],
+   "tapak_asli": [
+    2,
+    2
+   ]
   },
   "root_cellar": {
    "nama": "Root Cellar",
@@ -706,11 +986,11 @@
    "musim": "",
    "gambar": "res://assets/katalog/root_cellar.png",
    "ukuran": [
-    184.8,
-    132.1
+    226.6,
+    162.0
    ],
    "tapak": [
-    5,
+    6,
     2
    ],
    "lewat": false,
@@ -718,7 +998,15 @@
    "kristal": 0,
    "desk": "A hillside cellar that keeps food cool.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/root_cellar.png"
+   "ikon": "res://assets/katalog/root_cellar.png",
+   "ukuran_asli": [
+    184.8,
+    132.1
+   ],
+   "tapak_asli": [
+    5,
+    2
+   ]
   },
   "big_barn": {
    "nama": "Big Barn",
@@ -726,19 +1014,27 @@
    "musim": "",
    "gambar": "res://assets/katalog/big_barn.png",
    "ukuran": [
-    223.2,
-    275.3
+    328.4,
+    405.0
    ],
    "tapak": [
-    6,
-    3
+    9,
+    4
    ],
    "lewat": false,
    "harga": 150000,
    "kristal": 0,
    "desk": "A large barn for cows and sheep.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/big_barn.png"
+   "ikon": "res://assets/katalog/big_barn.png",
+   "ukuran_asli": [
+    223.2,
+    275.3
+   ],
+   "tapak_asli": [
+    6,
+    3
+   ]
   },
   "cow_barn": {
    "nama": "Cow Barn",
@@ -746,19 +1042,27 @@
    "musim": "",
    "gambar": "res://assets/katalog/cow_barn.png",
    "ukuran": [
-    189.7,
-    203.4
+    302.2,
+    324.0
    ],
    "tapak": [
-    5,
-    2
+    8,
+    3
    ],
    "lewat": false,
    "harga": 110000,
    "kristal": 0,
    "desk": "A barn for cows. Comes with milk cans.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/cow_barn.png"
+   "ikon": "res://assets/katalog/cow_barn.png",
+   "ukuran_asli": [
+    189.7,
+    203.4
+   ],
+   "tapak_asli": [
+    5,
+    2
+   ]
   },
   "chicken_coop": {
    "nama": "Chicken Coop",
@@ -766,8 +1070,8 @@
    "musim": "",
    "gambar": "res://assets/katalog/chicken_coop.png",
    "ukuran": [
-    84.9,
-    142.6
+    77.2,
+    129.6
    ],
    "tapak": [
     2,
@@ -778,7 +1082,15 @@
    "kristal": 0,
    "desk": "A cozy coop for chickens.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/chicken_coop.png"
+   "ikon": "res://assets/katalog/chicken_coop.png",
+   "ukuran_asli": [
+    84.9,
+    142.6
+   ],
+   "tapak_asli": [
+    2,
+    2
+   ]
   },
   "duck_house": {
    "nama": "Duck House",
@@ -786,8 +1098,8 @@
    "musim": "",
    "gambar": "res://assets/katalog/duck_house.png",
    "ukuran": [
-    94.2,
-    119.7
+    89.2,
+    113.4
    ],
    "tapak": [
     3,
@@ -798,7 +1110,15 @@
    "kristal": 0,
    "desk": "A pond hut for ducks.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/duck_house.png"
+   "ikon": "res://assets/katalog/duck_house.png",
+   "ukuran_asli": [
+    94.2,
+    119.7
+   ],
+   "tapak_asli": [
+    3,
+    2
+   ]
   },
   "goose_house": {
    "nama": "Goose House",
@@ -806,8 +1126,8 @@
    "musim": "",
    "gambar": "res://assets/katalog/goose_house.png",
    "ukuran": [
-    119.0,
-    135.2
+    114.1,
+    129.6
    ],
    "tapak": [
     3,
@@ -818,7 +1138,15 @@
    "kristal": 0,
    "desk": "A mossy hut for geese.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/goose_house.png"
+   "ikon": "res://assets/katalog/goose_house.png",
+   "ukuran_asli": [
+    119.0,
+    135.2
+   ],
+   "tapak_asli": [
+    3,
+    2
+   ]
   },
   "cottage": {
    "nama": "Cottage",
@@ -826,19 +1154,27 @@
    "musim": "",
    "gambar": "res://assets/katalog/cottage.png",
    "ukuran": [
-    155.0,
-    177.9
+    247.0,
+    283.5
    ],
    "tapak": [
-    4,
-    2
+    6,
+    3
    ],
    "lewat": false,
    "harga": 80000,
    "kristal": 0,
    "desk": "A small ivy-covered cottage.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/cottage.png"
+   "ikon": "res://assets/katalog/cottage.png",
+   "ukuran_asli": [
+    155.0,
+    177.9
+   ],
+   "tapak_asli": [
+    4,
+    2
+   ]
   },
   "farmhouse": {
    "nama": "Farmhouse",
@@ -846,19 +1182,27 @@
    "musim": "",
    "gambar": "res://assets/katalog/farmhouse.png",
    "ukuran": [
-    208.3,
-    220.1
+    322.0,
+    340.2
    ],
    "tapak": [
-    6,
-    2
+    9,
+    3
    ],
    "lewat": false,
    "harga": 180000,
    "kristal": 0,
    "desk": "A warm family farmhouse with roses.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/farmhouse.png"
+   "ikon": "res://assets/katalog/farmhouse.png",
+   "ukuran_asli": [
+    208.3,
+    220.1
+   ],
+   "tapak_asli": [
+    6,
+    2
+   ]
   },
   "manor": {
    "nama": "Manor",
@@ -866,19 +1210,27 @@
    "musim": "",
    "gambar": "res://assets/katalog/manor.png",
    "ukuran": [
-    217.6,
-    255.4
+    345.1,
+    405.0
    ],
    "tapak": [
-    6,
-    3
+    10,
+    5
    ],
    "lewat": false,
    "harga": 0,
    "kristal": 500,
    "desk": "A grand manor with a moon weathervane.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/manor.png"
+   "ikon": "res://assets/katalog/manor.png",
+   "ukuran_asli": [
+    217.6,
+    255.4
+   ],
+   "tapak_asli": [
+    6,
+    3
+   ]
   },
   "vine_log_fence": {
    "nama": "Vine Log Fence",
@@ -898,7 +1250,15 @@
    "kristal": 0,
    "desk": "Long log fence with vines.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/vine_log_fence.png"
+   "ikon": "res://assets/katalog/vine_log_fence.png",
+   "ukuran_asli": [
+    110.1,
+    31.0
+   ],
+   "tapak_asli": [
+    3,
+    1
+   ]
   },
   "log_fence_post": {
    "nama": "Log Fence Post",
@@ -918,7 +1278,15 @@
    "kristal": 0,
    "desk": "A tall log post section.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/log_fence_post.png"
+   "ikon": "res://assets/katalog/log_fence_post.png",
+   "ukuran_asli": [
+    43.8,
+    76.5
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "log_arch_gate": {
    "nama": "Log Arch Gate",
@@ -938,7 +1306,15 @@
    "kristal": 0,
    "desk": "An arched gateway made of logs.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/log_arch_gate.png"
+   "ikon": "res://assets/katalog/log_arch_gate.png",
+   "ukuran_asli": [
+    67.2,
+    48.3
+   ],
+   "tapak_asli": [
+    2,
+    1
+   ]
   },
   "log_fence": {
    "nama": "Log Fence",
@@ -958,7 +1334,15 @@
    "kristal": 0,
    "desk": "Medium log fence.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/log_fence.png"
+   "ikon": "res://assets/katalog/log_fence.png",
+   "ukuran_asli": [
+    54.1,
+    31.0
+   ],
+   "tapak_asli": [
+    2,
+    1
+   ]
   },
   "short_log_fence": {
    "nama": "Short Log Fence",
@@ -978,7 +1362,15 @@
    "kristal": 0,
    "desk": "Short log fence.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/short_log_fence.png"
+   "ikon": "res://assets/katalog/short_log_fence.png",
+   "ukuran_asli": [
+    32.6,
+    31.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "heart_picket_fence": {
    "nama": "Heart Picket Fence",
@@ -998,7 +1390,15 @@
    "kristal": 0,
    "desk": "Long white picket fence with hearts.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/heart_picket_fence.png"
+   "ikon": "res://assets/katalog/heart_picket_fence.png",
+   "ukuran_asli": [
+    110.7,
+    31.0
+   ],
+   "tapak_asli": [
+    3,
+    1
+   ]
   },
   "arrow_sign_board": {
    "nama": "Arrow Sign Board",
@@ -1006,8 +1406,8 @@
    "musim": "",
    "gambar": "res://assets/katalog/arrow_sign_board.png",
    "ukuran": [
-    25.0,
-    77.4
+    23.5,
+    72.9
    ],
    "tapak": [
     1,
@@ -1018,7 +1418,15 @@
    "kristal": 0,
    "desk": "A post full of arrow signs.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/arrow_sign_board.png"
+   "ikon": "res://assets/katalog/arrow_sign_board.png",
+   "ukuran_asli": [
+    25.0,
+    77.4
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "picket_fence": {
    "nama": "Picket Fence",
@@ -1038,7 +1446,15 @@
    "kristal": 0,
    "desk": "Medium picket fence.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/picket_fence.png"
+   "ikon": "res://assets/katalog/picket_fence.png",
+   "ukuran_asli": [
+    43.8,
+    31.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "short_picket_fence": {
    "nama": "Short Picket Fence",
@@ -1058,7 +1474,15 @@
    "kristal": 0,
    "desk": "Short picket fence.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/short_picket_fence.png"
+   "ikon": "res://assets/katalog/short_picket_fence.png",
+   "ukuran_asli": [
+    34.2,
+    31.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "picket_gate": {
    "nama": "Picket Gate",
@@ -1078,7 +1502,15 @@
    "kristal": 0,
    "desk": "A double gate with lanterns.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/picket_gate.png"
+   "ikon": "res://assets/katalog/picket_gate.png",
+   "ukuran_asli": [
+    66.2,
+    33.6
+   ],
+   "tapak_asli": [
+    2,
+    1
+   ]
   },
   "long_stone_wall": {
    "nama": "Long Stone Wall",
@@ -1098,7 +1530,15 @@
    "kristal": 0,
    "desk": "Mossy stone wall.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/long_stone_wall.png"
+   "ikon": "res://assets/katalog/long_stone_wall.png",
+   "ukuran_asli": [
+    109.8,
+    26.6
+   ],
+   "tapak_asli": [
+    3,
+    1
+   ]
   },
   "stone_wall_post": {
    "nama": "Stone Wall Post",
@@ -1118,7 +1558,15 @@
    "kristal": 0,
    "desk": "A narrow stone wall section.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/stone_wall_post.png"
+   "ikon": "res://assets/katalog/stone_wall_post.png",
+   "ukuran_asli": [
+    21.1,
+    35.5
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "stone_wall_corner": {
    "nama": "Stone Wall Corner",
@@ -1138,7 +1586,15 @@
    "kristal": 0,
    "desk": "Stone wall corner.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/stone_wall_corner.png"
+   "ikon": "res://assets/katalog/stone_wall_corner.png",
+   "ukuran_asli": [
+    51.8,
+    29.4
+   ],
+   "tapak_asli": [
+    2,
+    1
+   ]
   },
   "stone_wall_end": {
    "nama": "Stone Wall End",
@@ -1158,7 +1614,15 @@
    "kristal": 0,
    "desk": "Stone wall end piece.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/stone_wall_end.png"
+   "ikon": "res://assets/katalog/stone_wall_end.png",
+   "ukuran_asli": [
+    36.5,
+    32.6
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "stone_arch": {
    "nama": "Stone Arch",
@@ -1178,7 +1642,15 @@
    "kristal": 0,
    "desk": "An open stone archway.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/stone_arch.png"
+   "ikon": "res://assets/katalog/stone_arch.png",
+   "ukuran_asli": [
+    65.6,
+    32.6
+   ],
+   "tapak_asli": [
+    2,
+    1
+   ]
   },
   "stone_gate": {
    "nama": "Stone Gate",
@@ -1198,7 +1670,15 @@
    "kristal": 0,
    "desk": "A stone arch with an iron gate.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/stone_gate.png"
+   "ikon": "res://assets/katalog/stone_gate.png",
+   "ukuran_asli": [
+    64.6,
+    39.4
+   ],
+   "tapak_asli": [
+    2,
+    1
+   ]
   },
   "stone_wall": {
    "nama": "Stone Wall",
@@ -1218,7 +1698,15 @@
    "kristal": 0,
    "desk": "Medium stone wall.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/stone_wall.png"
+   "ikon": "res://assets/katalog/stone_wall.png",
+   "ukuran_asli": [
+    72.6,
+    26.2
+   ],
+   "tapak_asli": [
+    2,
+    1
+   ]
   },
   "short_stone_wall": {
    "nama": "Short Stone Wall",
@@ -1238,7 +1726,15 @@
    "kristal": 0,
    "desk": "Short stone wall.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/short_stone_wall.png"
+   "ikon": "res://assets/katalog/short_stone_wall.png",
+   "ukuran_asli": [
+    31.7,
+    25.6
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "stone_wall_tower": {
    "nama": "Stone Wall Tower",
@@ -1258,7 +1754,15 @@
    "kristal": 0,
    "desk": "Stone wall with a raised end.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/stone_wall_tower.png"
+   "ikon": "res://assets/katalog/stone_wall_tower.png",
+   "ukuran_asli": [
+    41.3,
+    35.8
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "stone_wall_step": {
    "nama": "Stone Wall Step",
@@ -1278,7 +1782,15 @@
    "kristal": 0,
    "desk": "Stepped stone wall.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/stone_wall_step.png"
+   "ikon": "res://assets/katalog/stone_wall_step.png",
+   "ukuran_asli": [
+    37.4,
+    36.8
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "low_stone_wall": {
    "nama": "Low Stone Wall",
@@ -1298,7 +1810,15 @@
    "kristal": 0,
    "desk": "Low stone wall.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/low_stone_wall.png"
+   "ikon": "res://assets/katalog/low_stone_wall.png",
+   "ukuran_asli": [
+    39.4,
+    25.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "mushroom_fence": {
    "nama": "Mushroom Fence",
@@ -1318,7 +1838,15 @@
    "kristal": 0,
    "desk": "Long fence topped with mushrooms.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/mushroom_fence.png"
+   "ikon": "res://assets/katalog/mushroom_fence.png",
+   "ukuran_asli": [
+    100.8,
+    31.7
+   ],
+   "tapak_asli": [
+    3,
+    1
+   ]
   },
   "mushroom_post": {
    "nama": "Mushroom Post",
@@ -1338,7 +1866,15 @@
    "kristal": 0,
    "desk": "Tall mushroom fence post.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/mushroom_post.png"
+   "ikon": "res://assets/katalog/mushroom_post.png",
+   "ukuran_asli": [
+    39.0,
+    76.8
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "mushroom_post_pair": {
    "nama": "Mushroom Post Pair",
@@ -1358,7 +1894,15 @@
    "kristal": 0,
    "desk": "Two mushroom posts.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/mushroom_post_pair.png"
+   "ikon": "res://assets/katalog/mushroom_post_pair.png",
+   "ukuran_asli": [
+    13.8,
+    53.4
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "mushroom_fence_corner": {
    "nama": "Mushroom Fence Corner",
@@ -1378,7 +1922,15 @@
    "kristal": 0,
    "desk": "Mushroom fence corner.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/mushroom_fence_corner.png"
+   "ikon": "res://assets/katalog/mushroom_fence_corner.png",
+   "ukuran_asli": [
+    42.9,
+    34.9
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "short_mushroom_fence": {
    "nama": "Short Mushroom Fence",
@@ -1398,7 +1950,15 @@
    "kristal": 0,
    "desk": "Short mushroom fence.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/short_mushroom_fence.png"
+   "ikon": "res://assets/katalog/short_mushroom_fence.png",
+   "ukuran_asli": [
+    37.1,
+    29.8
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "mushroom_gate": {
    "nama": "Mushroom Gate",
@@ -1418,7 +1978,15 @@
    "kristal": 0,
    "desk": "A magical mushroom gate.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/mushroom_gate.png"
+   "ikon": "res://assets/katalog/mushroom_gate.png",
+   "ukuran_asli": [
+    60.2,
+    56.6
+   ],
+   "tapak_asli": [
+    2,
+    1
+   ]
   },
   "mushroom_fence_piece": {
    "nama": "Mushroom Fence Piece",
@@ -1438,7 +2006,15 @@
    "kristal": 0,
    "desk": "Mushroom fence piece.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/mushroom_fence_piece.png"
+   "ikon": "res://assets/katalog/mushroom_fence_piece.png",
+   "ukuran_asli": [
+    46.4,
+    31.4
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "mushroom_fence_rail": {
    "nama": "Mushroom Fence Rail",
@@ -1458,7 +2034,15 @@
    "kristal": 0,
    "desk": "Mushroom fence rail.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/mushroom_fence_rail.png"
+   "ikon": "res://assets/katalog/mushroom_fence_rail.png",
+   "ukuran_asli": [
+    46.1,
+    31.4
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "mushroom_fence_bend": {
    "nama": "Mushroom Fence Bend",
@@ -1478,7 +2062,15 @@
    "kristal": 0,
    "desk": "Mushroom fence bend.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/mushroom_fence_bend.png"
+   "ikon": "res://assets/katalog/mushroom_fence_bend.png",
+   "ukuran_asli": [
+    35.2,
+    32.3
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "mushroom_fence_bit": {
    "nama": "Mushroom Fence Bit",
@@ -1498,7 +2090,15 @@
    "kristal": 0,
    "desk": "Small mushroom fence.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/mushroom_fence_bit.png"
+   "ikon": "res://assets/katalog/mushroom_fence_bit.png",
+   "ukuran_asli": [
+    39.0,
+    32.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "cherry_blossom_tree": {
    "nama": "Cherry Blossom Tree",
@@ -1506,8 +2106,8 @@
    "musim": "Spring",
    "gambar": "res://assets/katalog/cherry_blossom_tree.png",
    "ukuran": [
-    84.0,
-    97.2
+    364.5,
+    421.8
    ],
    "tapak": [
     1,
@@ -1518,7 +2118,15 @@
    "kristal": 0,
    "desk": "A decorative tree. Best in Spring.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/cherry_blossom_tree.png"
+   "ikon": "res://assets/katalog/cherry_blossom_tree.png",
+   "ukuran_asli": [
+    84.0,
+    97.2
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "white_blossom_tree": {
    "nama": "White Blossom Tree",
@@ -1526,8 +2134,8 @@
    "musim": "Spring",
    "gambar": "res://assets/katalog/white_blossom_tree.png",
    "ukuran": [
-    93.6,
-    107.4
+    406.2,
+    466.0
    ],
    "tapak": [
     1,
@@ -1538,7 +2146,15 @@
    "kristal": 0,
    "desk": "A decorative tree. Best in Spring.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/white_blossom_tree.png"
+   "ikon": "res://assets/katalog/white_blossom_tree.png",
+   "ukuran_asli": [
+    93.6,
+    107.4
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "oak_tree": {
    "nama": "Oak Tree",
@@ -1546,8 +2162,8 @@
    "musim": "Spring",
    "gambar": "res://assets/katalog/oak_tree.png",
    "ukuran": [
-    94.2,
-    112.2
+    408.8,
+    486.9
    ],
    "tapak": [
     1,
@@ -1558,7 +2174,15 @@
    "kristal": 0,
    "desk": "A decorative tree. Best in Spring.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/oak_tree.png"
+   "ikon": "res://assets/katalog/oak_tree.png",
+   "ukuran_asli": [
+    94.2,
+    112.2
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "pine_tree": {
    "nama": "Pine Tree",
@@ -1566,8 +2190,8 @@
    "musim": "Spring",
    "gambar": "res://assets/katalog/pine_tree.png",
    "ukuran": [
-    72.6,
-    114.6
+    315.0,
+    497.3
    ],
    "tapak": [
     1,
@@ -1578,7 +2202,15 @@
    "kristal": 0,
    "desk": "A decorative tree. Best in Spring.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/pine_tree.png"
+   "ikon": "res://assets/katalog/pine_tree.png",
+   "ukuran_asli": [
+    72.6,
+    114.6
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "birch_tree": {
    "nama": "Birch Tree",
@@ -1586,8 +2218,8 @@
    "musim": "Spring",
    "gambar": "res://assets/katalog/birch_tree.png",
    "ukuran": [
-    71.4,
-    114.6
+    309.8,
+    497.3
    ],
    "tapak": [
     1,
@@ -1598,7 +2230,15 @@
    "kristal": 0,
    "desk": "A decorative tree. Best in Spring.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/birch_tree.png"
+   "ikon": "res://assets/katalog/birch_tree.png",
+   "ukuran_asli": [
+    71.4,
+    114.6
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "willow_tree": {
    "nama": "Willow Tree",
@@ -1606,8 +2246,8 @@
    "musim": "Spring",
    "gambar": "res://assets/katalog/willow_tree.png",
    "ukuran": [
-    96.6,
-    111.0
+    419.2,
+    481.7
    ],
    "tapak": [
     1,
@@ -1618,7 +2258,15 @@
    "kristal": 0,
    "desk": "A decorative tree. Best in Spring.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/willow_tree.png"
+   "ikon": "res://assets/katalog/willow_tree.png",
+   "ukuran_asli": [
+    96.6,
+    111.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "young_tree": {
    "nama": "Young Tree",
@@ -1626,8 +2274,8 @@
    "musim": "Spring",
    "gambar": "res://assets/katalog/young_tree.png",
    "ukuran": [
-    66.0,
-    86.4
+    185.6,
+    243.0
    ],
    "tapak": [
     1,
@@ -1638,7 +2286,15 @@
    "kristal": 0,
    "desk": "A decorative tree. Best in Spring.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/young_tree.png"
+   "ikon": "res://assets/katalog/young_tree.png",
+   "ukuran_asli": [
+    66.0,
+    86.4
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "sapling": {
    "nama": "Sapling",
@@ -1646,8 +2302,8 @@
    "musim": "Spring",
    "gambar": "res://assets/katalog/sapling.png",
    "ukuran": [
-    35.4,
-    60.0
+    71.7,
+    121.5
    ],
    "tapak": [
     1,
@@ -1658,7 +2314,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Spring.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/sapling.png"
+   "ikon": "res://assets/katalog/sapling.png",
+   "ukuran_asli": [
+    35.4,
+    60.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "tree_stump": {
    "nama": "Tree Stump",
@@ -1678,7 +2342,15 @@
    "kristal": 0,
    "desk": "A natural decoration. Best in Spring.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/tree_stump.png"
+   "ikon": "res://assets/katalog/tree_stump.png",
+   "ukuran_asli": [
+    59.4,
+    49.8
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "mossy_flower_log": {
    "nama": "Mossy Flower Log",
@@ -1698,7 +2370,15 @@
    "kristal": 0,
    "desk": "A natural decoration. Best in Spring.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/mossy_flower_log.png"
+   "ikon": "res://assets/katalog/mossy_flower_log.png",
+   "ukuran_asli": [
+    98.4,
+    57.0
+   ],
+   "tapak_asli": [
+    2,
+    1
+   ]
   },
   "small_pine": {
    "nama": "Small Pine",
@@ -1706,8 +2386,8 @@
    "musim": "Spring",
    "gambar": "res://assets/katalog/small_pine.png",
    "ukuran": [
-    61.8,
-    88.8
+    169.1,
+    243.0
    ],
    "tapak": [
     1,
@@ -1718,7 +2398,15 @@
    "kristal": 0,
    "desk": "A decorative tree. Best in Spring.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/small_pine.png"
+   "ikon": "res://assets/katalog/small_pine.png",
+   "ukuran_asli": [
+    61.8,
+    88.8
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "sprouting_stump": {
    "nama": "Sprouting Stump",
@@ -1738,7 +2426,15 @@
    "kristal": 0,
    "desk": "A natural decoration. Best in Spring.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/sprouting_stump.png"
+   "ikon": "res://assets/katalog/sprouting_stump.png",
+   "ukuran_asli": [
+    72.6,
+    66.0
+   ],
+   "tapak_asli": [
+    2,
+    1
+   ]
   },
   "blossom_log": {
    "nama": "Blossom Log",
@@ -1758,7 +2454,15 @@
    "kristal": 0,
    "desk": "A natural decoration. Best in Spring.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/blossom_log.png"
+   "ikon": "res://assets/katalog/blossom_log.png",
+   "ukuran_asli": [
+    98.4,
+    59.4
+   ],
+   "tapak_asli": [
+    2,
+    1
+   ]
   },
   "green_bush": {
    "nama": "Green Bush",
@@ -1778,7 +2482,15 @@
    "kristal": 0,
    "desk": "A natural decoration. Best in Spring.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/green_bush.png"
+   "ikon": "res://assets/katalog/green_bush.png",
+   "ukuran_asli": [
+    55.2,
+    50.4
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "pink_flower_bush": {
    "nama": "Pink Flower Bush",
@@ -1798,7 +2510,15 @@
    "kristal": 0,
    "desk": "A natural decoration. Best in Spring.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/pink_flower_bush.png"
+   "ikon": "res://assets/katalog/pink_flower_bush.png",
+   "ukuran_asli": [
+    60.6,
+    51.6
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "white_flower_bush": {
    "nama": "White Flower Bush",
@@ -1818,7 +2538,15 @@
    "kristal": 0,
    "desk": "A natural decoration. Best in Spring.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/white_flower_bush.png"
+   "ikon": "res://assets/katalog/white_flower_bush.png",
+   "ukuran_asli": [
+    58.2,
+    53.4
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "round_bush": {
    "nama": "Round Bush",
@@ -1838,7 +2566,15 @@
    "kristal": 0,
    "desk": "A natural decoration. Best in Spring.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/round_bush.png"
+   "ikon": "res://assets/katalog/round_bush.png",
+   "ukuran_asli": [
+    74.4,
+    66.0
+   ],
+   "tapak_asli": [
+    2,
+    1
+   ]
   },
   "azalea_bush": {
    "nama": "Azalea Bush",
@@ -1858,7 +2594,15 @@
    "kristal": 0,
    "desk": "A natural decoration. Best in Spring.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/azalea_bush.png"
+   "ikon": "res://assets/katalog/azalea_bush.png",
+   "ukuran_asli": [
+    83.4,
+    67.8
+   ],
+   "tapak_asli": [
+    2,
+    1
+   ]
   },
   "hydrangea_bush": {
    "nama": "Hydrangea Bush",
@@ -1878,7 +2622,15 @@
    "kristal": 0,
    "desk": "A natural decoration. Best in Spring.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/hydrangea_bush.png"
+   "ikon": "res://assets/katalog/hydrangea_bush.png",
+   "ukuran_asli": [
+    68.4,
+    70.2
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "blossom_shrub": {
    "nama": "Blossom Shrub",
@@ -1898,7 +2650,15 @@
    "kristal": 0,
    "desk": "A natural decoration. Best in Spring.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/blossom_shrub.png"
+   "ikon": "res://assets/katalog/blossom_shrub.png",
+   "ukuran_asli": [
+    53.4,
+    72.6
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "tall_blossom_shrub": {
    "nama": "Tall Blossom Shrub",
@@ -1918,7 +2678,15 @@
    "kristal": 0,
    "desk": "A natural decoration. Best in Spring.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/tall_blossom_shrub.png"
+   "ikon": "res://assets/katalog/tall_blossom_shrub.png",
+   "ukuran_asli": [
+    55.2,
+    83.4
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "yellow_tulip": {
    "nama": "Yellow Tulip",
@@ -1926,8 +2694,8 @@
    "musim": "Spring",
    "gambar": "res://assets/katalog/yellow_tulip.png",
    "ukuran": [
-    31.2,
-    45.6
+    17.2,
+    25.1
    ],
    "tapak": [
     1,
@@ -1938,7 +2706,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Spring.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/yellow_tulip.png"
+   "ikon": "res://assets/katalog/yellow_tulip.png",
+   "ukuran_asli": [
+    31.2,
+    45.6
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "red_tulip": {
    "nama": "Red Tulip",
@@ -1946,8 +2722,8 @@
    "musim": "Spring",
    "gambar": "res://assets/katalog/red_tulip.png",
    "ukuran": [
-    29.4,
-    46.8
+    16.2,
+    25.7
    ],
    "tapak": [
     1,
@@ -1958,7 +2734,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Spring.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/red_tulip.png"
+   "ikon": "res://assets/katalog/red_tulip.png",
+   "ukuran_asli": [
+    29.4,
+    46.8
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "daisies": {
    "nama": "Daisies",
@@ -1966,8 +2750,8 @@
    "musim": "Spring",
    "gambar": "res://assets/katalog/daisies.png",
    "ukuran": [
-    41.4,
-    46.8
+    22.8,
+    25.7
    ],
    "tapak": [
     1,
@@ -1978,7 +2762,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Spring.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/daisies.png"
+   "ikon": "res://assets/katalog/daisies.png",
+   "ukuran_asli": [
+    41.4,
+    46.8
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "dandelions": {
    "nama": "Dandelions",
@@ -1986,8 +2778,8 @@
    "musim": "Spring",
    "gambar": "res://assets/katalog/dandelions.png",
    "ukuran": [
-    41.4,
-    40.2
+    22.8,
+    22.1
    ],
    "tapak": [
     1,
@@ -1998,7 +2790,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Spring.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/dandelions.png"
+   "ikon": "res://assets/katalog/dandelions.png",
+   "ukuran_asli": [
+    41.4,
+    40.2
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "crocus": {
    "nama": "Crocus",
@@ -2006,8 +2806,8 @@
    "musim": "Spring",
    "gambar": "res://assets/katalog/crocus.png",
    "ukuran": [
-    26.4,
-    40.2
+    14.5,
+    22.1
    ],
    "tapak": [
     1,
@@ -2018,7 +2818,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Spring.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/crocus.png"
+   "ikon": "res://assets/katalog/crocus.png",
+   "ukuran_asli": [
+    26.4,
+    40.2
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "bluebells": {
    "nama": "Bluebells",
@@ -2026,8 +2834,8 @@
    "musim": "Spring",
    "gambar": "res://assets/katalog/bluebells.png",
    "ukuran": [
-    34.2,
-    42.6
+    18.8,
+    23.4
    ],
    "tapak": [
     1,
@@ -2038,7 +2846,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Spring.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/bluebells.png"
+   "ikon": "res://assets/katalog/bluebells.png",
+   "ukuran_asli": [
+    34.2,
+    42.6
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "lily_of_the_valley": {
    "nama": "Lily of the Valley",
@@ -2046,8 +2862,8 @@
    "musim": "Spring",
    "gambar": "res://assets/katalog/lily_of_the_valley.png",
    "ukuran": [
-    39.0,
-    48.0
+    21.5,
+    26.4
    ],
    "tapak": [
     1,
@@ -2058,7 +2874,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Spring.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/lily_of_the_valley.png"
+   "ikon": "res://assets/katalog/lily_of_the_valley.png",
+   "ukuran_asli": [
+    39.0,
+    48.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "clover": {
    "nama": "Clover",
@@ -2066,8 +2890,8 @@
    "musim": "Spring",
    "gambar": "res://assets/katalog/clover.png",
    "ukuran": [
-    36.0,
-    36.0
+    19.8,
+    19.8
    ],
    "tapak": [
     1,
@@ -2078,7 +2902,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Spring.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/clover.png"
+   "ikon": "res://assets/katalog/clover.png",
+   "ukuran_asli": [
+    36.0,
+    36.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "fern_sprout": {
    "nama": "Fern Sprout",
@@ -2086,8 +2918,8 @@
    "musim": "Spring",
    "gambar": "res://assets/katalog/fern_sprout.png",
    "ukuran": [
-    35.4,
-    49.2
+    19.5,
+    27.1
    ],
    "tapak": [
     1,
@@ -2098,7 +2930,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Spring.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/fern_sprout.png"
+   "ikon": "res://assets/katalog/fern_sprout.png",
+   "ukuran_asli": [
+    35.4,
+    49.2
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "tall_grass": {
    "nama": "Tall Grass",
@@ -2106,8 +2946,8 @@
    "musim": "Spring",
    "gambar": "res://assets/katalog/tall_grass.png",
    "ukuran": [
-    48.0,
-    55.8
+    26.4,
+    30.7
    ],
    "tapak": [
     1,
@@ -2118,7 +2958,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Spring.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/tall_grass.png"
+   "ikon": "res://assets/katalog/tall_grass.png",
+   "ukuran_asli": [
+    48.0,
+    55.8
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "short_grass": {
    "nama": "Short Grass",
@@ -2126,8 +2974,8 @@
    "musim": "Spring",
    "gambar": "res://assets/katalog/short_grass.png",
    "ukuran": [
-    44.4,
-    37.8
+    24.4,
+    20.8
    ],
    "tapak": [
     1,
@@ -2138,7 +2986,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Spring.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/short_grass.png"
+   "ikon": "res://assets/katalog/short_grass.png",
+   "ukuran_asli": [
+    44.4,
+    37.8
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "cattails": {
    "nama": "Cattails",
@@ -2158,7 +3014,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Spring.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/cattails.png"
+   "ikon": "res://assets/katalog/cattails.png",
+   "ukuran_asli": [
+    38.4,
+    60.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "pink_flower_patch": {
    "nama": "Pink Flower Patch",
@@ -2178,7 +3042,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Spring.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/pink_flower_patch.png"
+   "ikon": "res://assets/katalog/pink_flower_patch.png",
+   "ukuran_asli": [
+    87.0,
+    69.6
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "yellow_flower_patch": {
    "nama": "Yellow Flower Patch",
@@ -2198,7 +3070,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Spring.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/yellow_flower_patch.png"
+   "ikon": "res://assets/katalog/yellow_flower_patch.png",
+   "ukuran_asli": [
+    87.0,
+    69.6
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "mossy_boulder": {
    "nama": "Mossy Boulder",
@@ -2218,7 +3098,15 @@
    "kristal": 0,
    "desk": "A natural decoration. Best in Spring.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/mossy_boulder.png"
+   "ikon": "res://assets/katalog/mossy_boulder.png",
+   "ukuran_asli": [
+    87.0,
+    63.6
+   ],
+   "tapak_asli": [
+    2,
+    1
+   ]
   },
   "mossy_rock": {
    "nama": "Mossy Rock",
@@ -2238,7 +3126,15 @@
    "kristal": 0,
    "desk": "A natural decoration. Best in Spring.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/mossy_rock.png"
+   "ikon": "res://assets/katalog/mossy_rock.png",
+   "ukuran_asli": [
+    46.8,
+    43.8
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "pebbles": {
    "nama": "Pebbles",
@@ -2258,7 +3154,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Spring.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/pebbles.png"
+   "ikon": "res://assets/katalog/pebbles.png",
+   "ukuran_asli": [
+    28.2,
+    23.4
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "red_maple": {
    "nama": "Red Maple",
@@ -2266,8 +3170,8 @@
    "musim": "Autumn",
    "gambar": "res://assets/katalog/red_maple.png",
    "ukuran": [
-    78.0,
-    88.8
+    338.5,
+    385.3
    ],
    "tapak": [
     1,
@@ -2278,7 +3182,15 @@
    "kristal": 0,
    "desk": "A decorative tree. Best in Autumn.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/red_maple.png"
+   "ikon": "res://assets/katalog/red_maple.png",
+   "ukuran_asli": [
+    78.0,
+    88.8
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "orange_tree": {
    "nama": "Orange Tree",
@@ -2286,8 +3198,8 @@
    "musim": "Autumn",
    "gambar": "res://assets/katalog/orange_tree.png",
    "ukuran": [
-    78.6,
-    94.2
+    341.1,
+    408.8
    ],
    "tapak": [
     1,
@@ -2298,7 +3210,15 @@
    "kristal": 0,
    "desk": "A decorative tree. Best in Autumn.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/orange_tree.png"
+   "ikon": "res://assets/katalog/orange_tree.png",
+   "ukuran_asli": [
+    78.6,
+    94.2
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "golden_tree": {
    "nama": "Golden Tree",
@@ -2306,8 +3226,8 @@
    "musim": "Autumn",
    "gambar": "res://assets/katalog/golden_tree.png",
    "ukuran": [
-    72.6,
-    101.4
+    315.0,
+    440.0
    ],
    "tapak": [
     1,
@@ -2318,7 +3238,15 @@
    "kristal": 0,
    "desk": "A decorative tree. Best in Autumn.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/golden_tree.png"
+   "ikon": "res://assets/katalog/golden_tree.png",
+   "ukuran_asli": [
+    72.6,
+    101.4
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "turning_oak": {
    "nama": "Turning Oak",
@@ -2326,8 +3254,8 @@
    "musim": "Autumn",
    "gambar": "res://assets/katalog/turning_oak.png",
    "ukuran": [
-    88.2,
-    111.0
+    382.7,
+    481.7
    ],
    "tapak": [
     1,
@@ -2338,7 +3266,15 @@
    "kristal": 0,
    "desk": "A decorative tree. Best in Autumn.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/turning_oak.png"
+   "ikon": "res://assets/katalog/turning_oak.png",
+   "ukuran_asli": [
+    88.2,
+    111.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "golden_birch": {
    "nama": "Golden Birch",
@@ -2346,8 +3282,8 @@
    "musim": "Autumn",
    "gambar": "res://assets/katalog/golden_birch.png",
    "ukuran": [
-    64.2,
-    113.4
+    278.6,
+    492.1
    ],
    "tapak": [
     1,
@@ -2358,7 +3294,15 @@
    "kristal": 0,
    "desk": "A decorative tree. Best in Autumn.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/golden_birch.png"
+   "ikon": "res://assets/katalog/golden_birch.png",
+   "ukuran_asli": [
+    64.2,
+    113.4
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "autumn_pine": {
    "nama": "Autumn Pine",
@@ -2366,8 +3310,8 @@
    "musim": "Autumn",
    "gambar": "res://assets/katalog/autumn_pine.png",
    "ukuran": [
-    60.6,
-    114.6
+    263.0,
+    497.3
    ],
    "tapak": [
     1,
@@ -2378,7 +3322,15 @@
    "kristal": 0,
    "desk": "A decorative tree. Best in Autumn.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/autumn_pine.png"
+   "ikon": "res://assets/katalog/autumn_pine.png",
+   "ukuran_asli": [
+    60.6,
+    114.6
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "bare_tree": {
    "nama": "Bare Tree",
@@ -2386,8 +3338,8 @@
    "musim": "Autumn",
    "gambar": "res://assets/katalog/bare_tree.png",
    "ukuran": [
-    73.2,
-    106.8
+    317.6,
+    463.4
    ],
    "tapak": [
     1,
@@ -2398,7 +3350,15 @@
    "kristal": 0,
    "desk": "A decorative tree. Best in Autumn.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/bare_tree.png"
+   "ikon": "res://assets/katalog/bare_tree.png",
+   "ukuran_asli": [
+    73.2,
+    106.8
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "small_maple": {
    "nama": "Small Maple",
@@ -2406,8 +3366,8 @@
    "musim": "Autumn",
    "gambar": "res://assets/katalog/small_maple.png",
    "ukuran": [
-    52.2,
-    59.4
+    106.8,
+    121.5
    ],
    "tapak": [
     1,
@@ -2418,7 +3378,15 @@
    "kristal": 0,
    "desk": "A decorative tree. Best in Autumn.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/small_maple.png"
+   "ikon": "res://assets/katalog/small_maple.png",
+   "ukuran_asli": [
+    52.2,
+    59.4
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "maple_sapling": {
    "nama": "Maple Sapling",
@@ -2426,8 +3394,8 @@
    "musim": "Autumn",
    "gambar": "res://assets/katalog/maple_sapling.png",
    "ukuran": [
-    48.6,
-    60.6
+    97.4,
+    121.5
    ],
    "tapak": [
     1,
@@ -2438,7 +3406,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Autumn.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/maple_sapling.png"
+   "ikon": "res://assets/katalog/maple_sapling.png",
+   "ukuran_asli": [
+    48.6,
+    60.6
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "red_sapling": {
    "nama": "Red Sapling",
@@ -2446,8 +3422,8 @@
    "musim": "Autumn",
    "gambar": "res://assets/katalog/red_sapling.png",
    "ukuran": [
-    42.6,
-    60.6
+    85.4,
+    121.5
    ],
    "tapak": [
     1,
@@ -2458,7 +3434,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Autumn.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/red_sapling.png"
+   "ikon": "res://assets/katalog/red_sapling.png",
+   "ukuran_asli": [
+    42.6,
+    60.6
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "leafy_stump": {
    "nama": "Leafy Stump",
@@ -2478,7 +3462,15 @@
    "kristal": 0,
    "desk": "A natural decoration. Best in Autumn.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/leafy_stump.png"
+   "ikon": "res://assets/katalog/leafy_stump.png",
+   "ukuran_asli": [
+    55.8,
+    45.6
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "mushroom_log": {
    "nama": "Mushroom Log",
@@ -2498,7 +3490,15 @@
    "kristal": 0,
    "desk": "A natural decoration. Best in Autumn.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/mushroom_log.png"
+   "ikon": "res://assets/katalog/mushroom_log.png",
+   "ukuran_asli": [
+    105.0,
+    49.8
+   ],
+   "tapak_asli": [
+    3,
+    1
+   ]
   },
   "little_stump": {
    "nama": "Little Stump",
@@ -2518,7 +3518,15 @@
    "kristal": 0,
    "desk": "A natural decoration. Best in Autumn.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/little_stump.png"
+   "ikon": "res://assets/katalog/little_stump.png",
+   "ukuran_asli": [
+    38.4,
+    31.2
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "old_stump": {
    "nama": "Old Stump",
@@ -2538,7 +3546,15 @@
    "kristal": 0,
    "desk": "A natural decoration. Best in Autumn.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/old_stump.png"
+   "ikon": "res://assets/katalog/old_stump.png",
+   "ukuran_asli": [
+    50.4,
+    40.8
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "mossy_log": {
    "nama": "Mossy Log",
@@ -2558,7 +3574,15 @@
    "kristal": 0,
    "desk": "A natural decoration. Best in Autumn.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/mossy_log.png"
+   "ikon": "res://assets/katalog/mossy_log.png",
+   "ukuran_asli": [
+    99.6,
+    43.8
+   ],
+   "tapak_asli": [
+    2,
+    1
+   ]
   },
   "orange_bush": {
    "nama": "Orange Bush",
@@ -2578,7 +3602,15 @@
    "kristal": 0,
    "desk": "A natural decoration. Best in Autumn.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/orange_bush.png"
+   "ikon": "res://assets/katalog/orange_bush.png",
+   "ukuran_asli": [
+    60.6,
+    54.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "crimson_bush": {
    "nama": "Crimson Bush",
@@ -2598,7 +3630,15 @@
    "kristal": 0,
    "desk": "A natural decoration. Best in Autumn.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/crimson_bush.png"
+   "ikon": "res://assets/katalog/crimson_bush.png",
+   "ukuran_asli": [
+    59.4,
+    52.2
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "yellow_bush": {
    "nama": "Yellow Bush",
@@ -2618,7 +3658,15 @@
    "kristal": 0,
    "desk": "A natural decoration. Best in Autumn.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/yellow_bush.png"
+   "ikon": "res://assets/katalog/yellow_bush.png",
+   "ukuran_asli": [
+    59.4,
+    52.2
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "berry_bush": {
    "nama": "Berry Bush",
@@ -2638,7 +3686,15 @@
    "kristal": 0,
    "desk": "A natural decoration. Best in Autumn.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/berry_bush.png"
+   "ikon": "res://assets/katalog/berry_bush.png",
+   "ukuran_asli": [
+    57.6,
+    48.6
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "marigolds": {
    "nama": "Marigolds",
@@ -2646,8 +3702,8 @@
    "musim": "Autumn",
    "gambar": "res://assets/katalog/marigolds.png",
    "ukuran": [
-    48.0,
-    46.8
+    26.4,
+    25.7
    ],
    "tapak": [
     1,
@@ -2658,7 +3714,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Autumn.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/marigolds.png"
+   "ikon": "res://assets/katalog/marigolds.png",
+   "ukuran_asli": [
+    48.0,
+    46.8
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "asters": {
    "nama": "Asters",
@@ -2666,8 +3730,8 @@
    "musim": "Autumn",
    "gambar": "res://assets/katalog/asters.png",
    "ukuran": [
-    43.8,
-    47.4
+    24.1,
+    26.1
    ],
    "tapak": [
     1,
@@ -2678,7 +3742,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Autumn.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/asters.png"
+   "ikon": "res://assets/katalog/asters.png",
+   "ukuran_asli": [
+    43.8,
+    47.4
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "yellow_marigolds": {
    "nama": "Yellow Marigolds",
@@ -2686,8 +3758,8 @@
    "musim": "Autumn",
    "gambar": "res://assets/katalog/yellow_marigolds.png",
    "ukuran": [
-    44.4,
-    46.8
+    24.4,
+    25.7
    ],
    "tapak": [
     1,
@@ -2698,7 +3770,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Autumn.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/yellow_marigolds.png"
+   "ikon": "res://assets/katalog/yellow_marigolds.png",
+   "ukuran_asli": [
+    44.4,
+    46.8
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "spider_lily": {
    "nama": "Spider Lily",
@@ -2706,8 +3786,8 @@
    "musim": "Autumn",
    "gambar": "res://assets/katalog/spider_lily.png",
    "ukuran": [
-    45.0,
-    48.0
+    24.8,
+    26.4
    ],
    "tapak": [
     1,
@@ -2718,7 +3798,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Autumn.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/spider_lily.png"
+   "ikon": "res://assets/katalog/spider_lily.png",
+   "ukuran_asli": [
+    45.0,
+    48.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "autumn_cattails": {
    "nama": "Autumn Cattails",
@@ -2738,7 +3826,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Autumn.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/autumn_cattails.png"
+   "ikon": "res://assets/katalog/autumn_cattails.png",
+   "ukuran_asli": [
+    42.6,
+    57.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "golden_grass": {
    "nama": "Golden Grass",
@@ -2746,8 +3842,8 @@
    "musim": "Autumn",
    "gambar": "res://assets/katalog/golden_grass.png",
    "ukuran": [
-    45.0,
-    46.2
+    24.8,
+    25.4
    ],
    "tapak": [
     1,
@@ -2758,7 +3854,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Autumn.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/golden_grass.png"
+   "ikon": "res://assets/katalog/golden_grass.png",
+   "ukuran_asli": [
+    45.0,
+    46.2
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "dry_grass": {
    "nama": "Dry Grass",
@@ -2766,8 +3870,8 @@
    "musim": "Autumn",
    "gambar": "res://assets/katalog/dry_grass.png",
    "ukuran": [
-    42.6,
-    46.2
+    23.4,
+    25.4
    ],
    "tapak": [
     1,
@@ -2778,7 +3882,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Autumn.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/dry_grass.png"
+   "ikon": "res://assets/katalog/dry_grass.png",
+   "ukuran_asli": [
+    42.6,
+    46.2
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "red_daisies": {
    "nama": "Red Daisies",
@@ -2786,8 +3898,8 @@
    "musim": "Autumn",
    "gambar": "res://assets/katalog/red_daisies.png",
    "ukuran": [
-    40.8,
-    45.6
+    22.4,
+    25.1
    ],
    "tapak": [
     1,
@@ -2798,7 +3910,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Autumn.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/red_daisies.png"
+   "ikon": "res://assets/katalog/red_daisies.png",
+   "ukuran_asli": [
+    40.8,
+    45.6
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "brown_grass": {
    "nama": "Brown Grass",
@@ -2806,8 +3926,8 @@
    "musim": "Autumn",
    "gambar": "res://assets/katalog/brown_grass.png",
    "ukuran": [
-    39.6,
-    39.6
+    21.8,
+    21.8
    ],
    "tapak": [
     1,
@@ -2818,7 +3938,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Autumn.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/brown_grass.png"
+   "ikon": "res://assets/katalog/brown_grass.png",
+   "ukuran_asli": [
+    39.6,
+    39.6
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "dry_tuft": {
    "nama": "Dry Tuft",
@@ -2826,8 +3954,8 @@
    "musim": "Autumn",
    "gambar": "res://assets/katalog/dry_tuft.png",
    "ukuran": [
-    40.8,
-    28.2
+    22.4,
+    15.5
    ],
    "tapak": [
     1,
@@ -2838,7 +3966,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Autumn.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/dry_tuft.png"
+   "ikon": "res://assets/katalog/dry_tuft.png",
+   "ukuran_asli": [
+    40.8,
+    28.2
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "autumn_fern": {
    "nama": "Autumn Fern",
@@ -2846,8 +3982,8 @@
    "musim": "Autumn",
    "gambar": "res://assets/katalog/autumn_fern.png",
    "ukuran": [
-    49.2,
-    51.6
+    27.1,
+    28.4
    ],
    "tapak": [
     1,
@@ -2858,7 +3994,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Autumn.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/autumn_fern.png"
+   "ikon": "res://assets/katalog/autumn_fern.png",
+   "ukuran_asli": [
+    49.2,
+    51.6
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "toadstools": {
    "nama": "Toadstools",
@@ -2866,8 +4010,8 @@
    "musim": "Autumn",
    "gambar": "res://assets/katalog/toadstools.png",
    "ukuran": [
-    39.0,
-    36.6
+    21.5,
+    20.1
    ],
    "tapak": [
     1,
@@ -2878,7 +4022,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Autumn.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/toadstools.png"
+   "ikon": "res://assets/katalog/toadstools.png",
+   "ukuran_asli": [
+    39.0,
+    36.6
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "brown_mushrooms": {
    "nama": "Brown Mushrooms",
@@ -2886,8 +4038,8 @@
    "musim": "Autumn",
    "gambar": "res://assets/katalog/brown_mushrooms.png",
    "ukuran": [
-    43.8,
-    41.4
+    24.1,
+    22.8
    ],
    "tapak": [
     1,
@@ -2898,7 +4050,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Autumn.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/brown_mushrooms.png"
+   "ikon": "res://assets/katalog/brown_mushrooms.png",
+   "ukuran_asli": [
+    43.8,
+    41.4
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "acorns_and_leaves": {
    "nama": "Acorns and Leaves",
@@ -2906,8 +4066,8 @@
    "musim": "Autumn",
    "gambar": "res://assets/katalog/acorns_and_leaves.png",
    "ukuran": [
-    47.4,
-    37.2
+    26.1,
+    20.5
    ],
    "tapak": [
     1,
@@ -2918,7 +4078,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Autumn.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/acorns_and_leaves.png"
+   "ikon": "res://assets/katalog/acorns_and_leaves.png",
+   "ukuran_asli": [
+    47.4,
+    37.2
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "big_toadstool": {
    "nama": "Big Toadstool",
@@ -2926,8 +4094,8 @@
    "musim": "Autumn",
    "gambar": "res://assets/katalog/big_toadstool.png",
    "ukuran": [
-    33.6,
-    36.6
+    18.5,
+    20.1
    ],
    "tapak": [
     1,
@@ -2938,7 +4106,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Autumn.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/big_toadstool.png"
+   "ikon": "res://assets/katalog/big_toadstool.png",
+   "ukuran_asli": [
+    33.6,
+    36.6
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "mushroom_cluster": {
    "nama": "Mushroom Cluster",
@@ -2946,8 +4122,8 @@
    "musim": "Autumn",
    "gambar": "res://assets/katalog/mushroom_cluster.png",
    "ukuran": [
-    42.0,
-    38.4
+    23.1,
+    21.1
    ],
    "tapak": [
     1,
@@ -2958,7 +4134,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Autumn.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/mushroom_cluster.png"
+   "ikon": "res://assets/katalog/mushroom_cluster.png",
+   "ukuran_asli": [
+    42.0,
+    38.4
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "acorns": {
    "nama": "Acorns",
@@ -2966,8 +4150,8 @@
    "musim": "Autumn",
    "gambar": "res://assets/katalog/acorns.png",
    "ukuran": [
-    42.6,
-    29.4
+    23.4,
+    16.2
    ],
    "tapak": [
     1,
@@ -2978,7 +4162,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Autumn.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/acorns.png"
+   "ikon": "res://assets/katalog/acorns.png",
+   "ukuran_asli": [
+    42.6,
+    29.4
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "leaf_pile": {
    "nama": "Leaf Pile",
@@ -2998,7 +4190,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Autumn.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/leaf_pile.png"
+   "ikon": "res://assets/katalog/leaf_pile.png",
+   "ukuran_asli": [
+    73.2,
+    51.6
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "golden_leaf_pile": {
    "nama": "Golden Leaf Pile",
@@ -3018,7 +4218,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Autumn.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/golden_leaf_pile.png"
+   "ikon": "res://assets/katalog/golden_leaf_pile.png",
+   "ukuran_asli": [
+    45.0,
+    31.2
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "leafy_boulder": {
    "nama": "Leafy Boulder",
@@ -3038,7 +4246,15 @@
    "kristal": 0,
    "desk": "A natural decoration. Best in Autumn.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/leafy_boulder.png"
+   "ikon": "res://assets/katalog/leafy_boulder.png",
+   "ukuran_asli": [
+    75.6,
+    49.8
+   ],
+   "tapak_asli": [
+    2,
+    1
+   ]
   },
   "autumn_pebbles": {
    "nama": "Autumn Pebbles",
@@ -3058,7 +4274,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Autumn.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/autumn_pebbles.png"
+   "ikon": "res://assets/katalog/autumn_pebbles.png",
+   "ukuran_asli": [
+    37.8,
+    25.2
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "snowy_pine": {
    "nama": "Snowy Pine",
@@ -3066,8 +4290,8 @@
    "musim": "Winter",
    "gambar": "res://assets/katalog/snowy_pine.png",
    "ukuran": [
-    60.0,
-    85.8
+    260.4,
+    372.3
    ],
    "tapak": [
     1,
@@ -3078,7 +4302,15 @@
    "kristal": 0,
    "desk": "A decorative tree. Best in Winter.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/snowy_pine.png"
+   "ikon": "res://assets/katalog/snowy_pine.png",
+   "ukuran_asli": [
+    60.0,
+    85.8
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "frosted_pine": {
    "nama": "Frosted Pine",
@@ -3086,8 +4318,8 @@
    "musim": "Winter",
    "gambar": "res://assets/katalog/frosted_pine.png",
    "ukuran": [
-    66.0,
-    101.4
+    286.4,
+    440.0
    ],
    "tapak": [
     1,
@@ -3098,7 +4330,15 @@
    "kristal": 0,
    "desk": "A decorative tree. Best in Winter.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/frosted_pine.png"
+   "ikon": "res://assets/katalog/frosted_pine.png",
+   "ukuran_asli": [
+    66.0,
+    101.4
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "dark_snowy_pine": {
    "nama": "Dark Snowy Pine",
@@ -3106,8 +4346,8 @@
    "musim": "Winter",
    "gambar": "res://assets/katalog/dark_snowy_pine.png",
    "ukuran": [
-    64.2,
-    117.0
+    278.6,
+    507.7
    ],
    "tapak": [
     1,
@@ -3118,7 +4358,15 @@
    "kristal": 0,
    "desk": "A decorative tree. Best in Winter.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/dark_snowy_pine.png"
+   "ikon": "res://assets/katalog/dark_snowy_pine.png",
+   "ukuran_asli": [
+    64.2,
+    117.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "snowy_oak": {
    "nama": "Snowy Oak",
@@ -3126,8 +4374,8 @@
    "musim": "Winter",
    "gambar": "res://assets/katalog/snowy_oak.png",
    "ukuran": [
-    88.8,
-    108.0
+    385.3,
+    468.6
    ],
    "tapak": [
     1,
@@ -3138,7 +4386,15 @@
    "kristal": 0,
    "desk": "A decorative tree. Best in Winter.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/snowy_oak.png"
+   "ikon": "res://assets/katalog/snowy_oak.png",
+   "ukuran_asli": [
+    88.8,
+    108.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "snowy_birch": {
    "nama": "Snowy Birch",
@@ -3146,8 +4402,8 @@
    "musim": "Winter",
    "gambar": "res://assets/katalog/snowy_birch.png",
    "ukuran": [
-    72.0,
-    111.6
+    312.4,
+    484.3
    ],
    "tapak": [
     1,
@@ -3158,7 +4414,15 @@
    "kristal": 0,
    "desk": "A decorative tree. Best in Winter.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/snowy_birch.png"
+   "ikon": "res://assets/katalog/snowy_birch.png",
+   "ukuran_asli": [
+    72.0,
+    111.6
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "holly_tree": {
    "nama": "Holly Tree",
@@ -3166,8 +4430,8 @@
    "musim": "Winter",
    "gambar": "res://assets/katalog/holly_tree.png",
    "ukuran": [
-    92.4,
-    111.0
+    401.0,
+    481.7
    ],
    "tapak": [
     1,
@@ -3178,7 +4442,15 @@
    "kristal": 0,
    "desk": "A decorative tree. Best in Winter.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/holly_tree.png"
+   "ikon": "res://assets/katalog/holly_tree.png",
+   "ukuran_asli": [
+    92.4,
+    111.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "frost_tree": {
    "nama": "Frost Tree",
@@ -3186,8 +4458,8 @@
    "musim": "Winter",
    "gambar": "res://assets/katalog/frost_tree.png",
    "ukuran": [
-    84.6,
-    111.0
+    367.1,
+    481.7
    ],
    "tapak": [
     1,
@@ -3198,7 +4470,15 @@
    "kristal": 0,
    "desk": "A decorative tree. Best in Winter.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/frost_tree.png"
+   "ikon": "res://assets/katalog/frost_tree.png",
+   "ukuran_asli": [
+    84.6,
+    111.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "small_snowy_pine": {
    "nama": "Small Snowy Pine",
@@ -3206,8 +4486,8 @@
    "musim": "Winter",
    "gambar": "res://assets/katalog/small_snowy_pine.png",
    "ukuran": [
-    43.2,
-    63.0
+    83.3,
+    121.5
    ],
    "tapak": [
     1,
@@ -3218,7 +4498,15 @@
    "kristal": 0,
    "desk": "A decorative tree. Best in Winter.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/small_snowy_pine.png"
+   "ikon": "res://assets/katalog/small_snowy_pine.png",
+   "ukuran_asli": [
+    43.2,
+    63.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "young_snowy_pine": {
    "nama": "Young Snowy Pine",
@@ -3226,8 +4514,8 @@
    "musim": "Winter",
    "gambar": "res://assets/katalog/young_snowy_pine.png",
    "ukuran": [
-    52.2,
-    88.8
+    142.8,
+    243.0
    ],
    "tapak": [
     1,
@@ -3238,7 +4526,15 @@
    "kristal": 0,
    "desk": "A decorative tree. Best in Winter.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/young_snowy_pine.png"
+   "ikon": "res://assets/katalog/young_snowy_pine.png",
+   "ukuran_asli": [
+    52.2,
+    88.8
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "snowy_stump": {
    "nama": "Snowy Stump",
@@ -3258,7 +4554,15 @@
    "kristal": 0,
    "desk": "A natural decoration. Best in Winter.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/snowy_stump.png"
+   "ikon": "res://assets/katalog/snowy_stump.png",
+   "ukuran_asli": [
+    52.8,
+    48.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "snow_capped_stump": {
    "nama": "Snow Capped Stump",
@@ -3278,7 +4582,15 @@
    "kristal": 0,
    "desk": "A natural decoration. Best in Winter.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/snow_capped_stump.png"
+   "ikon": "res://assets/katalog/snow_capped_stump.png",
+   "ukuran_asli": [
+    59.4,
+    54.6
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "big_snowy_stump": {
    "nama": "Big Snowy Stump",
@@ -3298,7 +4610,15 @@
    "kristal": 0,
    "desk": "A natural decoration. Best in Winter.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/big_snowy_stump.png"
+   "ikon": "res://assets/katalog/big_snowy_stump.png",
+   "ukuran_asli": [
+    64.8,
+    57.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "snowy_log": {
    "nama": "Snowy Log",
@@ -3318,7 +4638,15 @@
    "kristal": 0,
    "desk": "A natural decoration. Best in Winter.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/snowy_log.png"
+   "ikon": "res://assets/katalog/snowy_log.png",
+   "ukuran_asli": [
+    72.0,
+    58.2
+   ],
+   "tapak_asli": [
+    2,
+    1
+   ]
   },
   "long_snowy_log": {
    "nama": "Long Snowy Log",
@@ -3338,7 +4666,15 @@
    "kristal": 0,
    "desk": "A natural decoration. Best in Winter.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/long_snowy_log.png"
+   "ikon": "res://assets/katalog/long_snowy_log.png",
+   "ukuran_asli": [
+    92.4,
+    60.0
+   ],
+   "tapak_asli": [
+    2,
+    1
+   ]
   },
   "snowy_bush": {
    "nama": "Snowy Bush",
@@ -3358,7 +4694,15 @@
    "kristal": 0,
    "desk": "A natural decoration. Best in Winter.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/snowy_bush.png"
+   "ikon": "res://assets/katalog/snowy_bush.png",
+   "ukuran_asli": [
+    64.2,
+    66.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "holly_bush": {
    "nama": "Holly Bush",
@@ -3378,7 +4722,15 @@
    "kristal": 0,
    "desk": "A natural decoration. Best in Winter.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/holly_bush.png"
+   "ikon": "res://assets/katalog/holly_bush.png",
+   "ukuran_asli": [
+    67.8,
+    66.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "frosty_twigs": {
    "nama": "Frosty Twigs",
@@ -3398,7 +4750,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Winter.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/frosty_twigs.png"
+   "ikon": "res://assets/katalog/frosty_twigs.png",
+   "ukuran_asli": [
+    66.0,
+    66.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "winterberry_twigs": {
    "nama": "Winterberry Twigs",
@@ -3418,7 +4778,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Winter.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/winterberry_twigs.png"
+   "ikon": "res://assets/katalog/winterberry_twigs.png",
+   "ukuran_asli": [
+    66.6,
+    73.2
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "snow_bush": {
    "nama": "Snow Bush",
@@ -3438,7 +4806,15 @@
    "kristal": 0,
    "desk": "A natural decoration. Best in Winter.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/snow_bush.png"
+   "ikon": "res://assets/katalog/snow_bush.png",
+   "ukuran_asli": [
+    69.6,
+    76.8
+   ],
+   "tapak_asli": [
+    2,
+    1
+   ]
   },
   "berry_holly_bush": {
    "nama": "Berry Holly Bush",
@@ -3458,7 +4834,15 @@
    "kristal": 0,
    "desk": "A natural decoration. Best in Winter.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/berry_holly_bush.png"
+   "ikon": "res://assets/katalog/berry_holly_bush.png",
+   "ukuran_asli": [
+    69.0,
+    77.4
+   ],
+   "tapak_asli": [
+    2,
+    1
+   ]
   },
   "bare_twigs": {
    "nama": "Bare Twigs",
@@ -3478,7 +4862,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Winter.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/bare_twigs.png"
+   "ikon": "res://assets/katalog/bare_twigs.png",
+   "ukuran_asli": [
+    66.0,
+    69.6
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "red_berry_bush": {
    "nama": "Red Berry Bush",
@@ -3498,7 +4890,15 @@
    "kristal": 0,
    "desk": "A natural decoration. Best in Winter.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/red_berry_bush.png"
+   "ikon": "res://assets/katalog/red_berry_bush.png",
+   "ukuran_asli": [
+    70.8,
+    74.4
+   ],
+   "tapak_asli": [
+    2,
+    1
+   ]
   },
   "snowdrops": {
    "nama": "Snowdrops",
@@ -3506,8 +4906,8 @@
    "musim": "Winter",
    "gambar": "res://assets/katalog/snowdrops.png",
    "ukuran": [
-    42.6,
-    49.2
+    23.4,
+    27.1
    ],
    "tapak": [
     1,
@@ -3518,7 +4918,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Winter.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/snowdrops.png"
+   "ikon": "res://assets/katalog/snowdrops.png",
+   "ukuran_asli": [
+    42.6,
+    49.2
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "camellias": {
    "nama": "Camellias",
@@ -3538,7 +4946,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Winter.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/camellias.png"
+   "ikon": "res://assets/katalog/camellias.png",
+   "ukuran_asli": [
+    53.4,
+    54.6
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "hellebores": {
    "nama": "Hellebores",
@@ -3546,8 +4962,8 @@
    "musim": "Winter",
    "gambar": "res://assets/katalog/hellebores.png",
    "ukuran": [
-    45.0,
-    54.0
+    24.8,
+    29.7
    ],
    "tapak": [
     1,
@@ -3558,7 +4974,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Winter.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/hellebores.png"
+   "ikon": "res://assets/katalog/hellebores.png",
+   "ukuran_asli": [
+    45.0,
+    54.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "frost_grass": {
    "nama": "Frost Grass",
@@ -3566,8 +4990,8 @@
    "musim": "Winter",
    "gambar": "res://assets/katalog/frost_grass.png",
    "ukuran": [
-    49.8,
-    48.6
+    27.4,
+    26.7
    ],
    "tapak": [
     1,
@@ -3578,7 +5002,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Winter.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/frost_grass.png"
+   "ikon": "res://assets/katalog/frost_grass.png",
+   "ukuran_asli": [
+    49.8,
+    48.6
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "winter_grass": {
    "nama": "Winter Grass",
@@ -3586,8 +5018,8 @@
    "musim": "Winter",
    "gambar": "res://assets/katalog/winter_grass.png",
    "ukuran": [
-    51.6,
-    34.8
+    28.4,
+    19.1
    ],
    "tapak": [
     1,
@@ -3598,7 +5030,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Winter.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/winter_grass.png"
+   "ikon": "res://assets/katalog/winter_grass.png",
+   "ukuran_asli": [
+    51.6,
+    34.8
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "snowy_cattails": {
    "nama": "Snowy Cattails",
@@ -3618,7 +5058,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Winter.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/snowy_cattails.png"
+   "ikon": "res://assets/katalog/snowy_cattails.png",
+   "ukuran_asli": [
+    46.2,
+    61.8
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "holly_sprig": {
    "nama": "Holly Sprig",
@@ -3626,8 +5074,8 @@
    "musim": "Winter",
    "gambar": "res://assets/katalog/holly_sprig.png",
    "ukuran": [
-    36.0,
-    42.6
+    19.8,
+    23.4
    ],
    "tapak": [
     1,
@@ -3638,7 +5086,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Winter.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/holly_sprig.png"
+   "ikon": "res://assets/katalog/holly_sprig.png",
+   "ukuran_asli": [
+    36.0,
+    42.6
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "frost_fern": {
    "nama": "Frost Fern",
@@ -3646,8 +5102,8 @@
    "musim": "Winter",
    "gambar": "res://assets/katalog/frost_fern.png",
    "ukuran": [
-    51.6,
-    52.2
+    28.4,
+    28.7
    ],
    "tapak": [
     1,
@@ -3658,7 +5114,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Winter.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/frost_fern.png"
+   "ikon": "res://assets/katalog/frost_fern.png",
+   "ukuran_asli": [
+    51.6,
+    52.2
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "snow_mushrooms": {
    "nama": "Snow Mushrooms",
@@ -3666,8 +5130,8 @@
    "musim": "Winter",
    "gambar": "res://assets/katalog/snow_mushrooms.png",
    "ukuran": [
-    33.6,
-    34.2
+    18.5,
+    18.8
    ],
    "tapak": [
     1,
@@ -3678,7 +5142,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Winter.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/snow_mushrooms.png"
+   "ikon": "res://assets/katalog/snow_mushrooms.png",
+   "ukuran_asli": [
+    33.6,
+    34.2
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "snow_pile": {
    "nama": "Snow Pile",
@@ -3698,7 +5170,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Winter.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/snow_pile.png"
+   "ikon": "res://assets/katalog/snow_pile.png",
+   "ukuran_asli": [
+    58.8,
+    24.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "snowdrift": {
    "nama": "Snowdrift",
@@ -3718,7 +5198,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Winter.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/snowdrift.png"
+   "ikon": "res://assets/katalog/snowdrift.png",
+   "ukuran_asli": [
+    67.8,
+    48.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "icicle_branch": {
    "nama": "Icicle Branch",
@@ -3738,7 +5226,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Winter.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/icicle_branch.png"
+   "ikon": "res://assets/katalog/icicle_branch.png",
+   "ukuran_asli": [
+    62.4,
+    55.8
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "frozen_branch": {
    "nama": "Frozen Branch",
@@ -3758,7 +5254,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Winter.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/frozen_branch.png"
+   "ikon": "res://assets/katalog/frozen_branch.png",
+   "ukuran_asli": [
+    60.6,
+    58.8
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "snowy_boulder": {
    "nama": "Snowy Boulder",
@@ -3778,7 +5282,15 @@
    "kristal": 0,
    "desk": "A natural decoration. Best in Winter.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/snowy_boulder.png"
+   "ikon": "res://assets/katalog/snowy_boulder.png",
+   "ukuran_asli": [
+    60.0,
+    53.4
+   ],
+   "tapak_asli": [
+    2,
+    1
+   ]
   },
   "snowy_rocks": {
    "nama": "Snowy Rocks",
@@ -3798,7 +5310,15 @@
    "kristal": 0,
    "desk": "A natural decoration. Best in Winter.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/snowy_rocks.png"
+   "ikon": "res://assets/katalog/snowy_rocks.png",
+   "ukuran_asli": [
+    60.6,
+    43.2
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "snowy_rock": {
    "nama": "Snowy Rock",
@@ -3818,7 +5338,15 @@
    "kristal": 0,
    "desk": "A natural decoration. Best in Winter.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/snowy_rock.png"
+   "ikon": "res://assets/katalog/snowy_rock.png",
+   "ukuran_asli": [
+    59.4,
+    51.6
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "frosty_pebbles": {
    "nama": "Frosty Pebbles",
@@ -3838,7 +5366,15 @@
    "kristal": 0,
    "desk": "A small plant you can walk through. Best in Winter.",
    "tumpuk": 99,
-   "ikon": "res://assets/katalog/frosty_pebbles.png"
+   "ikon": "res://assets/katalog/frosty_pebbles.png",
+   "ukuran_asli": [
+    52.2,
+    36.6
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ]
   },
   "bibit_wheat": {
    "nama": "Wheat Seeds",

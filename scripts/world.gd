@@ -38,6 +38,8 @@ const FELL_HITS: int = 3                 # ayunan untuk menumbangkan pohon berdi
 const CLEAR_HITS: Array[int] = [2, 3, 5]  # ayunan membersihkan tumbangan + tunggul: kecil, sedang, besar
 const REGROW_SECONDS: float = 300.0   # 1 hari permainan = 5 menit
 var chop_trees: Array[Dictionary] = []
+var tall_nodes: Array[Dictionary] = []   # pohon & bangunan tinggi: transparan saat pemain di belakangnya
+var tree_faktor: Dictionary = {}
 var chop_kinds: Array[String] = []   # jenis pohon tebang di peta ini (untuk tumbuh acak)
 var chop_spots: Array[Vector2i] = []
 var chop_atlas: Texture2D
@@ -144,6 +146,7 @@ func load_map(id: String, from_gate: String) -> void:
 	gates.clear()
 	buildings.clear()
 	chop_trees.clear()
+	tall_nodes.clear()
 	sway_items.clear()
 	sway_grid.clear()
 	rocks.clear()
@@ -276,10 +279,13 @@ func _place_trees(id: String) -> void:
 	var regions: Dictionary = d["region"] as Dictionary
 	var blocks: Dictionary = d.get("menghalangi", {}) as Dictionary
 	var tapak: Dictionary = d.get("tapak", {}) as Dictionary
+	tree_faktor = d.get("faktor_skala", {}) as Dictionary
 	for tv: Variant in d["pohon"] as Array:
 		var t: Dictionary = tv as Dictionary
 		var holder: Node2D = _sprite_from(atlas, regions, t)
 		var code: String = str(t["obj"])
+		if tree_faktor.has(code):
+			add_tall(holder, float((regions[code] as Array)[2]) * float(t["skala"]), float((regions[code] as Array)[3]) * float(t["skala"]))
 		if bool(t.get("goyang", false)):
 			_register_sway(holder, float((regions[code] as Array)[2]) * float(t["skala"]), float((regions[code] as Array)[3]) * float(t["skala"]))
 		var cells: Array = []
@@ -384,7 +390,9 @@ func _raise_tree(ct: Dictionary, t: Dictionary) -> void:
 	ct["stump_spr"] = stump
 	ct["top_spr"] = top
 	var hh: float = h * sc
-	var size: int = 2 if hh >= 160.0 else (1 if hh >= 110.0 else 0)   # 0 kecil, 1 sedang, 2 besar
+	var h0: float = h * float(t.get("s0", sc))      # ukuran sebelum skala nyata -> kelas kayu tetap sama
+	var size: int = 2 if h0 >= 160.0 else (1 if h0 >= 110.0 else 0)   # 0 kecil, 1 sedang, 2 besar
+	add_tall(holder, w * sc, hh)
 	ct["t"] = t
 	ct["node"] = holder
 	ct["pivot"] = pivot
@@ -406,6 +414,7 @@ func _tex_sprite(tex: Texture2D, sc: float, mirror: bool) -> Sprite2D:
 	spr.centered = false
 	spr.flip_h = mirror
 	spr.scale = Vector2(sc, sc)
+	_big_filter(spr, sc)
 	return spr
 
 
@@ -459,6 +468,7 @@ func _set_tree_sprite(holder: Node2D, atlas: Texture2D, regions: Dictionary, cod
 	spr.flip_h = mirror
 	spr.scale = Vector2(sc, sc)
 	spr.position = Vector2(-w * sc / 2.0, -h * sc)
+	_big_filter(spr, sc)
 	holder.add_child(spr)
 
 
@@ -959,6 +969,7 @@ func _process(delta: float) -> void:
 		autosave_t = 0.0
 		save_now(false)
 	_anim_marker(delta)
+	_fade_tall(delta)
 	if bool(hud.get("modal_open")):
 		return
 	Game.tick(delta)
@@ -1550,3 +1561,28 @@ func pass_out() -> void:
 	await tw2.finished
 	busy = false
 	passing_out = false
+
+
+# ---------------- benda tinggi (skala nyata) ----------------
+## Gambar yang diperbesar dari aslinya: piksel tetap tajam (tidak kabur).
+func _big_filter(spr: CanvasItem, sc: float) -> void:
+	if sc > 1.15:
+		spr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS
+
+
+func add_tall(node: Node2D, w: float, h: float) -> void:
+	tall_nodes.append({"n": node, "w": w, "h": h})
+
+
+## Pemain berjalan di belakang pohon/bangunan tinggi -> benda itu jadi agak transparan.
+func _fade_tall(delta: float) -> void:
+	var pp: Vector2 = player.position
+	for d: Dictionary in tall_nodes:
+		var n: Node2D = d["n"] as Node2D
+		if not is_instance_valid(n):
+			continue
+		var p: Vector2 = n.global_position
+		var hide: bool = pp.y < p.y - 2.0 and pp.y > p.y - float(d["h"]) * 0.92 and absf(pp.x - p.x) < float(d["w"]) * 0.4
+		var a: float = move_toward(n.modulate.a, 0.45 if hide else 1.0, delta * 3.0)
+		if a != n.modulate.a:
+			n.modulate.a = a

@@ -129,6 +129,8 @@ func _make_sprite(id: String) -> Sprite2D:
 	var k: float = float(uk[0]) / ts.x
 	sp.scale = Vector2(k, k)
 	sp.offset = Vector2(-ts.x / 2.0, -ts.y)
+	if k > 1.15:
+		sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS
 	return sp
 
 
@@ -139,6 +141,9 @@ func _spawn(e: Dictionary) -> void:
 	holder.position = pos_for(id, origin)
 	holder.add_child(_make_sprite(id))
 	(world.get("ysort") as Node2D).add_child(holder)
+	var uk: Array = Game.item(id)["ukuran"] as Array
+	if float(uk[1]) > 160.0:
+		world.call("add_tall", holder, float(uk[0]), float(uk[1]))
 	var cells: Array[Vector2i] = cells_of(id, origin)
 	var astar: AStarGrid2D = world.get("astar") as AStarGrid2D
 	var solid: bool = not bool(Game.item(id).get("lewat", false))
