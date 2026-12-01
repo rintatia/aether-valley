@@ -1352,6 +1352,8 @@ func _spawn_bugs() -> void:
 	for b: Dictionary in bug_list:
 		(b["node"] as Node2D).queue_free()
 	bug_list.clear()
+	if interior:
+		return
 	for i: int in range(BUG_COUNT):
 		_add_bug()
 
@@ -1384,7 +1386,7 @@ func _add_bug() -> void:
 
 
 func _move_bugs(delta: float) -> void:
-	var day: bool = not Game.is_night() and not Game.raining
+	var day: bool = not Game.is_night() and not Game.raining and not interior
 	bugs.visible = day
 	for b: Dictionary in bug_list:
 		b["t"] = float(b["t"]) + delta * float(b["spd"])

@@ -203,7 +203,8 @@ func _build_level() -> void:
 	lv_box.add_child(lb_level)
 	bar_root.position = Vector2(92, 0)
 	lv_box.add_child(bar_root)
-	lb_xp = UIKit.pixel_label("", 14, UIKit.CREAM, 4, Color("#43251D"))
+	lb_xp = UIKit.pixel_label("", 13, UIKit.CREAM, 4, Color("#43251D"))
+	lb_xp.visible = false
 	lb_xp.position = bar_root.position
 	lb_xp.size = bar_root.size
 	lb_xp.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
