@@ -4,8 +4,9 @@ extends CanvasLayer
 
 const STATUS_W: float = 600.0
 const BAR_W: float = 760.0     # shortcut 14 slot (+ tas & tong sampah)
-const ICON_SET: float = 66.0
-const ICON_BIG: float = 76.0
+const ICON_SET: float = 64.0   # semua ikon HUD muat dalam kotak yang sama
+const ICON_BIG: float = 64.0
+const GAP: float = 12.0
 const LV_H: float = 6.0        # bar level merah tipis di bawah layar
 
 var world: Node2D
@@ -101,33 +102,47 @@ func _ready() -> void:
 func _layout() -> void:
 	var vs: Vector2 = root.get_viewport_rect().size
 	var m: Vector4 = UIKit.safe_margin(root)
-	var lx: float = maxf(14.0, m.x - 30.0)
-	var rx: float = vs.x - maxf(14.0, m.z - 30.0)
-	status.position = Vector2(lx, m.y + 4.0)
-	btn_set.position = Vector2(rx - btn_set.size.x, m.y + 10.0)
-	btn_book.position = Vector2(btn_set.position.x - 12.0 - btn_book.size.x, btn_set.position.y + (btn_set.size.y - btn_book.size.y) / 2.0)
-	btn_shop.position = Vector2(btn_set.position.x + (btn_set.size.x - btn_shop.size.x) / 2.0, btn_set.position.y + btn_set.size.y + 12.0)
-	btn_build.position = Vector2(btn_set.position.x + (btn_set.size.x - btn_build.size.x) / 2.0, btn_shop.position.y + btn_shop.size.y + 12.0)
+	# jarak tepi kiri = kanan (simetris), ikut sisi yang punya poni/lengkung paling besar
+	var side: float = maxf(16.0, maxf(m.x, m.z) - 30.0)
+	var top: float = maxf(10.0, m.y + 6.0)
+	var lx: float = side
+	var rx: float = vs.x - side
+	status.position = Vector2(lx, top)
+	var row_y: float = top + (status.size.y - ICON_SET) / 2.0      # ikon atas sejajar tengah status bar
+	btn_set.position = Vector2(rx - ICON_SET, row_y)
+	btn_book.position = Vector2(btn_set.position.x - GAP - ICON_SET, row_y)
+	btn_shop.position = Vector2(btn_set.position.x, row_y + ICON_SET + GAP)
+	btn_build.position = Vector2(btn_set.position.x, btn_shop.position.y + ICON_SET + GAP)
 	if build_panel != null:
 		build_panel.position = Vector2((vs.x - build_panel.size.x) / 2.0, vs.y - m.w - build_panel.size.y)
 		build_hint.position = Vector2(0, m.y + 6.0)
 		build_hint.size = Vector2(vs.x, 30)
-		build_done.position = Vector2(vs.x - m.z - build_done.size.x, build_panel.position.y - build_done.size.y - 8.0)
+		build_done.position = Vector2(vs.x - side - build_done.size.x, build_panel.position.y - build_done.size.y - 8.0)
 		sel_panel.position = Vector2((vs.x - sel_panel.size.x) / 2.0, m.y + 40.0)
-	var by: float = vs.y - LV_H - maxf(10.0, m.w - 6.0)
-	btn_map.position = Vector2(lx, by - btn_map.size.y)
-	btn_short.position = Vector2(btn_map.position.x + btn_map.size.x + 12.0, by - btn_short.size.y)
-	btn_bag.position = Vector2(rx - btn_bag.size.x, by - btn_bag.size.y)
-	bar.position = Vector2((vs.x - bar.size.x) / 2.0, by - bar.size.y + 6.0)
+	# baris bawah: semua ikon dasar sejajar, jarak bawah = jarak atas
+	var by: float = vs.y - LV_H - maxf(10.0, m.w + 6.0)
+	btn_map.position = Vector2(lx, by - ICON_BIG)
+	btn_short.position = Vector2(lx + ICON_BIG + GAP, by - ICON_BIG)
+	btn_bag.position = Vector2(rx - ICON_BIG, by - ICON_BIG)
+	bar.position = Vector2(((vs.x - bar.size.x) / 2.0), by - bar.size.y * 0.86)
 	lv_box.position = Vector2(0, vs.y - LV_H)
 	lv_box.size = Vector2(vs.x, LV_H)
-	lb_level.position = Vector2(lx + 2.0, vs.y - LV_H - 20.0)
+	lb_level.position = Vector2(lx + 4.0, top + status.size.y + 2.0)
 	toast.position = Vector2(0, m.y + 150.0)
 	toast.size = Vector2(vs.x, 40)
 	fade.position = Vector2.ZERO
 	fade.size = vs
 	if modal != null:
 		modal.size = vs
+
+
+## Ikon HUD: semua muat di kotak yang sama (S x S), gambar di tengah.
+func _icon(path: String, hq: bool, s: float) -> TextureButton:
+	var b: TextureButton = UIKit.icon_button_hq(path, s) if hq else UIKit.icon_button(path, s)
+	b.custom_minimum_size = Vector2(s, s)
+	b.size = Vector2(s, s)
+	b.pivot_offset = b.size / 2.0
+	return b
 
 
 # ---------------- status bar (kiri atas): roda musim, tanggal, jam, koin 7 kotak, kristal 5 kotak ----------------
@@ -280,16 +295,16 @@ func ask_sleep() -> void:
 
 # ---------------- kanan atas: setting, buku, shop, build ----------------
 func _build_left() -> void:
-	btn_set = UIKit.icon_button_hq("res://assets/ui/ikon_setting2.png", ICON_SET)
+	btn_set = _icon("res://assets/ui/ikon_setting2.png", true, ICON_SET)
 	btn_set.pressed.connect(func() -> void: open_popup("setting"))
 	root.add_child(btn_set)
-	btn_book = UIKit.icon_button("res://assets/ui/ikon_buku.png", ICON_SET)
+	btn_book = _icon("res://assets/ui/ikon_buku.png", false, ICON_SET)
 	btn_book.pressed.connect(func() -> void: open_popup("buku"))
 	root.add_child(btn_book)
-	btn_shop = UIKit.icon_button_hq("res://assets/ui/ikon_toko2.png", ICON_SET)
+	btn_shop = _icon("res://assets/ui/ikon_toko2.png", true, ICON_SET)
 	btn_shop.pressed.connect(func() -> void: open_popup("toko"))
 	root.add_child(btn_shop)
-	btn_build = UIKit.icon_button_hq("res://assets/ui/ikon_build2.png", ICON_SET)
+	btn_build = _icon("res://assets/ui/ikon_build2.png", true, ICON_SET)
 	btn_build.pressed.connect(func() -> void: world.get("farm").call("set_build_mode", true))
 	root.add_child(btn_build)
 
@@ -314,13 +329,13 @@ func _build_bottom() -> void:
 		open_popup("tas")
 		_bag_ask_delete())
 	bar.visible = false
-	btn_map = UIKit.icon_button_hq("res://assets/ui/ikon_peta2.png", ICON_BIG)
+	btn_map = _icon("res://assets/ui/ikon_peta2.png", true, ICON_BIG)
 	btn_map.pressed.connect(func() -> void: open_popup("peta"))
 	root.add_child(btn_map)
-	btn_short = UIKit.icon_button_hq("res://assets/ui/ikon_shortcut.png", ICON_BIG * 0.8)
+	btn_short = _icon("res://assets/ui/ikon_shortcut.png", true, ICON_BIG)
 	btn_short.pressed.connect(toggle_bar)
 	root.add_child(btn_short)
-	btn_bag = UIKit.icon_button_hq("res://assets/ui/ikon_tas2.png", ICON_BIG)
+	btn_bag = _icon("res://assets/ui/ikon_tas2.png", true, ICON_BIG)
 	btn_bag.pressed.connect(func() -> void: open_popup("tas"))
 	root.add_child(btn_bag)
 

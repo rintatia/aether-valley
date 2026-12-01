@@ -739,7 +739,7 @@ func _selftest() -> void:
 	Game.coins = 1234
 	hud.call("_refresh_status", true)
 	_check((coin_c[2] as Label).text == "" and (coin_c[3] as Label).text == "1" and (coin_c[6] as Label).text == "4", "angka rata kanan di kotak koin")
-	_check(UIKit.font.resource_path.ends_with("PixelArt.ttf") and UIKit.font.has_char(65) and UIKit.font.has_char(48), "semua teks memakai font pixelart (huruf & angka)")
+	_check(UIKit.font.resource_path.ends_with("GomePixel.otf") and UIKit.font.fallbacks.size() == 1 and UIKit.font.has_char(65), "font Gome Pixel (angka dari font cadangan)")
 	# level & EXP
 	Game.level = 1
 	Game.xp = 0
@@ -769,6 +769,11 @@ func _selftest() -> void:
 	_check(stc.position.x < vsz.x * 0.2 and stc.position.y < 60.0, "status di kiri atas")
 	_check(bs.position.x > vsz.x * 0.85 and bs.position.y < 60.0 and bb.position.x < bs.position.x and bshop.position.y > bs.position.y, "setting kanan atas, buku di kirinya, shop di bawahnya")
 	_check(bm.position.x < vsz.x * 0.1 and bm.position.y > vsz.y * 0.7 and bsh.position.x > bm.position.x and bbag.position.x > vsz.x * 0.85, "peta kiri bawah, shortcut di kanannya, tas kanan bawah")
+	_check(absf(stc.position.x - (vsz.x - bs.position.x - bs.size.x)) < 1.0 and absf(bm.position.x - (vsz.x - bbag.position.x - bbag.size.x)) < 1.0, "tata letak simetris kiri-kanan")
+	var same: bool = true
+	for ic: Control in [bs, bb, bshop, bm, bsh, bbag, hud.get("btn_build") as Control]:
+		same = same and ic.size.is_equal_approx(bs.size)
+	_check(same and absf(bm.position.y - bbag.position.y) < 0.5 and absf(bs.position.y - bb.position.y) < 0.5, "semua ikon HUD sama besar & sejajar")
 	_check((hud.get("badge") as TextureRect).texture != null, "roda musim tampil di status bar")
 	# ladang harus kosong untuk bercocok tanam: tanpa bercak tanah & tanpa taburan semak di bagian dalam
 	var lj: Dictionary = Art.load_json("res://data/maps/ladang.json")
