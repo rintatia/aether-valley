@@ -64,19 +64,27 @@ func rebuild() -> void:
 		return
 	for ev: Variant in Game.placed:
 		_spawn(ev as Dictionary)
-	# permainan baru: rumah awal (Cottage) di dekat tempat muncul
+	# permainan baru: rumah awal (Cottage) di tempat ACAK di Farm; pemain mulai di depan pintunya
 	if not Game.starter_house:
 		Game.starter_house = true
-		var sp: Vector2i = world.call("_cell", (world.get("player") as Node2D).position) as Vector2i
 		Game.add_item("cottage", 1)
+		var mw: int = int(world.get("mw"))
+		var mh: int = int(world.get("mh"))
 		var done: bool = false
-		for r: int in range(0, 14):
-			for dx: int in range(-r, r + 1):
-				var o: Vector2i = origin_for("cottage", sp + Vector2i(dx, -5 - r))
-				if place_new("cottage", o):
-					done = true
-					break
-			if done:
+		for k: int in range(600):
+			var o: Vector2i = Vector2i(randi_range(6, mw - 12), randi_range(6, mh - 12))
+			var door_c: Vector2i = o + Vector2i(_tapak("cottage").x / 2, _tapak("cottage").y)
+			var astar: AStarGrid2D = world.get("astar") as AStarGrid2D
+			if not astar.region.has_point(door_c) or astar.is_point_solid(door_c):
+				continue
+			var sp: Vector2i = world.call("_cell", (world.get("player") as Node2D).position) as Vector2i
+			if astar.get_id_path(sp, door_c).is_empty():
+				continue
+			if place_new("cottage", o):
+				Game.xp = 0
+				done = true
+				var e: Dictionary = Game.placed[Game.placed.size() - 1] as Dictionary
+				(world.get("player") as Node2D).position = door_pos(e)
 				break
 		if not done:
 			Game.remove_item("cottage", 1)

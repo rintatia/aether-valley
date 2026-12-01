@@ -1,7 +1,7 @@
 extends Node
 ## Autoload "Game": karakter pilihan, waktu & musim, koin, kristal, isi tas.
 
-const DAY_SECONDS: float = 300.0          # 1 hari permainan = 5 menit nyata
+const DAY_SECONDS: float = 600.0          # 1 hari permainan = 10 menit nyata
 const START_MINUTE: float = 6.0 * 60.0    # mulai jam 06:00
 const SEASON_DAYS: int = 28
 const SEASONS: Array[String] = ["Spring", "Summer", "Autumn", "Winter"]
@@ -31,7 +31,8 @@ const THEMES: Dictionary = {
 }
 const SPEEDS: Dictionary = {"Slow": 0.75, "Normal": 1.0, "Fast": 1.35}
 const SETTINGS_PATH: String = "user://settings.cfg"
-const SAVE_PATH: String = "user://save.json"
+const SAVE_PATH: String = "user://save.json"   # simpanan lama (sebelum ada slot) -> dipindah ke slot 1
+const SLOTS: int = 7
 const SAVE_VERSION: int = 1
 
 # karakter
@@ -187,10 +188,55 @@ func adult_days(jenis: String) -> int:
 var resume_map: String = ""
 var resume_pos: Vector2 = Vector2(-1, -1)
 var last_saved_unix: int = 0
+var save_slot: int = 1
 
 
-func has_save() -> bool:
-	return FileAccess.file_exists(SAVE_PATH)
+func slot_path(sl: int) -> String:
+	return "user://save_%d.json" % sl
+
+
+## Simpanan dari versi lama (satu berkas) dipindah ke slot 1.
+func _migrate_old_save() -> void:
+	if FileAccess.file_exists(SAVE_PATH) and not FileAccess.file_exists(slot_path(1)):
+		var dir: DirAccess = DirAccess.open("user://")
+		if dir != null:
+			dir.rename(SAVE_PATH.get_file(), slot_path(1).get_file())
+
+
+## Slot sekarang (sl < 1) atau slot tertentu sudah berisi simpanan?
+func has_save(sl: int = 0) -> bool:
+	_migrate_old_save()
+	return FileAccess.file_exists(slot_path(save_slot if sl < 1 else sl))
+
+
+func any_save() -> bool:
+	for i: int in range(1, SLOTS + 1):
+		if has_save(i):
+			return true
+	return false
+
+
+func first_free_slot() -> int:
+	for i: int in range(1, SLOTS + 1):
+		if not has_save(i):
+			return i
+	return 0
+
+
+## Ringkasan isi slot untuk halaman Load (kosong = {}).
+func slot_info(sl: int) -> Dictionary:
+	if not has_save(sl):
+		return {}
+	var f: FileAccess = FileAccess.open(slot_path(sl), FileAccess.READ)
+	if f == null:
+		return {}
+	var parsed: Variant = JSON.parse_string(f.get_as_text())
+	f.close()
+	if not parsed is Dictionary:
+		return {}
+	var d: Dictionary = parsed as Dictionary
+	return {"day": int(d.get("day", 1)), "mode": str(d.get("mode", "Normal")), "gender": str(d.get("gender", "cewek")),
+		"level": int(d.get("level", 1)), "coins": int(d.get("coins", 0)), "time": int(d.get("time", 0))}
 
 
 func _cell_key(c: Vector2i) -> String:
@@ -233,7 +279,7 @@ func save_game(map_id: String, pos: Vector2) -> bool:
 		"mode": mode, "level": level, "xp": xp, "starter_house": starter_house,
 		"rx": return_pos.x, "ry": return_pos.y,
 	}
-	var tmp: String = SAVE_PATH + ".tmp"
+	var tmp: String = slot_path(save_slot) + ".tmp"
 	var f: FileAccess = FileAccess.open(tmp, FileAccess.WRITE)
 	if f == null:
 		return false
@@ -241,17 +287,19 @@ func save_game(map_id: String, pos: Vector2) -> bool:
 	f.close()
 	# tulis ke berkas sementara dulu lalu ganti nama -> berkas simpan tidak rusak bila aplikasi tertutup di tengah jalan
 	var dir: DirAccess = DirAccess.open("user://")
-	if dir == null or dir.rename(tmp.get_file(), SAVE_PATH.get_file()) != OK:
+	if dir == null or dir.rename(tmp.get_file(), slot_path(save_slot).get_file()) != OK:
 		return false
 	last_saved_unix = int(data["time"])
 	return true
 
 
 ## Muat progres tersimpan. Hasil: berhasil?
-func load_game() -> bool:
+func load_game(sl: int = 0) -> bool:
+	if sl >= 1:
+		save_slot = sl
 	if not has_save():
 		return false
-	var f: FileAccess = FileAccess.open(SAVE_PATH, FileAccess.READ)
+	var f: FileAccess = FileAccess.open(slot_path(save_slot), FileAccess.READ)
 	if f == null:
 		return false
 	var parsed: Variant = JSON.parse_string(f.get_as_text())
@@ -326,9 +374,10 @@ func load_game() -> bool:
 	return true
 
 
-func delete_save() -> void:
-	if has_save():
-		DirAccess.remove_absolute(SAVE_PATH)
+func delete_save(sl: int = 0) -> void:
+	var p: String = slot_path(save_slot if sl < 1 else sl)
+	if FileAccess.file_exists(p):
+		DirAccess.remove_absolute(p)
 
 
 # ---------------- pengaturan ----------------

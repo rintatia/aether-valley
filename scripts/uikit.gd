@@ -216,10 +216,12 @@ func menu_button(text: String, w: float, long: bool = true, fs: int = 0) -> Text
 
 
 ## Bar (desain bar emas): kosong + isi yang dipotong sesuai nilai 0..1. Hasil: [akar Control, Callable set(v)].
-func gold_bar(w: float) -> Array:
+func gold_bar(w: float, h: float = 0.0) -> Array:
 	var root: Control = Control.new()
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var bg: TextureRect = image_hq("res://assets/ui/bar_kosong.png", w)
+	var bg: TextureRect = image_hq("res://assets/ui/bar_kosong.png", w, h if h > 0.0 else -1.0)
+	if h > 0.0:
+		bg.stretch_mode = TextureRect.STRETCH_SCALE
 	root.size = bg.size
 	root.add_child(bg)
 	var r: Array = (layout["bar"] as Dictionary)["isi"] as Array
@@ -255,6 +257,14 @@ func icon_button(path: String, w: float) -> TextureButton:
 	b.custom_minimum_size = b.size
 	b.pivot_offset = b.size / 2.0
 	b.button_down.connect(func() -> void: sfx("klik"))
+	return b
+
+
+## Seperti icon_button, untuk gambar ikon besar (diperkecil halus dengan mipmap).
+func icon_button_hq(path: String, w: float) -> TextureButton:
+	var b: TextureButton = icon_button(path, w)
+	b.texture_normal = mip_tex(path)
+	b.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	return b
 
 
@@ -424,3 +434,13 @@ func select_anim(c: Control, on: bool) -> void:
 	c.set_meta("sel_tw", tw)
 	tw.tween_property(c, "position:y", by - 6.0, 0.45).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tw.tween_property(c, "position:y", by, 0.45).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+
+## Panel gambar (bingkai konfirmasi / papan slot) dengan area isi. Hasil: [panel, isi].
+func art_panel(name: String, w: float, inner: Array) -> Array:
+	var p: TextureRect = image_hq("res://assets/ui/%s.png" % name, w)
+	p.mouse_filter = Control.MOUSE_FILTER_STOP
+	var c: Control = Control.new()
+	place(c, p.size, inner)
+	p.add_child(c)
+	return [p, c]

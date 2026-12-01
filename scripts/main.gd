@@ -37,7 +37,6 @@ func _title() -> void:
 	root.add_child(logo)
 	var bw: float = 330.0
 	var y: float = logo.position.y + logo.size.y + 6.0
-	var has: bool = Game.has_save()
 	for k: String in ["New", "Load", "Exit"]:
 		var b: TextureButton = UIKit.menu_button(k, bw)
 		b.position = Vector2((vs.x - b.size.x) / 2.0, y)
@@ -45,23 +44,16 @@ func _title() -> void:
 		root.add_child(b)
 		match k:
 			"New":
-				b.pressed.connect(func() -> void:
-					if Game.has_save():
-						_confirm_new(root)
-					else:
-						_mode_page())
+				b.pressed.connect(func() -> void: _new_game(root))
 			"Load":
-				b.pressed.connect(func() -> void:
-					if Game.has_save():
-						_loading(func() -> bool: return Game.load_game())
-					else:
-						_menu_toast(root, "No saved game yet - tap New"))
+				b.pressed.connect(func() -> void: _slot_page())
 			"Exit":
 				b.pressed.connect(func() -> void: get_tree().quit())
-	var v: Label = UIKit.pixel_label(UIKit.version(), 16, Color(1, 1, 1, 0.85), 4, Color("#1E3F2B"))
-	v.position = Vector2(0, vs.y - 34)
-	v.size = Vector2(vs.x - 24, 24)
-	v.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	# versi & build: bawah tengah, hitam, kecil
+	var v: Label = UIKit.pixel_label(UIKit.version(), 15, Color(0.08, 0.06, 0.06))
+	v.position = Vector2(0, vs.y - 26)
+	v.size = Vector2(vs.x, 22)
+	v.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	root.add_child(v)
 
 
@@ -73,39 +65,136 @@ func _menu_toast(root: Control, t: String) -> void:
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	root.add_child(l)
 	var tw: Tween = l.create_tween()
-	tw.tween_interval(1.4)
+	tw.tween_interval(1.6)
 	tw.tween_property(l, "modulate:a", 0.0, 0.4)
 	tw.tween_callback(l.queue_free)
 
 
-## Permainan baru menimpa simpanan lama: minta konfirmasi dulu.
-func _confirm_new(root: Control) -> void:
+## Permainan baru: pakai slot kosong pertama. Semua slot penuh -> tanya untuk mengganti simpanan terlama.
+func _new_game(root: Control) -> void:
+	var free: int = Game.first_free_slot()
+	if free > 0:
+		Game.save_slot = free
+		_mode_page()
+		return
+	var oldest: int = 1
+	var t0: int = 0x7fffffff
+	for i: int in range(1, Game.SLOTS + 1):
+		var t: int = int(Game.slot_info(i).get("time", 0))
+		if t < t0:
+			t0 = t
+			oldest = i
+	_confirm_box(root, "All %d save slots are full.\nReplace Slot %d (the oldest save)?" % [Game.SLOTS, oldest], "Replace", func() -> void:
+		Game.delete_save(oldest)
+		Game.save_slot = oldest
+		_mode_page())
+
+
+## Bingkai konfirmasi (gambar 1.5:1): pesan + tombol Yes/Cancel.
+func _confirm_box(root: Control, msg: String, yes_text: String, on_yes: Callable) -> void:
+	var vs: Vector2 = root.get_viewport_rect().size
 	var cover: ColorRect = ColorRect.new()
 	cover.color = Color(0.05, 0.08, 0.05, 0.6)
-	cover.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	cover.position = Vector2.ZERO
+	cover.size = vs
+	cover.mouse_filter = Control.MOUSE_FILTER_STOP
 	root.add_child(cover)
-	var vs: Vector2 = root.get_viewport_rect().size
-	var fr: Array = UIKit.frame("bingkai_21", 280.0)
+	var fr: Array = UIKit.art_panel("panel_konfirmasi", minf(vs.x * 0.5, 600.0), [0.06, 0.14, 0.94, 0.9])
 	var p: TextureRect = fr[0] as TextureRect
 	var inner: Control = fr[1] as Control
 	p.position = ((vs - p.size) / 2.0).round()
 	cover.add_child(p)
-	var q: Label = UIKit.pixel_label("Start a new game? Your saved farm will be erased.", 24, UIKit.BROWN)
-	q.position = Vector2(20, 14)
-	q.size = Vector2(inner.size.x - 40.0, 70)
+	var bh: float = 150.0 * 246.0 / 597.0
+	var q: Label = UIKit.pixel_label(msg, 24, UIKit.BROWN)
+	q.position = Vector2(10, 0)
+	q.size = Vector2(inner.size.x - 20.0, inner.size.y - bh - 6.0)
 	q.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	q.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	q.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	inner.add_child(q)
-	var yes: TextureButton = UIKit.menu_button("New", 150.0, false)
+	var yes: TextureButton = UIKit.menu_button(yes_text, 150.0, false)
 	var no: TextureButton = UIKit.menu_button("Cancel", 150.0, false)
-	yes.position = Vector2(inner.size.x / 2.0 - yes.size.x - 16.0, inner.size.y - yes.size.y - 6.0)
+	yes.position = Vector2(inner.size.x / 2.0 - yes.size.x - 16.0, inner.size.y - yes.size.y)
 	no.position = Vector2(inner.size.x / 2.0 + 16.0, yes.position.y)
 	yes.pressed.connect(func() -> void:
-		Game.delete_save()
-		_mode_page())
+		cover.queue_free()
+		on_yes.call())
 	no.pressed.connect(cover.queue_free)
 	inner.add_child(yes)
 	inner.add_child(no)
+
+
+## Halaman slot (7): ketuk slot berisi untuk memuat, tombol tong sampah untuk menghapus.
+func _slot_page() -> void:
+	var root: Control = _root_layer()
+	var vs: Vector2 = root.get_viewport_rect().size
+	root.add_child(UIKit.menu_bg(vs))
+	var t: Label = UIKit.pixel_label("Load Game", 44, Color("#FFD65A"), 8, Color("#43251D"))
+	t.position = Vector2(0, vs.y * 0.03)
+	t.size = Vector2(vs.x, 56)
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	root.add_child(t)
+	var cols: int = 2
+	var gap: Vector2 = Vector2(28.0, 10.0)
+	var sw: float = minf((vs.x - 80.0 - gap.x) / 2.0, 560.0)
+	var sh: float = sw * 390.0 / 2077.0
+	var rows: int = int(ceil(Game.SLOTS / float(cols)))
+	var top: float = t.position.y + 64.0
+	var x0: float = (vs.x - sw * cols - gap.x) / 2.0
+	for i: int in range(Game.SLOTS):
+		var sl: int = i + 1
+		var col: int = i % cols
+		var row: int = i / cols
+		var pos: Vector2 = Vector2(x0 + col * (sw + gap.x), top + row * (sh + gap.y))
+		if i == Game.SLOTS - 1 and Game.SLOTS % cols == 1:
+			pos.x = (vs.x - sw) / 2.0
+		root.add_child(_slot_card(root, sl, pos, Vector2(sw, sh)))
+	var back: TextureButton = UIKit.menu_button("Back", 170.0, false)
+	back.position = Vector2((vs.x - back.size.x) / 2.0, top + rows * (sh + gap.y) + 4.0)
+	back.pressed.connect(_title)
+	root.add_child(back)
+
+
+func _slot_card(root: Control, sl: int, pos: Vector2, sz: Vector2) -> Control:
+	var info: Dictionary = Game.slot_info(sl)
+	var b: TextureButton = TextureButton.new()
+	b.texture_normal = UIKit.mip_tex("res://assets/ui/papan_slot.png")
+	b.ignore_texture_size = true
+	b.stretch_mode = TextureButton.STRETCH_SCALE
+	b.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	b.position = pos
+	b.size = sz
+	var fs: int = int(sz.y * 0.24)
+	var l1: Label = UIKit.pixel_label("Slot %d" % sl, fs, UIKit.BROWN)
+	UIKit.place(l1, sz, [0.05, 0.2, 0.8, 0.52])
+	l1.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	b.add_child(l1)
+	var l2: Label = UIKit.pixel_label("", int(fs * 0.78), Color("#8A5A3C"))
+	UIKit.place(l2, sz, [0.05, 0.52, 0.85, 0.84])
+	l2.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	b.add_child(l2)
+	if info.is_empty():
+		l1.text = "Slot %d  -  Empty" % sl
+		l2.text = "Tap New on the main menu to start"
+		b.pressed.connect(func() -> void: _menu_toast(root, "Slot %d is empty" % sl))
+	else:
+		var dt: Dictionary = Time.get_datetime_dict_from_unix_time(int(info["time"]) + _tz_bias())
+		l1.text = "Slot %d  -  %s  -  Lv %d" % [sl, "Female" if str(info["gender"]) == "cewek" else "Male", int(info["level"])]
+		l2.text = "Day %d  -  %s  -  Saved %02d/%02d/%d %02d:%02d" % [int(info["day"]), str(info["mode"]),
+			int(dt["day"]), int(dt["month"]), int(dt["year"]), int(dt["hour"]), int(dt["minute"])]
+		b.pressed.connect(func() -> void: _loading(func() -> bool: return Game.load_game(sl)))
+		var del: TextureButton = UIKit.round_button("tombol_sampah", sz.y * 0.46)
+		del.position = Vector2(sz.x * 0.955 - del.size.x, (sz.y - del.size.y) / 2.0 + sz.y * 0.05)
+		del.pressed.connect(func() -> void:
+			_confirm_box(root, "Delete Slot %d?\nThis save cannot be recovered." % sl, "Delete", func() -> void:
+				Game.delete_save(sl)
+				_slot_page()))
+		b.add_child(del)
+	return b
+
+
+func _tz_bias() -> int:
+	return int(Time.get_time_zone_from_system().get("bias", 0)) * 60
 
 
 ## 2. Pilih mode: Easy .. Extreme. Ketuk satu mode lalu Confirm.
@@ -208,12 +297,12 @@ func _loading(prepare: Callable) -> void:
 	bg.color = Color.BLACK
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.add_child(bg)
-	var l: Label = UIKit.pixel_label("Loading", 40, UIKit.CREAM)
-	l.position = Vector2(0, vs.y * 0.5 - 70.0)
-	l.size = Vector2(vs.x, 50)
+	var l: Label = UIKit.pixel_label("Loading", 24, UIKit.CREAM)
+	l.position = Vector2(0, vs.y * 0.5 - 44.0)
+	l.size = Vector2(vs.x, 30)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	root.add_child(l)
-	var gb: Array = UIKit.gold_bar(minf(vs.x * 0.5, 560.0))
+	var gb: Array = UIKit.gold_bar(minf(vs.x * 0.72, 900.0), 22.0)
 	var bar_root: Control = gb[0] as Control
 	var setv: Callable = gb[1] as Callable
 	bar_root.position = Vector2((vs.x - bar_root.size.x) / 2.0, vs.y * 0.5)
@@ -292,6 +381,7 @@ func _screenshots() -> void:
 	await get_tree().create_timer(1.6).timeout
 	var w: Node2D = world
 	Game.add_exp(140)
+	(w.get("hud") as CanvasLayer).call("toggle_bar")
 	Game.add_item("kayu", 37)
 	await get_tree().create_timer(0.3).timeout
 	w.call("_set_zoom", 2.0)
@@ -458,6 +548,15 @@ func _screenshots() -> void:
 	hud.call("ask_sleep")
 	await get_tree().create_timer(0.2).timeout
 	await _shot(pre + "35_tidur.png")
+	# halaman slot simpanan + konfirmasi hapus
+	Game.save_slot = 2
+	Game.save_game("ladang", Vector2(1900, 1700))
+	_slot_page()
+	await get_tree().create_timer(0.3).timeout
+	await _shot(pre + "36_slot.png")
+	_confirm_box(layer.get_child(0) as Control, "Delete Slot 2?\nThis save cannot be recovered.", "Delete", func() -> void: pass)
+	await get_tree().create_timer(0.3).timeout
+	await _shot(pre + "37_hapus_slot.png")
 	get_tree().quit(0)
 
 
@@ -521,6 +620,7 @@ func _selftest() -> void:
 	await get_tree().process_frame
 	_check(world.mw == 155 and world.mh == 116, "peta ladang 155x116 (15x lebih luas)")
 	_check(Game.starter_house and Game.placed.size() == 1 and str((Game.placed[0] as Dictionary)["id"]) == "cottage", "permainan baru: rumah awal (Cottage) sudah berdiri")
+	_check(world.player.position.distance_to(world.farm.door_pos(Game.placed[0] as Dictionary)) < 40.0, "pemain mulai di depan pintu rumah (lokasi acak)")
 	_check(world.farm.door_target(Game.placed[0] as Dictionary) == "my_room" and world.farm.door_target({"id": "greenhouse"}) == "glass_house" and world.farm.door_target({"id": "windmill"}) == "", "Houses -> My Room, Greenhouse -> My Glass House")
 	_check(world.chunk_root.get_child_count() == 20, "20 potongan lanskap terpasang")
 	var pd: Dictionary = Art.load_json("res://data/maps/ladang_pohon.json")
@@ -633,8 +733,12 @@ func _selftest() -> void:
 	_check((hud.get("lb_coin") as Label).text == "9999999" and (hud.get("lb_crystal") as Label).text == "99999", "status bar: koin 7 digit, kristal 5 digit")
 	Game.coins = 500
 	Game.crystals = 0
-	var fs: int = (hud.get("lb_coin") as Label).get_theme_font_size("font_size")
-	_check(UIKit.font.get_string_size("9999999", HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x <= (hud.get("lb_coin") as Label).size.x, "7 digit koin muat")
+	var cc: Array = hud.get("coin_cells") as Array
+	var kc: Array = hud.get("crystal_cells") as Array
+	_check(cc.size() == 7 and kc.size() == 5 and (cc[6] as Label).text == "9" and (kc[0] as Label).text == "9", "status: koin 7 kotak, kristal 5 kotak (satu digit per kotak)")
+	Game.coins = 1234
+	hud.call("_refresh_status", true)
+	_check((cc[2] as Label).text == "" and (cc[3] as Label).text == "1" and (cc[6] as Label).text == "4", "angka rata kanan di kotak koin")
 	_check(UIKit.font.fallbacks.size() == 1 and UIKit.font.has_char(65), "font Gome Pixel (angka dari font cadangan)")
 	# level & EXP
 	Game.level = 1
@@ -646,12 +750,26 @@ func _selftest() -> void:
 	# zoom: 3 tingkat
 	var lv: Array[float] = world._levels()
 	_check(lv.size() == 3 and is_equal_approx(lv[1], world.ZOOM_DEFAULT) and is_equal_approx(lv[2], world.ZOOM_DEFAULT * 3.0) and lv[0] <= world.ZOOM_DEFAULT / 3.0 + 0.3, "zoom: Out %.2f / Normal %.2f / In %.2f" % [lv[0], lv[1], lv[2]])
-	world.zoom_now = lv[1]
-	_check(world.cycle_zoom() == "Zoom In", "tombol zoom: Normal -> Zoom In")
 	world._set_zoom(lv[1])
-	for st: String in ["spring", "summer", "autumn", "winter", "rainy"]:
-		_check(ResourceLoader.exists("res://assets/ui/lencana_%s.png" % st), "lencana %s ada" % st)
-	_check((hud.get("badge") as TextureRect).texture != null, "lencana tampil di status bar")
+	# shortcut bar: muncul / hilang lewat tombol shortcut
+	var sbar: Control = hud.get("bar") as Control
+	_check(not sbar.visible and (hud.get("slot_nodes") as Array).size() == 14, "shortcut bar tersembunyi (14 slot)")
+	hud.call("toggle_bar")
+	_check(sbar.visible, "tombol shortcut: bar muncul")
+	hud.call("toggle_bar")
+	hud.set("bar_shown", false)
+	var vsz: Vector2 = hud.get_viewport().get_visible_rect().size
+	var bs: Control = hud.get("btn_set") as Control
+	var bb: Control = hud.get("btn_book") as Control
+	var bshop: Control = hud.get("btn_shop") as Control
+	var bm: Control = hud.get("btn_map") as Control
+	var bsh: Control = hud.get("btn_short") as Control
+	var bbag: Control = hud.get("btn_bag") as Control
+	var stc: Control = hud.get("status") as Control
+	_check(stc.position.x < vsz.x * 0.2 and stc.position.y < 60.0, "status di kiri atas")
+	_check(bs.position.x > vsz.x * 0.85 and bs.position.y < 60.0 and bb.position.x < bs.position.x and bshop.position.y > bs.position.y, "setting kanan atas, buku di kirinya, shop di bawahnya")
+	_check(bm.position.x < vsz.x * 0.1 and bm.position.y > vsz.y * 0.7 and bsh.position.x > bm.position.x and bbag.position.x > vsz.x * 0.85, "peta kiri bawah, shortcut di kanannya, tas kanan bawah")
+	_check((hud.get("badge") as TextureRect).texture != null, "roda musim tampil di status bar")
 	# ladang harus kosong untuk bercocok tanam: tanpa bercak tanah & tanpa taburan semak di bagian dalam
 	var lj: Dictionary = Art.load_json("res://data/maps/ladang.json")
 	_check((lj["petak_tanah"] as Array).is_empty(), "ladang tanpa bercak tanah/pasir")
@@ -807,7 +925,7 @@ func _selftest() -> void:
 	world.load_map("ladang", "")
 	var fm: Node2D = world.farm
 	fm.set_build_mode(true)
-	_check(bool(fm.build_mode) and not (hud.get("bar") as Control).visible, "Build mode: panel Build tampil")
+	_check(bool(fm.build_mode) and not (hud.get("btn_map") as Control).visible, "Build mode: panel Build tampil")
 	var farm_c: Vector2i = world._cell(world.player.position)
 	_check(_place_near(fm, "cottage", farm_c + Vector2i(0, -6)), "Build: Cottage diletakkan")
 	var ce: Dictionary = Game.placed[0] as Dictionary
@@ -951,6 +1069,15 @@ func _selftest() -> void:
 	_check(world.farm.placed_nodes.size() == 1 and world.farm.crop_nodes.size() == 1 and world.farm.animal_nodes.size() == 1, "Farm dibangun ulang dari simpanan")
 	_check(world.save_now(true), "tombol Save (manual)")
 	_check(is_equal_approx(world.AUTOSAVE_SEC, 60.0), "simpan otomatis setiap 1 menit")
+	_check(is_equal_approx(Game.DAY_SECONDS, 600.0), "1 hari game = 10 menit nyata")
+	# 7 slot simpanan
+	Game.save_slot = 3
+	Game.level = 5
+	_check(Game.save_game("ladang", Vector2(1900, 1700)) and Game.has_save(3) and int(Game.slot_info(3)["level"]) == 5, "simpan ke Slot 3")
+	_check(Game.slot_info(4).is_empty() and Game.SLOTS == 7, "7 slot, Slot 4 kosong")
+	Game.delete_save(3)
+	_check(not Game.has_save(3), "hapus Slot 3")
+	Game.save_slot = 1
 	Game.delete_save()
 	print("SELFTEST " + ("OK" if _fails == 0 else "GAGAL (%d)" % _fails))
 	get_tree().quit(0 if _fails == 0 else 1)

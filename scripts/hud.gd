@@ -2,10 +2,11 @@ extends CanvasLayer
 ## HUD permainan: status bar (siang/malam), setting + buku (kiri atas), shortcut bar + peta + tas (bawah),
 ## popup tas (5x5, 10 halaman), peta, buku, setting. Semua tombol bisa ditekan.
 
-const STATUS_W: float = 430.0
-const BAR_W: float = 780.0     # shortcut 15 slot
-const ICON_SET: float = 70.0
+const STATUS_W: float = 600.0
+const BAR_W: float = 760.0     # shortcut 14 slot (+ tas & tong sampah)
+const ICON_SET: float = 66.0
 const ICON_BIG: float = 76.0
+const LV_H: float = 6.0        # bar level merah tipis di bawah layar
 
 var world: Node2D
 var root: Control
@@ -16,8 +17,13 @@ var lb_date: Label
 var lb_clock: Label
 var lb_coin: Label
 var lb_crystal: Label
-var badge: TextureRect
+var badge: TextureRect          # roda musim (diputar ke musim sekarang)
 var badge_now: String = ""
+var coin_cells: Array[Label] = []
+var crystal_cells: Array[Label] = []
+var btn_short: TextureButton
+var bar_shown: bool = false
+var lv_fill: ColorRect
 var btn_set: TextureButton
 var btn_book: TextureButton
 var bar: Control
@@ -39,12 +45,10 @@ var lv_box: Control
 var lb_level: Label
 var lb_xp: Label
 var lv_set: Callable
-var btn_zoom: TextureButton
 var last_xp: int = -1
 var notice_wait: float = 0.0
 var btn_shop: TextureButton
 var btn_build: TextureButton
-var shop_season: String = ""
 # Build mode
 var build_panel: Control
 var build_tab: String = "Buildings"
@@ -92,31 +96,32 @@ func _ready() -> void:
 
 
 # ---------------- tata letak (ikut ukuran layar & jarak aman bingkai HP) ----------------
+## Kiri atas: status. Kanan atas: setting, buku di kirinya, shop di bawah setting, build di bawah shop.
+## Kiri bawah: peta, tombol shortcut di kanannya. Kanan bawah: tas. Shortcut bar muncul di tengah bawah.
 func _layout() -> void:
 	var vs: Vector2 = root.get_viewport_rect().size
 	var m: Vector4 = UIKit.safe_margin(root)
-	status.position = Vector2(vs.x - m.z - STATUS_W, m.y)
-	lv_box.position = Vector2(status.position.x + STATUS_W - lv_box.size.x, status.position.y + status.size.y + 4.0)
-	# setting & buku: hampir mepet kiri (tetap di luar poni/lengkung layar), sedikit turun
 	var lx: float = maxf(14.0, m.x - 30.0)
-	btn_set.position = Vector2(lx, m.y + 18.0)
-	btn_book.position = Vector2(lx, btn_set.position.y + btn_set.size.y + 12.0)
-	btn_shop.position = Vector2(lx - 4.0, btn_book.position.y + btn_book.size.y + 10.0)
-	btn_build.position = Vector2(lx + (ICON_SET - btn_build.size.x) / 2.0, btn_shop.position.y + btn_shop.size.y + 10.0)
+	var rx: float = vs.x - maxf(14.0, m.z - 30.0)
+	status.position = Vector2(lx, m.y + 4.0)
+	btn_set.position = Vector2(rx - btn_set.size.x, m.y + 10.0)
+	btn_book.position = Vector2(btn_set.position.x - 12.0 - btn_book.size.x, btn_set.position.y + (btn_set.size.y - btn_book.size.y) / 2.0)
+	btn_shop.position = Vector2(btn_set.position.x + (btn_set.size.x - btn_shop.size.x) / 2.0, btn_set.position.y + btn_set.size.y + 12.0)
+	btn_build.position = Vector2(btn_set.position.x + (btn_set.size.x - btn_build.size.x) / 2.0, btn_shop.position.y + btn_shop.size.y + 12.0)
 	if build_panel != null:
 		build_panel.position = Vector2((vs.x - build_panel.size.x) / 2.0, vs.y - m.w - build_panel.size.y)
 		build_hint.position = Vector2(0, m.y + 6.0)
 		build_hint.size = Vector2(vs.x, 30)
 		build_done.position = Vector2(vs.x - m.z - build_done.size.x, build_panel.position.y - build_done.size.y - 8.0)
 		sel_panel.position = Vector2((vs.x - sel_panel.size.x) / 2.0, m.y + 40.0)
-	var total: float = btn_map.size.x + 8.0 + BAR_W + 8.0 + btn_bag.size.x
-	var x0: float = (vs.x - total) / 2.0
-	var bar_h: float = bar.size.y
-	var y_bar: float = vs.y - m.w - bar_h
-	btn_map.position = Vector2(x0, y_bar + (bar_h - btn_map.size.y) / 2.0)
-	bar.position = Vector2(x0 + btn_map.size.x + 8.0, y_bar)
-	btn_bag.position = Vector2(bar.position.x + BAR_W + 8.0, y_bar + (bar_h - btn_bag.size.y) / 2.0)
-	btn_zoom.position = Vector2(btn_map.position.x + (btn_map.size.x - btn_zoom.size.x) / 2.0, btn_map.position.y - btn_zoom.size.y - 8.0)
+	var by: float = vs.y - LV_H - maxf(10.0, m.w - 6.0)
+	btn_map.position = Vector2(lx, by - btn_map.size.y)
+	btn_short.position = Vector2(btn_map.position.x + btn_map.size.x + 12.0, by - btn_short.size.y)
+	btn_bag.position = Vector2(rx - btn_bag.size.x, by - btn_bag.size.y)
+	bar.position = Vector2((vs.x - bar.size.x) / 2.0, by - bar.size.y + 6.0)
+	lv_box.position = Vector2(0, vs.y - LV_H)
+	lv_box.size = Vector2(vs.x, LV_H)
+	lb_level.position = Vector2(lx + 2.0, vs.y - LV_H - 20.0)
 	toast.position = Vector2(0, m.y + 150.0)
 	toast.size = Vector2(vs.x, 40)
 	fade.position = Vector2.ZERO
@@ -125,33 +130,35 @@ func _layout() -> void:
 		modal.size = vs
 
 
-# ---------------- status bar ----------------
+# ---------------- status bar (kiri atas): roda musim, tanggal, jam, koin 7 kotak, kristal 5 kotak ----------------
 func _build_status() -> void:
 	status = Control.new()
 	status.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(status)
-	st_day = UIKit.image("res://assets/ui/status_siang.png", STATUS_W)
-	st_night = UIKit.image("res://assets/ui/status_malam.png", STATUS_W, st_day.size.y)
+	st_day = UIKit.image_hq("res://assets/ui/status_hud.png", STATUS_W)
 	status.add_child(st_day)
-	status.add_child(st_night)
 	status.size = st_day.size
-	var L: Dictionary = UIKit.layout["status"] as Dictionary
+	var L: Dictionary = UIKit.layout["status2"] as Dictionary
 	var sz: Vector2 = st_day.size
-	# tanggal & jam: di tengah ruang kosong setelah ikon; koin & kristal: rata kanan
-	lb_date = _field_label(L["tanggal"] as Array, sz, 20, HORIZONTAL_ALIGNMENT_CENTER)
-	lb_clock = _field_label(L["jam"] as Array, sz, 24, HORIZONTAL_ALIGNMENT_CENTER)
-	lb_coin = _field_label(L["koin"] as Array, sz, 20, HORIZONTAL_ALIGNMENT_RIGHT)
-	lb_crystal = _field_label(L["kristal"] as Array, sz, 20, HORIZONTAL_ALIGNMENT_RIGHT)
-	lb_coin.add_theme_color_override("font_color", Color("#FFEE9A"))
-	lb_crystal.add_theme_color_override("font_color", Color("#C9BFFA"))
-	# lencana musim / hujan di perisai (gambar, tanpa tulisan)
-	badge = TextureRect.new()
-	badge.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	badge.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	badge.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	UIKit.place(badge, sz, L["lencana"] as Array)
+	badge = UIKit.image_hq("res://assets/ui/roda_musim.png", 10.0)
+	UIKit.place(badge, sz, L["roda"] as Array)
+	badge.custom_minimum_size = Vector2.ZERO
+	UIKit.place(badge, sz, L["roda"] as Array)
+	badge.pivot_offset = badge.size / 2.0
 	status.add_child(badge)
+	lb_date = _field_label(L["tanggal"] as Array, sz, 18, HORIZONTAL_ALIGNMENT_CENTER)
+	lb_clock = _field_label(L["jam"] as Array, sz, 20, HORIZONTAL_ALIGNMENT_CENTER)
+	for r: Variant in L["koin"] as Array:
+		coin_cells.append(_field_label(r as Array, sz, 17, HORIZONTAL_ALIGNMENT_CENTER))
+	for r: Variant in L["kristal"] as Array:
+		crystal_cells.append(_field_label(r as Array, sz, 17, HORIZONTAL_ALIGNMENT_CENTER))
+	# teks lengkap (tidak tampil) untuk pemeriksaan
+	lb_coin = UIKit.pixel_label("", 10, UIKit.BROWN)
+	lb_coin.visible = false
+	status.add_child(lb_coin)
+	lb_crystal = UIKit.pixel_label("", 10, UIKit.BROWN)
+	lb_crystal.visible = false
+	status.add_child(lb_crystal)
 
 
 func _field_label(r: Array, sz: Vector2, fs: int, align: HorizontalAlignment) -> Label:
@@ -159,9 +166,20 @@ func _field_label(r: Array, sz: Vector2, fs: int, align: HorizontalAlignment) ->
 	UIKit.place(l, sz, r)
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	l.horizontal_alignment = align
-	l.clip_text = true
 	status.add_child(l)
 	return l
+
+
+## Angka diisi rata kanan, satu digit per kotak.
+func _fill_cells(cells: Array[Label], v: int) -> void:
+	var t: String = str(v)
+	var n: int = cells.size()
+	for i: int in range(n):
+		var k: int = i - (n - t.length())
+		cells[i].text = t[k] if k >= 0 and k < t.length() else ""
+
+
+const SEASON_ANGLE: Dictionary = {"spring": -45.0, "summer": -135.0, "autumn": 45.0, "winter": 135.0}
 
 
 func _refresh_status(force: bool = false) -> void:
@@ -169,48 +187,46 @@ func _refresh_status(force: bool = false) -> void:
 	if mi == last_minute and not force:
 		return
 	last_minute = mi
-	var night: bool = Game.is_night()
-	st_day.visible = not night
-	st_night.visible = night
 	lb_date.text = Game.date_text()
 	lb_clock.text = Game.clock_text()
-	lb_clock.add_theme_color_override("font_color", UIKit.CREAM if night else UIKit.BROWN)
-	lb_coin.text = str(clampi(Game.coins, 0, Game.MAX_COINS))
-	lb_crystal.text = str(clampi(Game.crystals, 0, Game.MAX_CRYSTALS))
+	var c: int = clampi(Game.coins, 0, Game.MAX_COINS)
+	var k: int = clampi(Game.crystals, 0, Game.MAX_CRYSTALS)
+	lb_coin.text = str(c)
+	lb_crystal.text = str(k)
+	_fill_cells(coin_cells, c)
+	_fill_cells(crystal_cells, k)
 	var sn: String = Game.season_name().to_lower()
-	if sn != shop_season and btn_shop != null:
-		shop_season = sn
-		btn_shop.texture_normal = load("res://assets/ui/toko_%s.png" % sn) as Texture2D
-	var key: String = Game.status_text().to_lower()
-	if key != badge_now:
-		badge_now = key
-		badge.texture = load("res://assets/ui/lencana_%s.png" % key) as Texture2D
+	if sn != badge_now:
+		var first: bool = badge_now == ""
+		badge_now = sn
+		var to: float = deg_to_rad(float(SEASON_ANGLE.get(sn, 0.0)))
+		if first or force:
+			badge.rotation = to
+		else:
+			var tw: Tween = badge.create_tween()
+			tw.tween_property(badge, "rotation", badge.rotation + wrapf(to - badge.rotation, -PI, PI), 1.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
-# ---------------- level pemain: "Lv N" + bar emas EXP ----------------
+# ---------------- level pemain: bar merah tipis di bawah layar ----------------
 func _build_level() -> void:
-	lv_box = Control.new()
+	lv_box = ColorRect.new()
+	(lv_box as ColorRect).color = Color(0.17, 0.08, 0.08, 0.75)
 	lv_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(lv_box)
-	var gb: Array = UIKit.gold_bar(STATUS_W - 92.0)
-	var bar_root: Control = gb[0] as Control
-	lv_set = gb[1] as Callable
-	lb_level = UIKit.pixel_label("Lv 1", 22, UIKit.CREAM, 5, Color("#43251D"))
-	lb_level.position = Vector2(0, 0)
-	lb_level.size = Vector2(86, bar_root.size.y)
-	lb_level.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	lb_level.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	lv_box.add_child(lb_level)
-	bar_root.position = Vector2(92, 0)
-	lv_box.add_child(bar_root)
+	lv_fill = ColorRect.new()
+	lv_fill.color = Color("#E0393E")
+	lv_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	lv_box.add_child(lv_fill)
+	lv_set = func(v: float) -> void:
+		lv_fill.position = Vector2(0, 1)
+		lv_fill.size = Vector2(lv_box.size.x * clampf(v, 0.0, 1.0), LV_H - 1.0)
+	lv_box.resized.connect(func() -> void: last_xp = -1)
+	lb_level = UIKit.pixel_label("Lv 1", 15, UIKit.CREAM, 4, Color("#43251D"))
+	lb_level.size = Vector2(80, 18)
+	root.add_child(lb_level)
 	lb_xp = UIKit.pixel_label("", 13, UIKit.CREAM, 4, Color("#43251D"))
 	lb_xp.visible = false
-	lb_xp.position = bar_root.position
-	lb_xp.size = bar_root.size
-	lb_xp.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	lb_xp.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	lv_box.add_child(lb_xp)
-	lv_box.size = Vector2(STATUS_W, bar_root.size.y)
+	root.add_child(lb_xp)
 
 
 func _refresh_level() -> void:
@@ -235,73 +251,111 @@ func ask_sleep() -> void:
 	cover.mouse_filter = Control.MOUSE_FILTER_STOP
 	root.add_child(cover)
 	modal_open = true
-	var fr: Array = UIKit.frame("bingkai_21", 250.0)
+	var fr: Array = UIKit.art_panel("panel_konfirmasi", minf(vs.x * 0.5, 600.0), [0.06, 0.14, 0.94, 0.9])
 	var p: TextureRect = fr[0] as TextureRect
 	var inner: Control = fr[1] as Control
 	p.position = ((vs - p.size) / 2.0).round()
 	cover.add_child(p)
+	var bh: float = 150.0 * 246.0 / 597.0
 	var q: Label = UIKit.pixel_label("Go to sleep until morning?", 26, UIKit.BROWN)
-	q.position = Vector2(0, 18)
-	q.size = Vector2(inner.size.x, 40)
+	q.position = Vector2(0, 0)
+	q.size = Vector2(inner.size.x, inner.size.y - bh)
 	q.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	q.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	inner.add_child(q)
-	var row: HBoxContainer = HBoxContainer.new()
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation", 30)
-	row.position = Vector2(0, inner.size.y - 74)
-	row.size = Vector2(inner.size.x, 60)
-	inner.add_child(row)
-	var yes: TextureButton = UIKit.pill_button("Sleep", 190.0)
+	var yes: TextureButton = UIKit.menu_button("Sleep", 150.0, false)
+	var no: TextureButton = UIKit.menu_button("Cancel", 150.0, false)
+	yes.position = Vector2(inner.size.x / 2.0 - yes.size.x - 16.0, inner.size.y - yes.size.y)
+	no.position = Vector2(inner.size.x / 2.0 + 16.0, yes.position.y)
 	yes.pressed.connect(func() -> void:
 		cover.queue_free()
 		modal_open = false
 		world.call("sleep"))
-	row.add_child(yes)
-	var no: TextureButton = UIKit.pill_button("Cancel", 190.0)
 	no.pressed.connect(func() -> void:
 		cover.queue_free()
 		modal_open = false)
-	row.add_child(no)
+	inner.add_child(yes)
+	inner.add_child(no)
 
 
-# ---------------- kiri atas: setting & buku ----------------
+# ---------------- kanan atas: setting, buku, shop, build ----------------
 func _build_left() -> void:
-	btn_set = UIKit.icon_button("res://assets/ui/ikon_setting.png", ICON_SET)
+	btn_set = UIKit.icon_button_hq("res://assets/ui/ikon_setting2.png", ICON_SET)
 	btn_set.pressed.connect(func() -> void: open_popup("setting"))
 	root.add_child(btn_set)
 	btn_book = UIKit.icon_button("res://assets/ui/ikon_buku.png", ICON_SET)
 	btn_book.pressed.connect(func() -> void: open_popup("buku"))
 	root.add_child(btn_book)
-	# Shop: ikon kios berganti sesuai musim
-	btn_shop = UIKit.icon_button("res://assets/ui/toko_%s.png" % Game.season_name().to_lower(), ICON_SET + 8.0)
+	btn_shop = UIKit.icon_button_hq("res://assets/ui/ikon_toko2.png", ICON_SET)
 	btn_shop.pressed.connect(func() -> void: open_popup("toko"))
 	root.add_child(btn_shop)
-	btn_build = UIKit.round_button("tombol_build", ICON_SET - 10.0)
+	btn_build = UIKit.icon_button_hq("res://assets/ui/ikon_build2.png", ICON_SET)
 	btn_build.pressed.connect(func() -> void: world.get("farm").call("set_build_mode", true))
 	root.add_child(btn_build)
 
 
-# ---------------- bawah: peta | shortcut | tas ----------------
+# ---------------- bawah: peta + tombol shortcut (kiri), tas (kanan), shortcut bar (tengah, buka/tutup) ----------------
 func _build_bottom() -> void:
-	bar = UIKit.image("res://assets/ui/bar_shortcut.png", BAR_W)
+	bar = UIKit.image_hq("res://assets/ui/bar_shortcut2.png", BAR_W)
 	bar.mouse_filter = Control.MOUSE_FILTER_PASS
 	root.add_child(bar)
-	bar.size = bar.custom_minimum_size
-	var L: Dictionary = UIKit.layout["shortcut"] as Dictionary
+	var L: Dictionary = UIKit.layout["shortcut2"] as Dictionary
 	var i: int = 0
 	for rv: Variant in L["slot"] as Array:
 		slot_nodes.append(_make_slot(bar, bar.size, rv as Array, i))
 		i += 1
-	btn_map = UIKit.icon_button("res://assets/ui/ikon_peta.png", ICON_BIG)
+	var bag_hit: Button = _hit_button(bar, L["tas"] as Array)
+	bag_hit.pressed.connect(func() -> void: open_popup("tas"))
+	var trash_hit: Button = _hit_button(bar, L["sampah"] as Array)
+	trash_hit.pressed.connect(func() -> void:
+		if Game.selected_slot < 0 or (Game.bag[Game.selected_slot] as Dictionary).is_empty():
+			show_toast("Select an item first")
+			return
+		open_popup("tas")
+		_bag_ask_delete())
+	bar.visible = false
+	btn_map = UIKit.icon_button_hq("res://assets/ui/ikon_peta2.png", ICON_BIG)
 	btn_map.pressed.connect(func() -> void: open_popup("peta"))
 	root.add_child(btn_map)
-	btn_bag = UIKit.icon_button("res://assets/ui/ikon_tas.png", ICON_BIG)
+	btn_short = UIKit.icon_button_hq("res://assets/ui/ikon_shortcut.png", ICON_BIG * 0.8)
+	btn_short.pressed.connect(toggle_bar)
+	root.add_child(btn_short)
+	btn_bag = UIKit.icon_button_hq("res://assets/ui/ikon_tas2.png", ICON_BIG)
 	btn_bag.pressed.connect(func() -> void: open_popup("tas"))
 	root.add_child(btn_bag)
-	# zoom: Normal -> Zoom In (3x) -> Zoom Out (1/3x) -> Normal
-	btn_zoom = UIKit.round_button("tombol_zoom", 56.0)
-	btn_zoom.pressed.connect(func() -> void: show_toast(str(world.call("cycle_zoom"))))
-	root.add_child(btn_zoom)
+
+
+## Tombol shortcut: tampilkan / sembunyikan shortcut bar (muncul dari bawah).
+func toggle_bar() -> void:
+	bar_shown = not bar_shown
+	var vs: Vector2 = root.get_viewport_rect().size
+	_layout()
+	var y1: float = bar.position.y
+	if bar_shown:
+		bar.visible = true
+		bar.position.y = vs.y
+		bar.modulate.a = 0.0
+		var tw: Tween = bar.create_tween().set_parallel(true)
+		tw.tween_property(bar, "position:y", y1, 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		tw.tween_property(bar, "modulate:a", 1.0, 0.15)
+	else:
+		var tw2: Tween = bar.create_tween().set_parallel(true)
+		tw2.tween_property(bar, "position:y", vs.y, 0.16).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+		tw2.tween_property(bar, "modulate:a", 0.0, 0.16)
+		tw2.chain().tween_callback(func() -> void:
+			if not bar_shown:
+				bar.visible = false
+				bar.position.y = y1)
+
+
+func _hit_button(parent: Control, r: Array) -> Button:
+	var b: Button = Button.new()
+	b.flat = true
+	for st: String in ["normal", "hover", "pressed", "focus", "disabled"]:
+		b.add_theme_stylebox_override(st, StyleBoxEmpty.new())
+	UIKit.place(b, parent.size, r)
+	parent.add_child(b)
+	return b
 
 
 ## Satu kotak item (dipakai di shortcut & tas): ikon + jumlah + sorot pilihan. Bisa ditekan.
@@ -855,8 +909,9 @@ func on_map_changed() -> void:
 
 
 func on_build_mode(on: bool) -> void:
-	for c: Control in [bar, btn_map, btn_bag, btn_set, btn_book, btn_shop, btn_build, btn_zoom]:
+	for c: Control in [btn_map, btn_bag, btn_set, btn_book, btn_shop, btn_build, btn_short]:
 		c.visible = not on
+	bar.visible = bar_shown and not on
 	if not on:
 		on_map_changed()
 	build_panel.visible = on

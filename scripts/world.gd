@@ -1451,19 +1451,35 @@ func _notification(what: int) -> void:
 
 
 # ---------------- penanda tujuan jalan ----------------
+const MARKER_ARROW: Array[String] = ["KKKKKKKKK", "KYYYYYYYK", "KYYWYYYYK", ".KYYYYYK.", "..KYYYK..", "...KYK...", "....K...."]
+
+
+## Penanda tujuan bergaya pixel: panah kuning memantul + cincin pixel di tanah (berdenyut bertahap).
 func _ensure_marker() -> void:
 	marker = Node2D.new()
 	marker.z_index = 4
 	marker.visible = false
 	marker.draw.connect(func() -> void:
-		var k: float = 0.5 + 0.5 * sin(marker_t * 6.0)
-		var r: float = 9.0 + 3.0 * k
-		marker.draw_arc(Vector2.ZERO, r, 0.0, TAU, 20, Color(1, 0.93, 0.55, 0.85), 2.0)
-		marker.draw_arc(Vector2.ZERO, r * 0.55, 0.0, TAU, 14, Color(1, 1, 1, 0.6), 1.5)
-		var by: float = -18.0 - 5.0 * absf(sin(marker_t * 4.0))
-		var pts: PackedVector2Array = PackedVector2Array([Vector2(-6, by - 8), Vector2(6, by - 8), Vector2(0, by)])
-		marker.draw_colored_polygon(pts, Color("#FFD65A"))
-		marker.draw_polyline(PackedVector2Array([pts[0], pts[1], pts[2], pts[0]]), Color("#43251D"), 1.5))
+		var px: float = 2.0
+		var cols: Dictionary = {"K": Color("#43251D"), "Y": Color("#FFD65A"), "W": Color("#FFF6C8")}
+		# cincin: elips pixel, 3 ukuran bergantian
+		var st: int = int(marker_t * 6.0) % 3
+		var a: float = 5.0 + st
+		var bb: float = 2.5 + st * 0.5
+		for yy: int in range(-6, 7):
+			for xx: int in range(-10, 11):
+				var d: float = pow(xx / a, 2.0) + pow(yy / bb, 2.0)
+				if absf(d - 1.0) < 0.28:
+					marker.draw_rect(Rect2(xx * px - px / 2.0, yy * px - px / 2.0, px, px), Color(1, 0.93, 0.55, 0.9))
+		# panah
+		var hop: float = round(absf(sin(marker_t * 4.0)) * 3.0) * px
+		var y0: float = -14.0 * px / 2.0 - 8.0 - hop
+		for r: int in range(MARKER_ARROW.size()):
+			var row: String = MARKER_ARROW[r]
+			for c: int in range(row.length()):
+				var ch: String = row[c]
+				if cols.has(ch):
+					marker.draw_rect(Rect2((c - 4) * px - px / 2.0, y0 + r * px, px, px), cols[ch] as Color))
 	add_child(marker)
 
 
