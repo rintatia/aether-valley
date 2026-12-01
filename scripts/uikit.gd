@@ -405,3 +405,22 @@ func _press_up(b: BaseButton) -> void:
 	var tw: Tween = _press_tween(b)
 	tw.tween_property(b, "scale", Vector2(1.06, 1.06), 0.08).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	tw.tween_property(b, "scale", Vector2.ONE, 0.1).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+
+## Pilihan aktif: naik-turun pelan terus-menerus (semua halaman pilihan sama). Yang tidak dipilih diam normal.
+func select_anim(c: Control, on: bool) -> void:
+	if not c.has_meta("base_y"):
+		c.set_meta("base_y", c.position.y)
+	var by: float = float(c.get_meta("base_y"))
+	if c.has_meta("sel_tw"):
+		var old: Tween = c.get_meta("sel_tw") as Tween
+		if old != null and old.is_valid():
+			old.kill()
+		c.remove_meta("sel_tw")
+	if not on:
+		c.position.y = by
+		return
+	var tw: Tween = c.create_tween().set_loops()
+	c.set_meta("sel_tw", tw)
+	tw.tween_property(c, "position:y", by - 6.0, 0.45).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_property(c, "position:y", by, 0.45).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)

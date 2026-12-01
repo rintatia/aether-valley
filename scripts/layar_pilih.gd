@@ -5,9 +5,6 @@ signal confirmed(gender: String)
 signal closed
 
 var cards: Dictionary = {}
-var glow: Dictionary = {}
-var base_pos: Dictionary = {}
-var tweens: Dictionary = {}
 var chosen: String = ""
 var hint: Label
 
@@ -53,22 +50,8 @@ func _ready() -> void:
 		nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		nm.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		b.add_child(nm)
-		# garis kuning tipis saat dipilih (cukup tahu, tidak mencolok)
-		var gl: Panel = Panel.new()
-		var sb: StyleBoxFlat = StyleBoxFlat.new()
-		sb.bg_color = Color(0, 0, 0, 0)
-		sb.border_color = Color("#FFD65A")
-		sb.set_border_width_all(4)
-		sb.set_corner_radius_all(10)
-		gl.add_theme_stylebox_override("panel", sb)
-		UIKit.place(gl, b.size, [0.035, 0.085, 0.965, 0.975])
-		gl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		gl.visible = false
-		b.add_child(gl)
 		add_child(b)
 		cards[g] = b
-		glow[g] = gl
-		base_pos[g] = b.position
 		i += 1
 	var y_btn: float = top + card_h + 26.0
 	var back: TextureButton = UIKit.menu_button("Back", 170.0, false)
@@ -90,19 +73,7 @@ func _ready() -> void:
 func _choose(g: String) -> void:
 	chosen = g
 	for k: String in cards.keys():
-		var c: TextureButton = cards[k] as TextureButton
-		var bp: Vector2 = base_pos[k] as Vector2
-		(glow[k] as Panel).visible = k == g
-		if tweens.has(k) and (tweens[k] as Tween).is_valid():
-			(tweens[k] as Tween).kill()
-		var tw: Tween = create_tween().set_parallel(true)
-		tweens[k] = tw
-		if k == g:
-			tw.tween_property(c, "modulate", Color.WHITE, 0.15)
-			tw.tween_property(c, "position:y", bp.y - 4.0, 0.15).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-		else:
-			tw.tween_property(c, "position:y", bp.y, 0.2).set_trans(Tween.TRANS_SINE)
-			tw.tween_property(c, "modulate", Color(0.8, 0.8, 0.8), 0.2)
+		UIKit.select_anim(cards[k] as Control, k == g)
 	hint.text = ""
 
 

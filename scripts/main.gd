@@ -51,8 +51,6 @@ func _title() -> void:
 					else:
 						_mode_page())
 			"Load":
-				if not has:
-					b.modulate = Color(0.6, 0.6, 0.6)
 				b.pressed.connect(func() -> void:
 					if Game.has_save():
 						_loading(func() -> bool: return Game.load_game())
@@ -132,28 +130,12 @@ func _mode_page() -> void:
 	var select: Callable = func(m: String) -> void:
 		pick["m"] = m
 		for k: String in btns.keys():
-			var bb: TextureButton = btns[k] as TextureButton
-			var on: bool = k == m
-			bb.modulate = Color.WHITE if on else Color(0.78, 0.78, 0.78)
-			(bb.get_node("Pilih") as Control).visible = on
+			UIKit.select_anim(btns[k] as Control, k == m)
 		info.text = "Harder modes: crops & animals grow slower, harvests are smaller"
 	for m: String in Game.MODES:
 		var b: TextureButton = UIKit.menu_button(m, bw)
 		b.position = Vector2((vs.x - b.size.x) / 2.0, y)
 		y += bh + gap
-		# garis kuning tipis saat dipilih
-		var gl: Panel = Panel.new()
-		gl.name = "Pilih"
-		var sb: StyleBoxFlat = StyleBoxFlat.new()
-		sb.bg_color = Color(0, 0, 0, 0)
-		sb.border_color = Color("#FFD65A")
-		sb.set_border_width_all(3)
-		sb.set_corner_radius_all(12)
-		gl.add_theme_stylebox_override("panel", sb)
-		UIKit.place(gl, b.size, [0.0, 0.17, 1.0, 1.0])
-		gl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		gl.visible = false
-		b.add_child(gl)
 		b.pressed.connect(func() -> void: select.call(m))
 		btns[m] = b
 		root.add_child(b)
