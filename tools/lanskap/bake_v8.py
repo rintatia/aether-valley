@@ -50,24 +50,89 @@ POHON = json.load(open(PF)) if os.path.exists(PF) else None
 CLIFF_H = 3                               # baris peta tertutup tebing (mepet batas atas)
 OLD_TOP = 9                               # sabuk pohon v7 di atas dibuka jadi lahan
 GAP = None
+SKF = None   # masker dari sketsa pengguna (Farm)
 if MID == 'ladang':
-    gx = 77 if COLS > 80 else COLS // 2   # celah 4 petak (genap: pas 2 sel logis)
-    GAP = (gx - 2, gx + 2)
-    for y in range(CLIFF_H):
-        for x in range(COLS):
-            G[y, x] = '.' if GAP[0] <= x < GAP[1] else '#'
-    side = np.array([[int(np.argmax(G[y] != '#')), COLS - int(np.argmax(G[y, ::-1] != '#'))] for y in range(OLD_TOP + 4, OLD_TOP + 10)])
-    xl, xr = int(np.median(side[:, 0])), int(np.median(side[:, 1]))
-    for y in range(CLIFF_H, OLD_TOP + 2):     # sabuk pohon lama di bawah tebing -> lahan (sabuk kiri/kanan tetap)
-        for x in range(xl, xr):
-            if G[y, x] == '#': G[y, x] = '.'
-    G[0, GAP[0]:GAP[1]] = '^'
-    MAP['gerbang'] = dict(MAP.get('gerbang', {}), atas='bukit')
-    if POHON:                              # pohon di sepanjang batas atas dihapus (diganti tebing)
-        lim = (OLD_TOP + 2) * TW
-        for k_ in ('pohon', 'tebang'):
-            POHON[k_] = [t for t in POHON[k_] if t['y'] > lim or not (xl * TW <= t['x'] <= xr * TW)]
-
+    # ---- Farm dari SKETSA pengguna (tools/lanskap/sketsa/farm_v<N>.png): kolam, jalan, bercak tanah, gerbang ----
+    from skimage.morphology import skeletonize
+    SKN = os.environ.get('SKETSA', '1')
+    sk_im = Image.open(f'sketsa/farm_v{SKN}.png').convert('RGB')
+    a_ = np.array(sk_im).astype(int); nw_ = a_.sum(2) < 700; nw_[:, 900:] = False
+    ys_, xs_ = np.where(nw_); bx0, by0, bx1, by1 = xs_.min(), ys_.min(), xs_.max() + 1, ys_.max() + 1
+    a_ = a_[by0:by1, bx0:bx1]; r_, g_, b_ = a_[..., 0], a_[..., 1], a_[..., 2]
+    def togrid(m, thr):
+        im_ = Image.fromarray((m * 255).astype(np.uint8)).resize((COLS, ROWS), Image.BOX)
+        return np.array(im_) > thr * 255
+    w_full = (b_ > r_ + 60) & (b_ > 140)
+    d_full = (r_ > 195) & (g_ > 150) & (b_ < 165) & (r_ - b_ > 45)
+    belt_s = np.array([list(r) for r in MAP['rows_v7']]) == '#'
+    wat_g = gaussian_filter(togrid(binary_fill_holes(w_full), 0.5).astype(float), 1.5) > 0.5
+    wat_g = binary_fill_holes(wat_g)
+    RAW_D = togrid(d_full, 0.3)
+    dirt_g = gaussian_filter(togrid(d_full, 0.4).astype(float), 1.0) > 0.5
+    dirt_g &= ~binary_dilation(belt_s, iterations=1)
+    for m_ in (wat_g, dirt_g):
+        lb2, k2 = label(m_)
+        if k2:
+            sz2 = np.bincount(lb2.ravel()); sz2[0] = 0; m_ &= (sz2 >= 12)[lb2]
+    # jalan (memanjang) vs bercak (bulat): jalan ditipiskan jadi ~3 petak sesuai skala rumah di game
+    lb_, k_ = label(dirt_g)
+    path_g = np.zeros_like(dirt_g); patch_g = np.zeros_like(dirt_g)
+    border = binary_dilation(belt_s, iterations=2)
+    for i in range(1, k_ + 1):
+        comp = lb_ == i
+        ys2, xs2 = np.where(comp); ext = max(np.ptp(ys2), np.ptp(xs2)) + 1
+        if (comp & border).any() or ext > 4 * np.sqrt(comp.sum()):
+            path_g |= comp
+        else:
+            patch_g |= comp
+    path_g = binary_dilation(skeletonize(path_g), iterations=1)
+    # gerbang dari ujung jalan yang menyentuh tepi sketsa
+    G = np.array([list(r) for r in MAP['rows_v7']])
+    belt0 = G == '#'
+    G[np.isin(G, list('<>^vP'))] = '#'
+    G[belt0 == False] = '.'
+    def carve(cells, ch_):
+        for (y, x) in cells: G[y, x] = '.'
+    gates_new = {}
+    # gerbang mengikuti sketsa: atas di tengah (celah pagar), kiri dekat rumah, bawah di ujung jalan utama
+    bot_cells = np.argwhere(path_g & (np.arange(ROWS)[:, None] > ROWS * 0.6))
+    gxb = int(np.median(bot_cells[:, 1])) if len(bot_cells) else int(COLS * 0.26)
+    gxt, gyl = int(round(COLS * 0.506)), int(round(ROWS * 0.27))
+    def depth_top(x): return int(np.argmax(~belt0[:, x]))
+    def depth_left(y): return int(np.argmax(~belt0[y]))
+    def depth_bot(x): return int(np.argmax(~belt0[::-1, x]))
+    dt = depth_top(gxt); G[:dt + 2, gxt - 1:gxt + 2] = '.'; G[0, gxt - 1:gxt + 2] = '^'; path_g[:dt + 7, gxt - 1:gxt + 1] = True
+    dl = depth_left(gyl); G[gyl - 1:gyl + 2, :dl + 2] = '.'; G[gyl - 1:gyl + 2, 0] = '<'; path_g[gyl - 1:gyl + 1, :dl + 9] = True
+    db = depth_bot(gxb); G[ROWS - db - 2:, gxb - 1:gxb + 2] = '.'; G[-1, gxb - 1:gxb + 2] = 'v'
+    col_ = path_g[:, gxb - 2:gxb + 2].any(1); ys_p = np.where(col_ & (np.arange(ROWS) > ROWS * 0.5))[0]
+    ylow = int(ys_p.max()) if len(ys_p) else ROWS - db - 1
+    path_g[ylow:, gxb - 1:gxb + 1] = True
+    gates_new = {'atas': 'bukit', 'kiri': 'hutan', 'bawah': 'danau'}
+    MAP['gerbang'] = gates_new
+    wat_g &= ~belt0
+    G[wat_g] = '~'
+    # titik muncul: sel jalan terdekat dari tengah peta
+    cand = np.argwhere(path_g & (G == '.'))
+    cy, cx = cand[np.argmin(np.hypot(cand[:, 0] - ROWS * 0.45, cand[:, 1] - COLS * 0.35))]
+    G[cy, cx] = 'P'
+    MAP['rows_v7'] = MAP['rows_v7']
+    SKF = {'water': wat_g, 'path': path_g & ~wat_g, 'patch': patch_g & ~wat_g & ~belt0}
+    if POHON:   # pohon dibuang dari lorong gerbang & air; celah gerbang lama ditutup pohon
+        open_ = (G != '#')
+        def ok(t):
+            y, x = min(ROWS - 1, int(max(0, t['y'] - 2)) // TW), min(COLS - 1, int(t['x']) // TW)
+            return not open_[y, x] or not belt0[y, x]
+        for k2 in ('pohon', 'tebang'):
+            POHON[k2] = [t for t in POHON[k2] if ok(t) and not (open_ & belt0)[min(ROWS - 1, int(max(0, t['y'] - 2)) // TW), min(COLS - 1, int(t['x']) // TW)]]
+        trees = [t for t in POHON['pohon'] if t['obj'] in ('FL01', 'FL02', 'FL03', 'FL04', 'FL05', 'FL06', 'FL07', 'FL08', 'FL09', 'FL10', 'FL11', 'FL12')]
+        rq = np.random.default_rng(5)
+        filled = np.zeros(G.shape, bool)
+        for t in POHON['pohon']: filled[min(ROWS - 1, int(max(0, t['y'] - 2)) // TW), min(COLS - 1, int(t['x']) // TW)] = True
+        near = binary_dilation(filled, iterations=2)
+        for y, x in np.argwhere((G == '#') & ~near):
+            if rq.random() < 0.5 and trees:
+                t0 = dict(trees[int(rq.integers(len(trees)))]); t0['x'] = int(x * TW + 16); t0['y'] = int(y * TW + 28)
+                POHON['pohon'].append(t0); near |= binary_dilation(np.pad(np.zeros((0, 0)), 0) if False else (np.arange(ROWS)[:, None] == y) & (np.arange(COLS)[None] == x), iterations=2)
 # ---------------- grid logis kasar (1 sel = 2x2 petak) ----------------
 RC, CC = -(-ROWS // F), -(-COLS // F)
 def coarse(m, how='any'):
@@ -116,7 +181,7 @@ def reach(g, start):
 
 # ---------------- air + dermaga batu ----------------
 water = np.zeros((RC, CC), bool); pier = np.zeros((RC, CC), bool)
-if MID in ('danau', 'hutan', 'ladang'):
+if MID in ('danau', 'hutan'):
     if MID == 'danau':
         cx, cy, rx, ry, mg = CC * 0.5, RC * 0.70, CC * 0.27, RC * 0.16, 2
     elif MID == 'ladang':   # kolam kecil di kiri bawah Farm
@@ -337,6 +402,12 @@ else:               # C Lembah Ungu Beku: tanah ungu dominan, lantai hutan berpe
     STACK = [('batu_es', np.ones((RC, CC), bool)), ('tanah_ungu', ~edge | road), ('hutan_cahaya', moss & ~edge & ~stone),
              ('batu_es', stone & ~road), ('jalan_batu', road | pier), ('air', water)]
 
+if SKF is not None:     # Farm sesuai sketsa: rumput dataran, kolam lebih rendah (muka tebing di tepi utara), jalan & bercak tanah
+    wc = coarse(SKF['water'], 'any') & ~beltc
+    dc = np.array(Image.fromarray(((SKF['path'] | SKF['patch']) * 255).astype(np.uint8)).resize((CC, RC), Image.BOX)) > 100
+    STACK = [('air', np.ones((RC, CC), bool)), ('dataran', ~wc), ('tanah_coklat', dc & ~wc)]
+    water = wc
+
 # ---------------- tileset dual-grid ----------------
 LAYOUT = [['0010', '0101', '1011', '0011'], ['1001', '0111', '1111', '1110'],
           ['0100', '1100', '1101', '1010'], ['0000', '0001', '0110', '1000']]
@@ -386,7 +457,7 @@ for kind in dict.fromkeys(k for k, _ in STACK):
         f_[br, :3] = g_[rr_].astype(np.uint8); FULL[kind] = f_
     if kind == 'dataran':   # rumput dataran bersih: bercak coklat yang berulang dibuang, sisa tekstur rumput saja
         f_ = FULL[kind].copy(); c_ = f_[..., :3].astype(int)
-        br = c_[..., 0] > c_[..., 1] - 18
+        br = c_[..., 0] > c_[..., 1] * 0.97
         from scipy.ndimage import binary_dilation as bd_
         br = bd_(br, iterations=1)
         g_ = c_[~br].reshape(-1, 3)
@@ -586,6 +657,9 @@ if PRATINJAU:
     x0 = min(max(0, cx_ - 640), W - 1280); y0 = min(max(0, cy_ - 300), H - 720)
     im.crop((x0, y0, x0 + 1280, y0 + 720)).save(f'{PRATINJAU}/{MID}_{OPSI}_dekat.png')
     im.resize((W // 5, H // 5), Image.BOX).save(f'{PRATINJAU}/{MID}_{OPSI}.png')
+    if SKF is not None:
+        wy, wx = np.argwhere(SKF['water']).min(0)
+        im.crop((wx * TW - 300, wy * TW - 200, wx * TW + 980, wy * TW + 520)).save(f'{PRATINJAU}/{MID}_{OPSI}_kolam.png')
     sys.exit(0)
 W, H = COLS * TW, ROWS * TW
 out_img = np.repeat(np.repeat(img, APX * SK, 0), APX * SK, 1)[:H * SK, :W * SK]
