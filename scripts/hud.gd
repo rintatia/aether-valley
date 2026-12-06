@@ -2,7 +2,7 @@ extends CanvasLayer
 ## HUD permainan: status bar (siang/malam), setting + buku (kiri atas), shortcut bar + peta + tas (bawah),
 ## popup tas (5x5, 10 halaman), peta, buku, setting. Semua tombol bisa ditekan.
 
-const STATUS_W: float = 600.0
+const STATUS_W: float = 680.0
 const BAR_W: float = 760.0     # shortcut 14 slot (+ tas & tong sampah)
 const ICON_SET: float = 64.0   # semua ikon HUD muat dalam kotak yang sama
 const ICON_BIG: float = 64.0
@@ -195,6 +195,7 @@ func _field_label(r: Array, sz: Vector2, fs: int, align: HorizontalAlignment) ->
 	UIKit.place(l, sz, r)
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	l.horizontal_alignment = align
+	l.add_theme_font_size_override("font_size", int(l.size.y * 0.78))
 	status.add_child(l)
 	return l
 
@@ -219,6 +220,9 @@ func _refresh_status(force: bool = false) -> void:
 	last_minute = mi
 	lb_date.text = Game.date_text()
 	lb_clock.text = Game.clock_text()
+	for fl: Label in [lb_date, lb_clock]:
+		fl.add_theme_font_size_override("font_size", int(fl.size.y * 0.78))
+		UIKit.fit(fl, 9)
 	var c: int = clampi(Game.coins, 0, Game.MAX_COINS)
 	var k: int = clampi(Game.crystals, 0, Game.MAX_CRYSTALS)
 	lb_coin.text = str(c)
@@ -926,7 +930,7 @@ func _setting_label(inner: Control, text: String, x: float, y: float, h: float) 
 	l.position = Vector2(x, y)
 	l.size = Vector2(inner.size.x * 0.30 - x - 4.0, h)
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	l.clip_text = true
+	UIKit.fit(l)
 	inner.add_child(l)
 
 
@@ -1032,7 +1036,7 @@ func _popup_shop() -> void:
 		nl.position = Vector2(8, ch - 52.0)
 		nl.size = Vector2(cw - 16.0, 20)
 		nl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		nl.clip_text = true
+		UIKit.fit(nl)
 		b.add_child(nl)
 		var pr: HBoxContainer = _price_row(id, 15, cw)
 		pr.position = Vector2(0, ch - 32.0)
@@ -1105,7 +1109,7 @@ func _shop_detail(inner: Control, pos: Vector2, sz: Vector2) -> void:
 	nm.position = Vector2(tx, pos.y + 14.0)
 	nm.size = Vector2(sz.x - sz.y - right_w - 10.0, 26)
 	nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	nm.clip_text = true
+	UIKit.fit(nm)
 	inner.add_child(nm)
 	var dl: Label = UIKit.pixel_label(str(it.get("desk", "")), 16, Color("#6B4A2E"))
 	dl.position = Vector2(tx, pos.y + 44.0)
@@ -1113,7 +1117,7 @@ func _shop_detail(inner: Control, pos: Vector2, sz: Vector2) -> void:
 	dl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	dl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	dl.clip_text = true
+	UIKit.fit(dl)
 	inner.add_child(dl)
 	# jumlah: [<] n [>] [+10] [Max]
 	var mx: int = maxi(_shop_max(id), 0)
@@ -1292,7 +1296,7 @@ func _popup_book() -> void:
 		_journal(inner, top)
 		return
 	var ents: Array = _guide_entries()
-	var per: int = 4
+	var per: int = 3
 	var pages: int = maxi(1, int(ceil(ents.size() / float(per))))
 	book_page = clampi(book_page, 0, pages - 1)
 	var nav_w: float = 44.0
@@ -1317,20 +1321,26 @@ func _popup_book() -> void:
 		var x2: float = lx + rh
 		var tw: float = lw - rh - (120.0 if e.size() > 5 else 16.0)
 		var nl: Label = UIKit.pixel_label(str(e[1]), 19, UIKit.BROWN)
-		var line_h: float = minf(19.0, (rh - 40.0) / 3.0)
-		var block: float = 24.0 + line_h * 3.0
+		var line_h: float = minf(22.0, (rh - 40.0) / 4.0)
+		var block: float = 26.0 + line_h * 4.0
 		var y0: float = y + (rh - 6.0 - block) / 2.0       # teks di tengah kotak (atas-bawah)
 		nl.position = Vector2(x2, y0)
-		nl.size = Vector2(tw, 24)
+		nl.size = Vector2(tw, 26)
 		nl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		UIKit.fit(nl)
 		inner.add_child(nl)
+		var ly: float = y0 + 26.0
 		for j: int in range(3):
-			var dl: Label = UIKit.pixel_label(str(e[2 + j]), 14, Color("#6B4A2E") if j == 0 else Color("#8A5A3C"))
-			dl.position = Vector2(x2, y0 + 24.0 + j * line_h)
-			dl.size = Vector2(tw, line_h)
+			var dl: Label = UIKit.pixel_label(str(e[2 + j]), 16, Color("#6B4A2E") if j == 0 else Color("#8A5A3C"))
+			dl.position = Vector2(x2, ly)
+			dl.size = Vector2(tw, line_h * (2.0 if j == 0 else 1.0))
 			dl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			dl.clip_text = true
+			dl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			if j == 0:
+				dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			UIKit.fit(dl, 10)
 			inner.add_child(dl)
+			ly += dl.size.y
 		if e.size() > 5:
 			var r: Dictionary = e[5] as Dictionary
 			var cb: Button = UIKit.kit_button("Mix", Vector2(100, 40), 18, Game.can_cook(r))
@@ -1549,7 +1559,7 @@ func show_selected(e: Dictionary) -> void:
 	l.position = Vector2(34, 12)
 	l.size = Vector2(230, 60)
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	l.clip_text = true
+	UIKit.fit(l)
 	sel_panel.add_child(l)
 	var st: Button = UIKit.kit_button("Store", Vector2(120, 44), 19)
 	st.position = Vector2(272, 20)

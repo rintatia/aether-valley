@@ -152,7 +152,11 @@ func kit_button(text: String, sz: Vector2, fs: int = 18, selected: bool = false)
 	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	b.size = sz
 	b.custom_minimum_size = sz
-	b.clip_text = true
+	# teks tidak pernah terpotong: huruf mengecil sampai muat
+	var f: int = fs
+	while f > 10 and font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, f).x > sz.x - 20.0:
+		f -= 1
+	b.add_theme_font_size_override("font_size", f)
 	b.button_down.connect(func() -> void: sfx("klik"))
 	return b
 
@@ -275,7 +279,10 @@ func menu_button(text: String, w: float, long: bool = true, fs: int = 0) -> Text
 	b.size = Vector2(w, w * ts.y / ts.x)
 	b.custom_minimum_size = b.size
 	b.pivot_offset = b.size / 2.0
-	var l: Label = pixel_label(text, fs if fs > 0 else int(b.size.y * 0.36), BROWN)
+	var f0: int = fs if fs > 0 else int(b.size.y * 0.36)
+	while f0 > 10 and font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, f0).x > b.size.x - 28.0:
+		f0 -= 1
+	var l: Label = pixel_label(text, f0, BROWN)
 	l.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -554,3 +561,17 @@ func confirm(parent: Control, msg: String, on_yes: Callable, on_no: Callable = C
 	inner.add_child(yes)
 	inner.add_child(no)
 	return cover
+
+
+## Huruf label mengecil sampai teks muat di ukurannya (tidak terpotong). Label autowrap: muat tinggi.
+func fit(l: Label, min_size: int = 11) -> void:
+	var f: int = l.get_theme_font_size("font_size")
+	var w: float = maxf(l.size.x, 1.0)
+	if l.autowrap_mode == TextServer.AUTOWRAP_OFF:
+		while f > min_size and font.get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, f).x > w:
+			f -= 1
+	else:
+		while f > min_size and font.get_multiline_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, w, f).y > l.size.y:
+			f -= 1
+	l.add_theme_font_size_override("font_size", f)
+	l.clip_text = false

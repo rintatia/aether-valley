@@ -172,6 +172,8 @@ func _slot_card(root: Control, sl: int, pos: Vector2, sz: Vector2) -> Control:
 				Game.delete_save(sl)
 				_slot_page()))
 		b.add_child(del)
+	UIKit.fit(l1)
+	UIKit.fit(l2, 10)
 	return b
 
 
@@ -1050,6 +1052,31 @@ func _selftest() -> void:
 		if str((rv as Dictionary)["nama"]) == "Cheese":
 			cheese = rv as Dictionary
 	_check(Game.cook(cheese) and Game.count("cheese") == 1, "resep: Milk x2 -> Cheese")
+	# tidak ada tulisan yang terpotong di semua popup & tab
+	var cut_txt: Array[String] = []
+	for gt: String in ["Items", "Recipes", "Alchemy", "Journal"]:
+		hud.set("guide_tab", gt)
+		for bt: String in (["Crops", "Seeds", "Animals", "Animal Products", "Buildings", "Tools", "Materials"] if gt == "Items" else ["Crops"]):
+			hud.set("book_tab", bt)
+			hud.call("open_popup", "buku")
+			cut_txt.append_array(_overflow(hud.get("modal") as Node))
+	for sm: String in ["Buy", "Sell"]:
+		hud.set("shop_mode", sm)
+		for stb: String in (["Seeds", "Animals", "Buildings", "Houses", "Decor", "Nature", "Tools"] if sm == "Buy" else ["All"]):
+			hud.set("shop_tab", stb)
+			hud.set("shop_sel", "")
+			hud.call("open_popup", "toko")
+			cut_txt.append_array(_overflow(hud.get("modal") as Node))
+	hud.set("shop_mode", "Buy")
+	hud.set("shop_sel", "cottage")
+	hud.call("open_popup", "toko")
+	cut_txt.append_array(_overflow(hud.get("modal") as Node))
+	for pk: String in ["setting", "tas", "peta"]:
+		hud.call("open_popup", pk)
+		cut_txt.append_array(_overflow(hud.get("modal") as Node))
+	hud.call("close_popup")
+	cut_txt.append_array(_overflow(hud.get("status") as Node))
+	_check(cut_txt.is_empty(), "tidak ada tulisan terpotong (%d): %s" % [cut_txt.size(), ", ".join(cut_txt.slice(0, 6))])
 	for tab: String in ["toko", "buku"]:
 		hud.call("open_popup", tab)
 		_check(bool(hud.get("modal_open")), "popup %s terbuka" % tab)
@@ -1096,3 +1123,26 @@ func _selftest() -> void:
 	Game.delete_save()
 	print("SELFTEST " + ("OK" if _fails == 0 else "GAGAL (%d)" % _fails))
 	get_tree().quit(0 if _fails == 0 else 1)
+
+
+## Label yang teksnya lebih lebar dari kotaknya (terpotong / keluar kotak).
+func _overflow(n: Node) -> Array[String]:
+	var out: Array[String] = []
+	if n == null:
+		return out
+	if n is Label:
+		var l: Label = n as Label
+		if l.visible and l.text != "" and l.autowrap_mode == TextServer.AUTOWRAP_OFF and not (l.get_parent() is Container) and l.size.x > 1.0:
+			var fs: int = l.get_theme_font_size("font_size")
+			var tw: float = UIKit.font.get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+			if tw > l.size.x + 2.0:
+				out.append("'%s'" % l.text.left(24))
+	elif n is Button:
+		var b: Button = n as Button
+		if b.text != "":
+			var fs2: int = b.get_theme_font_size("font_size")
+			if UIKit.font.get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs2).x > b.size.x - 8.0:
+				out.append("[%s]" % b.text.left(24))
+	for c: Node in n.get_children():
+		out.append_array(_overflow(c))
+	return out
