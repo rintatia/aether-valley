@@ -622,16 +622,12 @@ func _selftest() -> void:
 	_check(world.farm.door_target(Game.placed[0] as Dictionary) == "my_room" and world.farm.door_target({"id": "greenhouse"}) == "glass_house" and world.farm.door_target({"id": "windmill"}) == "", "Houses -> My Room, Greenhouse -> My Glass House")
 	_check(world.chunk_root.get_child_count() == 20, "20 potongan lanskap terpasang")
 	var pd: Dictionary = Art.load_json("res://data/maps/ladang_pohon.json")
-	var solid_ok: int = 0
-	var solid_n: int = 0
+	var junk: int = 0
 	for tv: Variant in pd["pohon"] as Array:
-		var t: Dictionary = tv as Dictionary
-		if str(t["obj"]) in ["FL15", "FL16", "FL18", "FL19", "FL42", "FL43", "FL44"] and not bool(t.get("lewat", false)):
-			solid_n += 1
-			if world.astar.is_point_solid(world._cell(Vector2(float(t["x"]), float(t["y"]) - 2.0))):
-				solid_ok += 1
-	_check(solid_n > 0 and solid_ok == solid_n, "batu/kayu/tunggul tak bisa ditembus (%d/%d)" % [solid_ok, solid_n])
-	_check(world.ysort.get_child_count() > 500, "pohon & semak batas terpasang (%d node)" % world.ysort.get_child_count())
+		if str((tv as Dictionary)["obj"]) in ["FL15", "FL16", "FL18", "FL19", "FL42", "FL43", "FL44"]:
+			junk += 1
+	_check(junk == 0, "v8: tidak ada batu/kayu/tunggul v7 di peta")
+	_check(world.ysort.get_child_count() > 300, "pohon & semak batas terpasang (%d node)" % world.ysort.get_child_count())
 	_check(world.astar.is_point_solid(Vector2i(0, 0)) and world.astar.is_point_solid(Vector2i(154, 0)), "batas peta tidak bisa dilewati")
 	_check(_edge_closed(), "ladang: seluruh tepi tertutup kecuali gerbang")
 	var gate: Vector2i = Vector2i(-1, -1)
@@ -660,16 +656,6 @@ func _selftest() -> void:
 	world.player.position = swn.position + Vector2(0, -2)
 	world._sway_check(0.016, 1.0)
 	_check(float(sw["cool"]) > 0.0, "diterobos -> bergoyang")
-	var hd: Dictionary = Art.load_json("res://data/maps/hutan_pohon.json")
-	var ns: int = 0
-	var nb: int = 0
-	for tv: Variant in hd["pohon"] as Array:
-		var t: Dictionary = tv as Dictionary
-		if str(t["obj"]) in ["FL15", "FL16", "FL18", "FL19"] and float(t["x"]) > 300 and float(t["x"]) < 3540 and float(t["y"]) > 300 and float(t["y"]) < 2580:
-			ns += 1
-			if world.astar.is_point_solid(world._cell(Vector2(float(t["x"]), float(t["y"]) - 2.0))):
-				nb += 1
-	_check(ns > 0 and nb == ns, "tunggul & kayu (FL15/16/18/19) tak bisa dilewati (%d/%d)" % [nb, ns])
 	var k0: int = world.kayu
 	var ct: Dictionary = world.chop_trees[0]
 	var old_cell: Vector2i = ct["cell"] as Vector2i
@@ -852,16 +838,7 @@ func _selftest() -> void:
 	var hp0: int = int(hp_sum.call())
 	world.use_tool("kapak", (ct2["node"] as Node2D).position - Vector2(0, 20))
 	_check(int(hp_sum.call()) == hp0 - 1, "Axe: mengayun ke pohon (total hp %d -> %d)" % [hp0, int(hp_sum.call())])
-	# Pickaxe memecah batu (ladang punya batu di sabuk tepi)
 	world.load_map("ladang", "hutan")
-	_check(world.rocks.size() > 0, "batu bisa dipecah: %d" % world.rocks.size())
-	var rk: Dictionary = world.rocks[0]
-	var rp: Vector2 = (rk["node"] as Node2D).position
-	var cells_r: Array = rk["cells"] as Array
-	var s0: int = Game.count("batu")
-	for i: int in range(3):
-		world.use_tool("beliung", rp - Vector2(0, 6))
-	_check(rk.get("node") == null and Game.count("batu") > s0 and (cells_r.is_empty() or not world.astar.is_point_solid(cells_r[0] as Vector2i)), "Pickaxe: batu pecah, +Stone, jalan terbuka")
 	# --- animasi female + alat kita di tangan ---
 	Game.gender = "cewek"
 	var pl: Node2D = world.player

@@ -25,7 +25,7 @@ for code, nm in MAP.items():
     s = Image.open(f'panas/{nm}.png').convert('RGBA')
     h = reg[code][3]; w = max(1, round(s.width * h / s.height))
     sprites[code] = s.resize((w, h), Image.LANCZOS)
-KEEP = ['FL15', 'FL16', 'FL18', 'FL19', 'FL42', 'FL43', 'FL44']
+KEEP = []   # v8: tanpa tunggul/kayu/batu v7
 for code in KEEP:
     x, y, w, h = reg[code]; sprites[code] = base.crop((x, y, x + w, y + h))
 W = 1024; x = y = 0; rowh = 0; pos = {}
@@ -41,5 +41,6 @@ for m in ('ladang', 'hutan', 'danau'):
     f = f'../../data/maps/{m}_pohon.json'; d = json.load(open(f))
     d.pop('atlas_panas', None); d.pop('region_panas', None)
     d['atlas'] = 'flora/atlas_flora_v8.png'; d['region'] = rp
+    for k_ in ('pohon', 'tebang'): d[k_] = [t for t in d[k_] if t['obj'] in rp]
     json.dump(d, open(f, 'w'), ensure_ascii=False, separators=(',', ':'))
 print('atlas v8', at.size, len(rp))
