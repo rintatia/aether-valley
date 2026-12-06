@@ -276,10 +276,10 @@ if OPSI == 'D':    # penataan final: tiap tileset di tempat yang masuk akal, tan
                 plateau[CLIFF_H // F + 1:CLIFF_H // F + 1 + ld, int(lx - lw / 2):int(lx + lw / 2)] = True
             plateau[:, GAP[0] // F:GAP[1] // F] = False
         bank = np.zeros((RC, CC), bool)   # tepi kolam sudah dari tileset air
-        STACK = [('tanah_rumput', np.ones((RC, CC), bool)), ('hutan_cahaya', green | beltc),
+        STACK = [('rumput_dasar', np.ones((RC, CC), bool)),
                  ('tanah_coklat', (paths | bank) & ~plateau), ('air', water), ('dataran', plateau)]
         # ---- taburan flora (ala Stardew): berkelompok, padat di bingkai & padang, jarang di lahan tengah ----
-        if POHON is not None:
+        if POHON is not None and False:
             POHON['pohon'] = [t for t in POHON['pohon'] if not t.get('dekor_v8')]
             rd_ = np.random.default_rng(SEED + 900)
             free = ~beltc & ~water & ~plateau & ~binary_dilation(paths | bank, iterations=1) & ~(np.hypot((yyc - cy0) / 7, (xxc - cx0) / 9) < 1.0)
@@ -343,7 +343,7 @@ def hmask(m): return ((m & 1) << 1) | ((m & 2) >> 1) | ((m & 4) << 1) | ((m & 8)
 def vmask(m): return ((m & 1) << 2) | ((m & 4) >> 2) | ((m & 2) << 2) | ((m & 8) >> 2)
 VFLIP = {'tanah_bara', 'hutan_cahaya'}
 TILES, FULL = {}, {}
-VFLIP |= {'tanah_ungu', 'batu_gelap', 'batu_es', 'batu_lava', 'tanah_rumput', 'tanah_coklat', 'batu_biru'}
+VFLIP |= {'rumput_dasar', 'tanah_ungu', 'batu_gelap', 'batu_es', 'batu_lava', 'tanah_rumput', 'tanah_coklat', 'batu_biru'}
 for kind in dict.fromkeys(k for k, _ in STACK):
     src_ = 'air_b' if (kind == 'air' and MID == 'hutan') else kind   # kolam hutan: tepi batu gelap; danau: tepi tanah
     a = np.array(Image.open(f'sumber_v8/{src_}.png').convert('RGBA'))
@@ -358,6 +358,13 @@ for kind in dict.fromkeys(k for k, _ in STACK):
             if kind in VFLIP:
                 var.setdefault(vmask(m), []).append(t[::-1]); var.setdefault(hmask(vmask(m)), []).append(t[::-1, ::-1])
     FULL[kind] = a[T:2 * T, 2 * T:3 * T]
+    if kind == 'rumput_dasar':   # isi tenang: bercak terang yang berulang dibuang
+        f_ = FULL[kind].copy(); c_ = f_[..., :3].astype(int); lum_ = c_ @ [30, 59, 11] // 100
+        med = np.median(lum_); br = lum_ > med + 18
+        from scipy.ndimage import binary_dilation as bd2
+        br = bd2(br, iterations=1)
+        g_ = c_[~br].reshape(-1, 3); rr_ = np.random.default_rng(6).integers(0, len(g_), int(br.sum()))
+        f_[br, :3] = g_[rr_].astype(np.uint8); FULL[kind] = f_
     if kind == 'dataran':   # rumput dataran bersih: bercak coklat yang berulang dibuang, sisa tekstur rumput saja
         f_ = FULL[kind].copy(); c_ = f_[..., :3].astype(int)
         br = c_[..., 0] > c_[..., 1] - 18
