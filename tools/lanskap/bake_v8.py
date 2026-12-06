@@ -247,7 +247,7 @@ if OPSI == 'D':    # penataan final: tiap tileset di tempat yang masuk akal, tan
                  ('bata_gelap', ruins), ('air', water)]
     elif PIL_ == 'B':   # Tanah Hangat: tanah berumput luas + padang lantai hutan, jalan bata, kaki tebing batu bara
         STACK = [('tanah_rumput', np.ones((RC, CC), bool)), ('hutan_cahaya', (big & ~clearing & ~shore & ~talus) | beltc),
-                 ('tanah_coklat', (talus | shore) & ~road), ('batu_gelap', out_ & big),
+                 ('tanah_coklat', talus & ~road), ('batu_gelap', out_ & big),
                  ('bata_terang', road), ('bata_gelap', ruins), ('air', water)]
     else:               # C Rawa Senja: lantai hutan, rawa tanah ungu, jalan kayu, batu biru & batu gelap
         STACK = [('tanah_ungu', np.ones((RC, CC), bool)), ('hutan_cahaya', (~big | beltc) & ~road & ~shore & ~talus | beltc),
@@ -286,7 +286,13 @@ for kind in dict.fromkeys(k for k, _ in STACK):
             var.setdefault(m, []).append(t); var.setdefault(hmask(m), []).append(t[:, ::-1])
             if kind in VFLIP:
                 var.setdefault(vmask(m), []).append(t[::-1]); var.setdefault(hmask(vmask(m)), []).append(t[::-1, ::-1])
-    TILES[kind] = var; FULL[kind] = a[T:2 * T, 2 * T:3 * T]
+    FULL[kind] = a[T:2 * T, 2 * T:3 * T]
+    if kind == 'air':     # isi air bersih (teratai/rumput air dibuang) -> tidak ada bintik hijau berulang
+        f_ = FULL[kind].copy(); c_ = f_[..., :3].astype(int)
+        g_ = (c_[..., 1] > c_[..., 2] - 5) & (c_[..., 1] > 70)
+        base = np.median(c_[~g_].reshape(-1, 3), 0)
+        f_[g_, :3] = base.astype(np.uint8); FULL[kind] = f_
+    TILES[kind] = var
 
 
 def interior(kind, rg):
@@ -328,24 +334,28 @@ for li, (kind, cells) in enumerate(STACK):
         lb, k = label(~fc)
         if k:
             sz = np.bincount(lb.ravel()); sz[0] = 0; fc |= ((sz < 3) & (sz > 0))[lb]
+    BIG = kind == 'air'      # kolam: keping 2x (1 keping = 2x2 petak) -> bibir tanah tebal & jelas seperti Stardew
+    if BIG: fc = cells.copy()
+    TT = T * 2 if BIG else T
     c = np.pad(fc, 1, mode='edge')
     mask = c[:-1, :-1] * 1 + c[:-1, 1:] * 2 + c[1:, :-1] * 4 + c[1:, 1:] * 8
     rg = np.random.default_rng(SEED * 100 + li)
     for vy, vx in np.argwhere(mask > 0):
         m = int(mask[vy, vx])
         t = interior(kind, rg) if m == 15 else TILES[kind][m][int(rg.integers(len(TILES[kind][m])))]
-        py, px = vy * T - T // 2, vx * T - T // 2
-        y0, x0 = max(py, 0), max(px, 0); y1, x1 = min(py + T, AH), min(px + T, AW)
+        if BIG: t = np.repeat(np.repeat(t, 2, 0), 2, 1)
+        py, px = vy * TT - TT // 2, vx * TT - TT // 2
+        y0, x0 = max(py, 0), max(px, 0); y1, x1 = min(py + TT, AH), min(px + TT, AW)
         if y1 <= y0 or x1 <= x0: continue
         sub = t[y0 - py:y1 - py, x0 - px:x1 - px]; a_ = sub[..., 3] > 0
         img[y0:y1, x0:x1][a_] = sub[..., :3][a_]; layer[y0:y1, x0:x1][a_] = li
     print('lapisan', kind, int(fc.sum()))
-    if kind == 'air': WFC = fc.copy()
+    if kind == 'air': WFC = np.repeat(np.repeat(fc, 2, 0), 2, 1)
     if kind == 'jalan_batu': PFC = fc.copy()
 
 
 # ---------------- tebing kecil di tepi danau/kolam: air lebih rendah dari daratan ----------------
-if WFC is not None and WFC.any():
+if False:   # v8: tepi kolam kini dari tileset air (bibir tanah + buih)
     shb = np.repeat(np.repeat(np.array(Image.open('sumber_v8/tebing.png').convert('RGBA')), 2, 0), 2, 1)
     face = shb[220:256, 64:280]                 # muka batu rendah (36 px)
     side = np.rot90(face[:, :32], 1)            # dinding samping
@@ -372,7 +382,7 @@ if WFC is not None and WFC.any():
             ox = int(rgb.integers(0, face.shape[1] - T)); stamp(lip[:, ox:ox + T], x0, y0 + T - 6)
 
 # ---------------- riak di pinggir air: buih bergelombang menempel tepi + riak putus-putus agak ke tengah ----------------
-if WFC is not None and WFC.any():
+if False:   # v8: buih sudah ada di tileset air
     from scipy.ndimage import distance_transform_edt as edt_
     wid = [k for k, _ in STACK].index('air')
     for r0 in range(0, AH, 512):
