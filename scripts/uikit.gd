@@ -520,6 +520,63 @@ func select_anim(c: Control, on: bool) -> void:
 	tw.tween_property(c, "position:y", by, 0.45).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 
+## Efek barang terpilih yang SAMA di semua kotak (shortcut, bag, shop, dll):
+## bingkai emas bercahaya yang berdenyut lembut + ikon melompat kecil & sedikit membesar. Aman dipanggil berulang.
+func item_fx(holder: Control, icon: Control, on: bool) -> void:
+	if holder == null:
+		return
+	if bool(holder.get_meta("fx_on", false)) == on and (not on or holder.has_meta("fx_tw")):
+		return
+	holder.set_meta("fx_on", on)
+	for k: String in ["fx_tw", "fx_tw2"]:
+		if holder.has_meta(k):
+			var old: Tween = holder.get_meta(k) as Tween
+			if old != null and old.is_valid():
+				old.kill()
+			holder.remove_meta(k)
+	var glow: Panel = holder.get_node_or_null("SelGlow") as Panel
+	if glow == null:
+		glow = Panel.new()
+		glow.name = "SelGlow"
+		glow.add_theme_stylebox_override("panel", box(Color(1.0, 0.85, 0.35, 0.18), Color("#FFD65A"), 3))
+		glow.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		glow.offset_left = -2
+		glow.offset_top = -2
+		glow.offset_right = 2
+		glow.offset_bottom = 2
+		glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		holder.add_child(glow)
+		holder.move_child(glow, 0)
+	if icon != null and not icon.has_meta("fx_base"):
+		icon.set_meta("fx_base", icon.position)
+	if not on:
+		glow.visible = false
+		if icon != null:
+			icon.position = icon.get_meta("fx_base") as Vector2
+			icon.scale = Vector2.ONE
+		return
+	glow.visible = true
+	glow.modulate.a = 1.0
+	var tw: Tween = holder.create_tween().set_loops()
+	tw.tween_property(glow, "modulate:a", 0.45, 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_property(glow, "modulate:a", 1.0, 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	holder.set_meta("fx_tw", tw)
+	if icon != null:
+		var base: Vector2 = icon.get_meta("fx_base") as Vector2
+		icon.pivot_offset = icon.size / 2.0
+		# lompatan kecil saat dipilih, lalu mengapung naik-turun pelan
+		var t2: Tween = holder.create_tween()
+		t2.tween_property(icon, "scale", Vector2(1.14, 1.14), 0.09).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		t2.tween_property(icon, "scale", Vector2(1.06, 1.06), 0.12)
+		t2.tween_callback(func() -> void:
+			if not is_instance_valid(icon):
+				return
+			var fl: Tween = holder.create_tween().set_loops()
+			fl.tween_property(icon, "position:y", base.y - 3.0, 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+			fl.tween_property(icon, "position:y", base.y, 0.5).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+			holder.set_meta("fx_tw2", fl))
+
+
 ## Panel gambar (bingkai konfirmasi / papan slot) dengan area isi. Hasil: [panel, isi].
 func art_panel(name: String, w: float, inner: Array) -> Array:
 	var p: TextureRect = image_hq("res://assets/ui/%s.png" % name, w)

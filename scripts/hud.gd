@@ -436,7 +436,7 @@ func _fill_slot(slot: Dictionary) -> void:
 	else:
 		ic.texture = Game.item_icon(str(s["id"]))
 		n.text = str(int(s["n"])) if int(s["n"]) > 1 else ""
-	(slot["hl"] as Panel).visible = idx == Game.selected_slot
+	UIKit.item_fx(slot["btn"] as Control, ic, idx == Game.selected_slot and not s.is_empty())
 
 
 func _refresh_items() -> void:
@@ -1039,6 +1039,7 @@ func _popup_shop() -> void:
 		var ic: TextureRect = _icon_rect(Game.item_icon(id), Vector2(cw - 26.0, ch - 64.0))
 		ic.position = Vector2(13, 10)
 		b.add_child(ic)
+		UIKit.item_fx(b, ic, on)
 		var nl: Label = UIKit.pixel_label(str(it["nama"]), 15, UIKit.BROWN)
 		nl.position = Vector2(8, ch - 52.0)
 		nl.size = Vector2(cw - 16.0, 20)
