@@ -296,85 +296,67 @@ def interior(kind, rg):
 AH, AW = RC * CT, CC * CT                  # gambar (piksel dunia)
 # Render dual-grid memakai keping tepi ASLI tileset (gaya piksel konsisten) pada grid halus 1 petak.
 # Bentuk dari grid kasar dihaluskan ke grid halus -> sudut membulat bertahap, bukan kotak 2x2.
+WFC = None; PFC = None
 img = np.zeros((AH, AW, 3), np.uint8); layer = np.zeros((AH, AW), np.uint8)
 RF, CF = RC * 2, CC * 2
 fy = (np.arange(RF) + 0.5) / 2 - 0.5; fx = (np.arange(CF) + 0.5) / 2 - 0.5
 FY, FX = np.meshgrid(fy, fx, indexing='ij')
 from scipy.ndimage import map_coordinates
 jit_f = gaussian_filter(np.random.default_rng(SEED + 88).standard_normal((RF, CF)), 1.2); jit_f /= jit_f.std() * 3.4
-def edge_profile(kind):
-    """profil tepi dari keping tepi-atas tileset (atas kosong, bawah penuh): baris di atas garis batas = rumbai,
-    baris di bawahnya = pinggiran. Dipakai mengikuti jarak ke garis lengkung."""
-    t = TILES[kind][12][0]
-    cov = (t[..., 3] > 0).mean(1)
-    b0 = int(np.argmax(cov > 0.5))
-    return t, b0
-
-
-def fill_full(kind, rg, H_, W_):
-    ny_, nx_ = -(-H_ // T), -(-W_ // T)
-    bank = [interior(kind, rg)[..., :3] for _ in range(32)]
-    idx = rg.integers(0, 32, (ny_, nx_))
-    out = np.stack([np.concatenate([bank[i] for i in row], 1) for row in idx], 0).reshape(ny_ * T, nx_ * T, 3)
-    return out[:H_, :W_]
-
-
-GYp = (np.arange(AH, dtype=np.float32) + 0.5) / CT - 0.5
-GXp = (np.arange(AW, dtype=np.float32) + 0.5) / CT - 0.5
-from scipy.ndimage import distance_transform_edt as edt
 for li, (kind, cells) in enumerate(STACK):
+    if cells.all(): fc = np.ones((RF, CF), bool)
+    else:
+        sm = gaussian_filter(cells.astype(np.float32), 0.6, mode='nearest')
+        v = map_coordinates(sm, [FY, FX], order=1, mode='nearest')
+        if kind not in ('jalan_batu', 'bata_gelap'): v = v + 0.08 * jit_f
+        fc = v > 0.5
+        lb, k = label(fc)
+        if k:
+            sz = np.bincount(lb.ravel()); sz[0] = 0; fc &= (sz >= 3)[lb]
+        lb, k = label(~fc)
+        if k:
+            sz = np.bincount(lb.ravel()); sz[0] = 0; fc |= ((sz < 3) & (sz > 0))[lb]
+    c = np.pad(fc, 1, mode='edge')
+    mask = c[:-1, :-1] * 1 + c[:-1, 1:] * 2 + c[1:, :-1] * 4 + c[1:, 1:] * 8
     rg = np.random.default_rng(SEED * 100 + li)
-    if cells.all():
-        img[:] = fill_full(kind, rg, AH, AW); layer[:] = li; print('lapisan', kind, 'penuh'); continue
-    if not cells.any(): continue
-    if kind in ('jalan_batu', 'bata_gelap'):     # buatan manusia: keping dual-grid asli (tepi lurus wajar)
-        fc = map_coordinates(cells.astype(np.float32), [FY, FX], order=0, mode='nearest') > 0.5
-        c = np.pad(fc, 1, mode='edge')
-        mask = c[:-1, :-1] * 1 + c[:-1, 1:] * 2 + c[1:, :-1] * 4 + c[1:, 1:] * 8
-        for vy, vx in np.argwhere(mask > 0):
-            m = int(mask[vy, vx])
-            t = interior(kind, rg) if m == 15 else TILES[kind][m][int(rg.integers(len(TILES[kind][m])))]
-            py, px = vy * T - T // 2, vx * T - T // 2
-            y0, x0 = max(py, 0), max(px, 0); y1, x1 = min(py + T, AH), min(px + T, AW)
-            if y1 <= y0 or x1 <= x0: continue
-            sub = t[y0 - py:y1 - py, x0 - px:x1 - px]; a_ = sub[..., 3] > 0
-            img[y0:y1, x0:x1][a_] = sub[..., :3][a_]; layer[y0:y1, x0:x1][a_] = li
-        print('lapisan', kind, int(fc.sum())); continue
-    # alami: garis batas melengkung landai (dihaluskan), tanpa getaran acak
-    sm = gaussian_filter(cells.astype(np.float32), 0.8, mode='nearest')
-    E, b0 = edge_profile(kind)
-    for r0 in range(0, AH, 768):
-        y0_, y1_ = max(0, r0 - 24), min(AH, r0 + 768 + 24)
-        GY, GX = np.meshgrid(GYp[y0_:y1_], GXp, indexing='ij')
-        mk = map_coordinates(sm, [GY, GX], order=3, mode='nearest') > 0.5
-        if not mk.any(): continue
-        din = edt(mk); dout = edt(~mk)
-        tex = fill_full(kind, np.random.default_rng(SEED * 100 + li * 7 + r0), y1_ - y0_, AW)
-        blk = img[y0_:y1_].copy(); lay = layer[y0_:y1_].copy()
-        blk[mk] = tex[mk]; lay[mk] = li
-        # kolom profil mengikuti arah garis: tepi mendatar pakai x, tepi tegak pakai y (tidak bergaris)
-        gyd, gxd = np.gradient(gaussian_filter(din - dout, 2.0))
-        vert = np.abs(gxd) > np.abs(gyd)
-        YY, XX = np.mgrid[0:y1_ - y0_, 0:AW]
-        colmap = np.where(vert, (YY + y0_) % T, XX % T)
-        # pinggiran di dalam garis: ambil baris profil tepi sesuai jarak
-        band = mk & (din <= T - b0 - 1)
-        yy_, xx_ = np.nonzero(band)
-        rows = np.clip(b0 + din[yy_, xx_].astype(int) - 1, 0, T - 1)
-        px_ = E[rows, colmap[yy_, xx_]]
-        ok = px_[:, 3] > 0
-        blk[yy_[ok], xx_[ok]] = px_[ok, :3]
-        # rumbai di luar garis (helai/rumput menjorok) dari baris di atas batas
-        out_ = ~mk & (dout <= b0)
-        yy_, xx_ = np.nonzero(out_)
-        rows = np.clip(b0 - dout[yy_, xx_].astype(int), 0, T - 1)
-        px_ = E[rows, colmap[yy_, xx_]]
-        ok = px_[:, 3] > 0
-        blk[yy_[ok], xx_[ok]] = px_[ok, :3]; lay[yy_[ok], xx_[ok]] = li
-        a0, a1 = r0 - y0_, min(r0 + 768, AH) - y0_
-        img[r0:r0 + (a1 - a0)] = blk[a0:a1]; layer[r0:r0 + (a1 - a0)] = lay[a0:a1]
-    print('lapisan', kind, int(cells.sum()))
+    for vy, vx in np.argwhere(mask > 0):
+        m = int(mask[vy, vx])
+        t = interior(kind, rg) if m == 15 else TILES[kind][m][int(rg.integers(len(TILES[kind][m])))]
+        py, px = vy * T - T // 2, vx * T - T // 2
+        y0, x0 = max(py, 0), max(px, 0); y1, x1 = min(py + T, AH), min(px + T, AW)
+        if y1 <= y0 or x1 <= x0: continue
+        sub = t[y0 - py:y1 - py, x0 - px:x1 - px]; a_ = sub[..., 3] > 0
+        img[y0:y1, x0:x1][a_] = sub[..., :3][a_]; layer[y0:y1, x0:x1][a_] = li
+    print('lapisan', kind, int(fc.sum()))
+    if kind == 'air': WFC = fc.copy()
+    if kind == 'jalan_batu': PFC = fc.copy()
 
+
+# ---------------- tebing kecil di tepi danau/kolam: air lebih rendah dari daratan ----------------
+if WFC is not None and WFC.any():
+    shb = np.repeat(np.repeat(np.array(Image.open('sumber_v8/tebing.png').convert('RGBA')), 2, 0), 2, 1)
+    face = shb[220:256, 64:280]                 # muka batu rendah (36 px)
+    side = np.rot90(face[:, :32], 1)            # dinding samping
+    lip = face[:10]                              # bibir batu tipis di tepi bawah
+    hw = PFC if PFC is not None else np.zeros_like(WFC)
+    rgb = np.random.default_rng(SEED + 600)
+    def stamp(sp, x, y, flip=False):
+        if flip: sp = sp[:, ::-1]
+        h, w = sp.shape[:2]; ya, xa = max(0, y), max(0, x); yb, xb = min(AH, y + h), min(AW, x + w)
+        if yb <= ya or xb <= xa: return
+        sub = sp[ya - y:yb - y, xa - x:xb - x]; a_ = sub[..., 3] > 0
+        img[ya:yb, xa:xb][a_] = sub[..., :3][a_]
+    RF_, CF_ = WFC.shape
+    for fy_, fx_ in np.argwhere(WFC):
+        if hw[fy_, fx_]: continue
+        x0, y0 = fx_ * T, fy_ * T
+        land = lambda dy, dx: 0 <= fy_ + dy < RF_ and 0 <= fx_ + dx < CF_ and not WFC[fy_ + dy, fx_ + dx] and not hw[fy_ + dy, fx_ + dx]
+        if land(-1, 0):                          # daratan di utara: muka tebing turun ke air
+            ox = int(rgb.integers(0, face.shape[1] - T)); stamp(face[:, ox:ox + T], x0, y0 - 6, bool(rgb.random() < 0.5))
+        if land(0, -1): stamp(side[:T, :18], x0 - 4, y0)
+        if land(0, 1): stamp(side[:T, :18][:, ::-1], x0 + T - 14, y0)
+        if land(1, 0):
+            ox = int(rgb.integers(0, face.shape[1] - T)); stamp(lip[:, ox:ox + T], x0, y0 + T - 6)
 
 # ---------------- gradasi alami: terang/teduh + hangat/sejuk berlapis (tidak monoton) ----------------
 def pnoise(sig, seed):
