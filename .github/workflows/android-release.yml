@@ -95,6 +95,7 @@ jobs:
           git config user.name ci; git config user.email ci@example.com
           git checkout --orphan ci-logs-v8
           git rm -rf . >/dev/null 2>&1 || true
+          git clean -fdxq   # buang build/ (APK >100MB) & berkas impor dari cabang log
           cp "$RUNNER_TEMP/selftest.log" selftest.log
           cp -r "$RUNNER_TEMP/shots" shots 2>/dev/null || true
           cp "$RUNNER_TEMP/shots.log" shots.log 2>/dev/null || true
