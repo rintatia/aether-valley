@@ -2,7 +2,7 @@ extends CanvasLayer
 ## HUD permainan: status bar (siang/malam), setting + buku (kiri atas), shortcut bar + peta + tas (bawah),
 ## popup tas (5x5, 10 halaman), peta, buku, setting. Semua tombol bisa ditekan.
 
-const STATUS_W: float = 760.0
+const STATUS_W: float = 600.0   # v8: status bar ringkas
 const BAR_W: float = 780.0     # shortcut 15 slot (+ tas & tong sampah)
 const ICON_SET: float = 64.0   # semua ikon HUD muat dalam kotak yang sama
 const ICON_BIG: float = 64.0
@@ -106,8 +106,9 @@ func _layout() -> void:
 	var vs: Vector2 = root.get_viewport_rect().size
 	var m: Vector4 = UIKit.safe_margin(root)
 	# jarak tepi kiri = kanan (simetris), ikut sisi yang punya poni/lengkung paling besar
-	var side: float = maxf(16.0, maxf(m.x, m.z) - 30.0)
-	var top: float = maxf(10.0, m.y + 6.0)
+	# v8: jarak dari tepi layar sama di keempat sisi (tidak mepet border)
+	var side: float = maxf(32.0, maxf(m.x, m.z) + 12.0)
+	var top: float = maxf(24.0, m.y + 12.0)
 	var lx: float = side
 	var rx: float = vs.x - side
 	status.position = Vector2(lx, top)
@@ -123,11 +124,14 @@ func _layout() -> void:
 		build_done.position = Vector2(vs.x - side - build_done.size.x, build_panel.position.y - build_done.size.y - 8.0)
 		sel_panel.position = Vector2((vs.x - sel_panel.size.x) / 2.0, m.y + 40.0)
 	# baris bawah: semua ikon dasar sejajar, jarak bawah = jarak atas
-	var by: float = vs.y - LV_H - maxf(10.0, m.w + 6.0)
-	btn_map.position = Vector2(lx, by - ICON_BIG)
-	btn_short.position = Vector2(lx + ICON_BIG + GAP, by - ICON_BIG)
-	btn_bag.position = Vector2(rx - ICON_BIG, by - ICON_BIG)
-	bar.position = Vector2(((vs.x - bar.size.x) / 2.0), by - bar.size.y * 0.92)
+	var by: float = vs.y - LV_H - maxf(top, m.w + 12.0)
+	# ikon bawah sejajar tengah shortcut bar; bar tepat di tengah layar
+	var bar_cy: float = by - bar.size.y / 2.0
+	btn_map.position = Vector2(lx, bar_cy - ICON_BIG / 2.0)
+	btn_short.position = Vector2(lx + ICON_BIG + GAP, bar_cy - ICON_BIG / 2.0)
+	btn_bag.position = Vector2(rx - ICON_BIG, bar_cy - ICON_BIG / 2.0)
+	bar.position = Vector2(round((vs.x - bar.size.x) / 2.0), by - bar.size.y)
+	# sisi kanan cerminan sisi kiri: Book+Setting sejajar lebar Map+Shortcut
 	lv_box.position = Vector2(0, vs.y - LV_H)
 	lv_box.size = Vector2(vs.x, LV_H)
 	lb_level.position = Vector2(lx + 4.0, top + status.size.y + 2.0)

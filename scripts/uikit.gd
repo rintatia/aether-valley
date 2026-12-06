@@ -2,7 +2,8 @@ extends Node
 ## Autoload "UIKit": tema, font pixel (Pixel Life), kotak/tombol bergaya piksel, tata letak aset UI.
 ## Semua gambar UI = pixel art asli (grid kecil) yang ditampilkan NEAREST -> tajam.
 
-var font: FontFile
+var font: Font
+var font_file: FontFile
 var layout: Dictionary = {}
 var sfx_players: Array[AudioStreamPlayer] = []
 var sfx_cache: Dictionary = {}
@@ -16,10 +17,15 @@ const CREAM: Color = Color("#F8F1EA")
 
 func _ready() -> void:
 	# huruf: Pixel Life (v8) untuk semua teks, huruf & angka
-	font = load("res://assets/font/PixelLife.ttf") as FontFile
-	font.antialiasing = TextServer.FONT_ANTIALIASING_NONE
-	font.hinting = TextServer.HINTING_NONE
-	font.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
+	font_file = load("res://assets/font/PixelLife.ttf") as FontFile
+	font_file.antialiasing = TextServer.FONT_ANTIALIASING_NONE
+	font_file.hinting = TextServer.HINTING_NONE
+	font_file.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
+	# v8: huruf tebal (bold) untuk semua teks
+	var fv: FontVariation = FontVariation.new()
+	fv.base_font = font_file
+	fv.variation_embolden = 0.9
+	font = fv
 	# semua tombol (di mana pun) memakai animasi tekan yang sama
 	get_tree().node_added.connect(_on_node_added)
 	var j: JSON = load("res://assets/ui/tata_letak.json") as JSON

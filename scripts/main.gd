@@ -723,7 +723,7 @@ func _selftest() -> void:
 	Game.coins = 1234
 	hud.call("_refresh_status", true)
 	_check((coin_c[3] as Label).text == "" and (coin_c[4] as Label).text == "1" and (coin_c[7] as Label).text == "4", "angka rata kanan di kotak koin")
-	_check(UIKit.font.resource_path.ends_with("PixelLife.ttf") and UIKit.font.has_char(65) and UIKit.font.has_char(48) and UIKit.font.has_char(58), "semua teks memakai font Pixel Life (huruf, angka, titik dua)")
+	_check(UIKit.font_file.resource_path.ends_with("PixelLife.ttf") and UIKit.font.has_char(65) and UIKit.font.has_char(48) and UIKit.font.has_char(58), "semua teks memakai font Pixel Life (huruf, angka, titik dua)")
 	# level & EXP
 	Game.level = 1
 	Game.xp = 0
