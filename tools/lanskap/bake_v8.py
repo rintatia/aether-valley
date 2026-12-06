@@ -276,8 +276,10 @@ if OPSI == 'D':    # penataan final: tiap tileset di tempat yang masuk akal, tan
                 plateau[CLIFF_H // F + 1:CLIFF_H // F + 1 + ld, int(lx - lw / 2):int(lx + lw / 2)] = True
             plateau[:, GAP[0] // F:GAP[1] // F] = False
         bank = np.zeros((RC, CC), bool)   # tepi kolam sudah dari tileset air
-        STACK = [('rumput_dasar', np.ones((RC, CC), bool)),
-                 ('tanah_coklat', (paths | bank) & ~plateau), ('air', water), ('dataran', plateau)]
+        forest = tidy(frame & ~paths & ~water, 6)                    # bingkai bawah naungan pohon: tanah berakar
+        rocks_ = tidy(mir(np.hypot((yyc - RC * 0.40) / 3.5, (xxc - CC * 0.24) / 5.0) + 0.8 * cnoise(2.0, SEED + 74) < 1.0) & ~paths & ~water, 6)
+        STACK = [('rumput_zaitun', np.ones((RC, CC), bool)), ('tanah_akar', forest | beltc),
+                 ('batu_lumut_hijau', rocks_), ('tanah_kerikil', (paths | bank) & ~plateau), ('air', water), ('dataran', plateau)]
         # ---- taburan flora (ala Stardew): berkelompok, padat di bingkai & padang, jarang di lahan tengah ----
         if POHON is not None and False:
             POHON['pohon'] = [t for t in POHON['pohon'] if not t.get('dekor_v8')]
@@ -343,10 +345,12 @@ def hmask(m): return ((m & 1) << 1) | ((m & 2) >> 1) | ((m & 4) << 1) | ((m & 8)
 def vmask(m): return ((m & 1) << 2) | ((m & 4) >> 2) | ((m & 2) << 2) | ((m & 8) >> 2)
 VFLIP = {'tanah_bara', 'hutan_cahaya'}
 TILES, FULL = {}, {}
-VFLIP |= {'rumput_dasar', 'tanah_ungu', 'batu_gelap', 'batu_es', 'batu_lava', 'tanah_rumput', 'tanah_coklat', 'batu_biru'}
+VFLIP |= {'rumput_zaitun', 'tanah_kerikil', 'tanah_akar', 'batu_lumut_hijau', 'rumput_dasar', 'tanah_ungu', 'batu_gelap', 'batu_es', 'batu_lava', 'tanah_rumput', 'tanah_coklat', 'batu_biru'}
 for kind in dict.fromkeys(k for k, _ in STACK):
     src_ = 'air_b' if (kind == 'air' and MID == 'hutan') else kind   # kolam hutan: tepi batu gelap; danau: tepi tanah
     a = np.array(Image.open(f'sumber_v8/{src_}.png').convert('RGBA'))
+    if kind == 'dataran' and MID == 'ladang':   # selaraskan rumput atas tebing dengan rumput zaitun gelap
+        a[..., :3] = np.clip(a[..., :3].astype(np.float32) * [0.78, 0.74, 0.62], 0, 255).astype(np.uint8)
     if a.shape[0] // 4 > T: k_ = a.shape[0] // 4 // T; a = a[::k_, ::k_]
     var = {}
     for rr in range(4):
@@ -358,6 +362,21 @@ for kind in dict.fromkeys(k for k, _ in STACK):
             if kind in VFLIP:
                 var.setdefault(vmask(m), []).append(t[::-1]); var.setdefault(hmask(vmask(m)), []).append(t[::-1, ::-1])
     FULL[kind] = a[T:2 * T, 2 * T:3 * T]
+    if kind in ('rumput_zaitun', 'tanah_kerikil', 'tanah_akar', 'batu_lumut_hijau', 'batu_retak_ungu'):
+        # keping tengah sering lebih terang/beda warna -> samakan warnanya dengan bagian dalam keping tepi (tidak ada kotak)
+        f_ = FULL[kind].copy().astype(np.float32)
+        ref = []
+        for m_, lst in var.items():
+            if m_ == 15: continue
+            t_ = lst[0]; al_ = t_[..., 3] > 0
+            from scipy.ndimage import binary_erosion as be_
+            inn_ = be_(al_, iterations=6)
+            if inn_.any(): ref.append(t_[inn_][:, :3].astype(np.float32))
+        ref = np.concatenate(ref)
+        mu_r, sd_r = ref.mean(0), ref.std(0) + 1e-3
+        px_ = f_[..., :3].reshape(-1, 3); mu_f, sd_f = px_.mean(0), px_.std(0) + 1e-3
+        f_[..., :3] = np.clip((f_[..., :3] - mu_f) / sd_f * sd_r + mu_r, 0, 255)
+        FULL[kind] = f_.astype(np.uint8)
     if kind == 'rumput_dasar':   # isi tenang: bercak terang yang berulang dibuang
         f_ = FULL[kind].copy(); c_ = f_[..., :3].astype(int); lum_ = c_ @ [30, 59, 11] // 100
         med = np.median(lum_); br = lum_ > med + 18
