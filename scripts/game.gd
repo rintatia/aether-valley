@@ -9,19 +9,19 @@ const WEEKDAYS: Array[String] = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"
 const BAG_PAGES: int = 10
 const BAG_PER_PAGE: int = 25
 const BASE_INFO: Dictionary = {
-	"kayu": {"kategori": "Materials", "harga": 80, "desk": "Chop trees with the Axe in the Farm and the Forest. Also sold at the Shop."},
-	"batu": {"kategori": "Materials", "harga": 100, "desk": "Break rocks with the Pickaxe in the Forest and by the Lake. Also sold at the Shop."},
-	"kupu": {"kategori": "Bugs", "harga": 0, "jual": 450, "desk": "Catch butterflies with the Bug Net on sunny days in the Farm and the Forest."},
-	"cangkul": {"kategori": "Tools", "harga": 8000, "desk": "Till grass into farm soil. Tap a plot while holding it."},
-	"penyiram": {"kategori": "Tools", "harga": 8000, "desk": "Water tilled soil so crops can grow."},
-	"sekop": {"kategori": "Tools", "harga": 6000, "desk": "Flatten tilled soil back into grass."},
-	"arit": {"kategori": "Tools", "harga": 7000, "desk": "Cut grass and wild plants around a spot."},
-	"pisau": {"kategori": "Tools", "harga": 5000, "desk": "Cut one wild plant."},
-	"kapak": {"kategori": "Tools", "harga": 12000, "desk": "Chop trees for Wood."},
-	"beliung": {"kategori": "Tools", "harga": 12000, "desk": "Break rocks for Stone."},
-	"pedang": {"kategori": "Tools", "harga": 20000, "desk": "For hunting monsters (coming soon)."},
-	"jaring": {"kategori": "Tools", "harga": 6000, "desk": "Catch butterflies and bugs."},
-	"pancing": {"kategori": "Tools", "harga": 10000, "desk": "Fishing (coming soon)."},
+	"kayu": {"kategori": "Materials", "harga": 8, "desk": "Chop trees with the Axe in the Farm and the Forest. Also sold at the Shop."},
+	"batu": {"kategori": "Materials", "harga": 10, "desk": "Break rocks with the Pickaxe in the Forest and by the Lake. Also sold at the Shop."},
+	"kupu": {"kategori": "Bugs", "harga": 0, "jual": 45, "desk": "Catch butterflies with the Bug Net on sunny days in the Farm and the Forest."},
+	"cangkul": {"kategori": "Tools", "harga": 800, "desk": "Till grass into farm soil. Tap a plot while holding it."},
+	"penyiram": {"kategori": "Tools", "harga": 800, "desk": "Water tilled soil so crops can grow."},
+	"sekop": {"kategori": "Tools", "harga": 600, "desk": "Flatten tilled soil back into grass."},
+	"arit": {"kategori": "Tools", "harga": 700, "desk": "Cut grass and wild plants around a spot."},
+	"pisau": {"kategori": "Tools", "harga": 500, "desk": "Cut one wild plant."},
+	"kapak": {"kategori": "Tools", "harga": 1200, "desk": "Chop trees for Wood."},
+	"beliung": {"kategori": "Tools", "harga": 1200, "desk": "Break rocks for Stone."},
+	"pedang": {"kategori": "Tools", "harga": 2000, "desk": "For hunting monsters (coming soon)."},
+	"jaring": {"kategori": "Tools", "harga": 600, "desk": "Catch butterflies and bugs."},
+	"pancing": {"kategori": "Tools", "harga": 1000, "desk": "Fishing (coming soon)."},
 }
 var ITEMS: Dictionary = {
 	"kayu": {"nama": "Wood", "ikon": "res://assets/ui/item_kayu.png", "tumpuk": 999},
@@ -140,7 +140,7 @@ func _load_katalog() -> void:
 	for k: String in (katalog["items"] as Dictionary).keys():
 		ITEMS[k] = (katalog["items"] as Dictionary)[k]
 	# pakan ternak
-	ITEMS["hay"] = {"nama": "Hay", "kategori": "Animals", "ikon": "res://assets/katalog/hay_roll.png", "harga": 300, "kristal": 0,
+	ITEMS["hay"] = {"nama": "Hay", "kategori": "Animals", "ikon": "res://assets/katalog/hay_roll.png", "harga": 30, "kristal": 0,
 		"tumpuk": 999, "desk": "Animal feed. Hold it and tap an animal once a day (Wheat works too). Buy at the Shop."}
 	# alat & bahan dasar: harga + kategori + keterangan (dari mana & di mana)
 	for k: String in BASE_INFO.keys():

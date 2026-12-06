@@ -924,8 +924,8 @@ func _selftest() -> void:
 			if itx.has(f) and str(itx[f]) != "" and not ResourceLoader.exists(str(itx[f])):
 				miss += 1
 	_check(miss == 0, "semua gambar katalog ada (hilang %d)" % miss)
-	_check(Game.buy("cottage") == "" and Game.coins == 10000000 - 500000 and Game.count("cottage") == 1, "Shop: beli Cottage 500,000")
-	_check(Game.buy("manor") == "" and Game.crystals == 100000 - 50000, "Shop: beli Manor 50,000 kristal")
+	_check(Game.buy("cottage") == "" and Game.coins == 10000000 - int(Game.item("cottage")["harga"]) and Game.count("cottage") == 1, "Shop: beli Cottage %d" % int(Game.item("cottage")["harga"]))
+	_check(Game.buy("manor") == "" and Game.crystals == 100000 - int(Game.item("manor")["kristal"]), "Shop: beli Manor dengan kristal")
 	_check(Game.buy("carrot") != "", "hasil panen tidak dijual di Shop")
 	world.load_map("ladang", "")
 	var fm: Node2D = world.farm

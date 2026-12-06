@@ -5,6 +5,7 @@ Aturan:
 - Bangunan / rumah: menurut ukuran & fungsi. Dekorasi, pagar, alam: menurut ukuran.
 - Semua barang bisa dijual ke Shop: 50% harga beli, dengan mata uang yang sama (koin -> koin, kristal -> kristal)."""
 import json, os
+SKALA = 0.1
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..') + '/'
 NAMA = {'bellflower': 'Violet', 'peas': 'Green Peas', 'melon': 'Watermelon', 'grape': 'Grapes', 'cranberry': 'Red Currants',
         'daikon': 'Daikon Radish', 'cherry': 'Cherries', 'herbs': 'Leafy Greens'}
@@ -76,6 +77,18 @@ def main():
         h = r.get('hasil', '')
         if h in it:
             it[h]['jual'] = max(int(it[h].get('jual', 0) or 0), r['nilai'])
+    # semua harga 1/10 (murah tapi tetap seimbang satu sama lain)
+    def murah(v):
+        v = v * SKALA
+        return int(max(5, round(v / 10.0) * 10 if v >= 50 else round(v / 5.0) * 5))
+    for v in it.values():
+        for f in ('harga', 'kristal', 'jual'):
+            if int(v.get(f, 0) or 0) > 0:
+                v[f] = murah(int(v[f]))
+    for t in k['tanaman'].values():
+        t['jual'] = murah(int(t['jual']))
+    for r in k['resep']:
+        r['nilai'] = murah(int(r.get('nilai', 0)))
     json.dump(k, open(p, 'w'), indent=1)
     print('harga: ok')
 
