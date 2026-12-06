@@ -82,6 +82,8 @@ def main():
         v = v * SKALA
         return int(max(5, round(v / 10.0) * 10 if v >= 50 else round(v / 5.0) * 5))
     for v in it.values():
+        if v.get('tetap'):
+            continue
         for f in ('harga', 'kristal', 'jual'):
             if int(v.get(f, 0) or 0) > 0:
                 v[f] = murah(int(v[f]))

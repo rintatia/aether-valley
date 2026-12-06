@@ -381,7 +381,7 @@ func _make_slot(parent: Control, psize: Vector2, r: Array, index: int) -> Dictio
 	var ic: TextureRect = TextureRect.new()
 	ic.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	ic.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	ic.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	ic.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	ic.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	ic.offset_left = 4
 	ic.offset_top = 4
@@ -936,7 +936,7 @@ func _setting_label(inner: Control, text: String, x: float, y: float, h: float) 
 
 # ================= Shop: Buy / Sell + kategori (tab bertingkat), beli/jual banyak sekaligus =================
 const SHOP_BUY: Array[String] = ["Seeds", "Animals", "Buildings", "Houses", "Fences", "Decor", "Nature", "Tools", "Materials"]
-const SHOP_SELL: Array[String] = ["All", "Crops", "Animal Products", "Seeds", "Materials", "Bugs", "Farm Items", "Tools"]
+const SHOP_SELL: Array[String] = ["All", "Crops", "Animal Products", "Fish", "Seeds", "Materials", "Farm Items", "Tools"]
 const FARM_KATS: Array[String] = ["Buildings", "Houses", "Fences", "Decor", "Nature", "Animals"]
 var shop_mode: String = "Buy"
 var shop_qty: int = 1
@@ -955,7 +955,8 @@ func _shop_ids() -> Array[String]:
 			continue
 		var id: String = str(d["id"])
 		var kat: String = str(Game.item(id).get("kategori", ""))
-		var ok: bool = shop_tab == "All" or kat == shop_tab or (shop_tab == "Farm Items" and FARM_KATS.has(kat))
+		var ok: bool = shop_tab == "All" or kat == shop_tab or (shop_tab == "Farm Items" and FARM_KATS.has(kat)) \
+			or (shop_tab == "Fish" and ["Legendary Fish", "Sea Finds"].has(kat)) or (shop_tab == "Materials" and kat == "Bugs")
 		if ok:
 			ids.append(id)
 	return ids
@@ -1203,7 +1204,7 @@ func _price_row(id: String, fs: int, w: float) -> HBoxContainer:
 
 # ================= Guide (buku terbuka): Items / Recipes / Alchemy / Journal =================
 const GUIDE_TABS: Array[String] = ["Items", "Recipes", "Alchemy", "Journal"]
-const GUIDE_CATS: Array[String] = ["Crops", "Seeds", "Animals", "Animal Products", "Buildings", "Houses", "Fences", "Decor", "Nature", "Tools", "Materials", "Bugs"]
+const GUIDE_CATS: Array[String] = ["Crops", "Seeds", "Animals", "Animal Products", "Buildings", "Houses", "Fences", "Decor", "Nature", "Tools", "Materials", "Fish", "Legendary Fish", "Sea Finds", "Bugs"]
 var guide_tab: String = "Items"
 
 
@@ -1257,6 +1258,9 @@ func _guide_entries() -> Array:
 			"Tools":
 				get_t = "Get: starter tool, or buy at the Shop (%s)." % _price_text(k)
 				where_t = "Where: your Bag - hold it in the shortcut bar."
+			"Fish", "Legendary Fish", "Sea Finds":
+				get_t = "Get: " + str(it.get("desk", ""))
+				where_t = "Where: the Lake and the sea. Sells for %s coins." % fmt(int(Game.sell_price(k)[0]))
 			"Materials", "Bugs":
 				get_t = "Get: " + str(it.get("desk", "")).get_slice(".", 0) + "."
 				where_t = "Sells for %s %s." % [fmt(int(Game.sell_price(k)[0])), str(Game.sell_price(k)[1])]
@@ -1289,8 +1293,9 @@ func _popup_book() -> void:
 			book_tab = c
 			book_page = 0
 			_reopen("buku")
-		_tab_row(inner, GUIDE_CATS.slice(0, 6), cur, Vector2(12, 92), inner.size.x - 24.0, 32.0, 15, pick)
-		_tab_row(inner, GUIDE_CATS.slice(6), cur, Vector2(12, 130), inner.size.x - 24.0, 32.0, 15, pick)
+		var half: int = int(ceil(GUIDE_CATS.size() / 2.0))
+		_tab_row(inner, GUIDE_CATS.slice(0, half), cur, Vector2(12, 92), inner.size.x - 24.0, 32.0, 15, pick)
+		_tab_row(inner, GUIDE_CATS.slice(half), cur, Vector2(12, 130), inner.size.x - 24.0, 32.0, 15, pick)
 		top = 176.0
 	if guide_tab == "Journal":
 		_journal(inner, top)

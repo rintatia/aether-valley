@@ -140,7 +140,7 @@ func _load_katalog() -> void:
 	for k: String in (katalog["items"] as Dictionary).keys():
 		ITEMS[k] = (katalog["items"] as Dictionary)[k]
 	# pakan ternak
-	ITEMS["hay"] = {"nama": "Hay", "kategori": "Animals", "ikon": "res://assets/katalog/hay_roll.png", "harga": 30, "kristal": 0,
+	ITEMS["hay"] = {"nama": "Hay", "kategori": "Animals", "ikon": "res://assets/bahan/hay.png", "harga": 30, "kristal": 0,
 		"tumpuk": 999, "desk": "Animal feed. Hold it and tap an animal once a day (Wheat works too). Buy at the Shop."}
 	# alat & bahan dasar: harga + kategori + keterangan (dari mana & di mana)
 	for k: String in BASE_INFO.keys():

@@ -653,7 +653,13 @@ func _clear_fallen(ct: Dictionary) -> void:
 	var got: int = Game.yield_amount([4, 8, 12][int(ct["size"])])
 	kayu += got
 	Game.add_item("kayu", got)
-	show_toast("+%d Wood" % got)
+	# hasil tambahan dari pohon: ranting, buah pinus, kayu keras (pohon besar)
+	var extra: PackedStringArray = PackedStringArray(["+%d Wood" % got])
+	for drop: Array in [["ranting", 0.4, "Twig"], ["pinus", 0.2, "Pinecone"], ["kayu_keras", 0.1 if int(ct.get("size", 0)) >= 2 else 0.0, "Hardwood"]]:
+		if randf() < float(drop[1]):
+			Game.add_item(str(drop[0]), 1)
+			extra.append("+1 %s" % str(drop[2]))
+	show_toast("  ".join(extra))
 	ct["state"] = "hilang"
 	ct["node"] = null
 	ct["regrow"] = REGROW_SECONDS
@@ -1272,6 +1278,11 @@ func _flora_near(wp: Vector2, r: float) -> Array[Dictionary]:
 
 func _cut_flora(it: Dictionary) -> void:
 	it["dead"] = true
+	# hasil memotong tanaman liar: rumput / serat / semanggi / bunga liar
+	var r: float = randf()
+	var drop: String = "rumput" if r < 0.45 else ("serat" if r < 0.65 else ("semanggi" if r < 0.75 else ("bunga_liar" if r < 0.83 else "")))
+	if drop != "":
+		Game.add_item(drop, 1)
 	var node: Node2D = it["node"] as Node2D
 	if it.has("tw") and it["tw"] != null and (it["tw"] as Tween).is_valid():
 		(it["tw"] as Tween).kill()

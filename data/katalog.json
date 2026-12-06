@@ -6009,7 +6009,7 @@
   "milk": {
    "nama": "Milk",
    "kategori": "Animal Products",
-   "ikon": "res://assets/ternak/hasil_milk.png",
+   "ikon": "res://assets/produk/milk.png",
    "harga": 0,
    "kristal": 0,
    "jual": 150,
@@ -6029,7 +6029,7 @@
   "cheese": {
    "nama": "Cheese",
    "kategori": "Animal Products",
-   "ikon": "res://assets/ternak/hasil_cheese.png",
+   "ikon": "res://assets/produk/cheese.png",
    "harga": 0,
    "kristal": 0,
    "jual": 450,
@@ -6049,7 +6049,7 @@
   "egg": {
    "nama": "Egg",
    "kategori": "Animal Products",
-   "ikon": "res://assets/ternak/hasil_egg.png",
+   "ikon": "res://assets/produk/egg.png",
    "harga": 0,
    "kristal": 0,
    "jual": 60,
@@ -6069,7 +6069,7 @@
   "large_egg": {
    "nama": "Large Brown Egg",
    "kategori": "Animal Products",
-   "ikon": "res://assets/ternak/hasil_large_egg.png",
+   "ikon": "res://assets/produk/large_egg.png",
    "harga": 0,
    "kristal": 0,
    "jual": 100,
@@ -6089,7 +6089,7 @@
   "feather": {
    "nama": "Feather",
    "kategori": "Animal Products",
-   "ikon": "res://assets/ternak/hasil_feather.png",
+   "ikon": "res://assets/produk/feather.png",
    "harga": 0,
    "kristal": 0,
    "jual": 40,
@@ -6099,7 +6099,7 @@
   "duck_egg": {
    "nama": "Duck Egg",
    "kategori": "Animal Products",
-   "ikon": "res://assets/ternak/hasil_duck_egg.png",
+   "ikon": "res://assets/produk/duck_egg.png",
    "harga": 0,
    "kristal": 0,
    "jual": 80,
@@ -6109,7 +6109,7 @@
   "goose_egg": {
    "nama": "Goose Egg",
    "kategori": "Animal Products",
-   "ikon": "res://assets/ternak/hasil_goose_egg.png",
+   "ikon": "res://assets/produk/goose_egg.png",
    "harga": 0,
    "kristal": 0,
    "jual": 120,
@@ -6129,7 +6129,7 @@
   "goose_feather": {
    "nama": "Goose Feather",
    "kategori": "Animal Products",
-   "ikon": "res://assets/ternak/hasil_goose_feather.png",
+   "ikon": "res://assets/produk/goose_feather.png",
    "harga": 0,
    "kristal": 0,
    "jual": 60,
@@ -6139,7 +6139,7 @@
   "down": {
    "nama": "Down Fluff",
    "kategori": "Animal Products",
-   "ikon": "res://assets/ternak/hasil_down.png",
+   "ikon": "res://assets/produk/down.png",
    "harga": 0,
    "kristal": 0,
    "jual": 150,
@@ -6149,7 +6149,7 @@
   "wool": {
    "nama": "Wool",
    "kategori": "Animal Products",
-   "ikon": "res://assets/ternak/hasil_wool.png",
+   "ikon": "res://assets/produk/wool.png",
    "harga": 0,
    "kristal": 0,
    "jual": 200,
@@ -6159,7 +6159,7 @@
   "fine_wool": {
    "nama": "Fine Wool",
    "kategori": "Animal Products",
-   "ikon": "res://assets/ternak/hasil_fine_wool.png",
+   "ikon": "res://assets/produk/fine_wool.png",
    "harga": 0,
    "kristal": 0,
    "jual": 450,
@@ -6169,7 +6169,7 @@
   "yarn": {
    "nama": "Yarn",
    "kategori": "Animal Products",
-   "ikon": "res://assets/ternak/hasil_yarn.png",
+   "ikon": "res://assets/produk/yarn.png",
    "harga": 0,
    "kristal": 0,
    "jual": 600,
@@ -6195,6 +6195,1215 @@
    "jual": 500,
    "desk": "From: Coming soon (goats)",
    "tumpuk": 999
+  },
+  "ikan_00": {
+   "nama": "Anchovy",
+   "kategori": "Fish",
+   "ikon": "res://assets/ikan/ikan_00.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 40,
+   "tumpuk": 99,
+   "desk": "Caught with the Fishing Rod at the Lake and the sea (fishing coming soon).",
+   "tetap": true
+  },
+  "ikan_01": {
+   "nama": "Pink Snapper",
+   "kategori": "Fish",
+   "ikon": "res://assets/ikan/ikan_01.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 55,
+   "tumpuk": 99,
+   "desk": "Caught with the Fishing Rod at the Lake and the sea (fishing coming soon).",
+   "tetap": true
+  },
+  "ikan_02": {
+   "nama": "Clownfish",
+   "kategori": "Fish",
+   "ikon": "res://assets/ikan/ikan_02.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 70,
+   "tumpuk": 99,
+   "desk": "Caught with the Fishing Rod at the Lake and the sea (fishing coming soon).",
+   "tetap": true
+  },
+  "ikan_03": {
+   "nama": "Angelfish",
+   "kategori": "Fish",
+   "ikon": "res://assets/ikan/ikan_03.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 75,
+   "tumpuk": 99,
+   "desk": "Caught with the Fishing Rod at the Lake and the sea (fishing coming soon).",
+   "tetap": true
+  },
+  "ikan_04": {
+   "nama": "Silver Perch",
+   "kategori": "Fish",
+   "ikon": "res://assets/ikan/ikan_04.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 45,
+   "tumpuk": 99,
+   "desk": "Caught with the Fishing Rod at the Lake and the sea (fishing coming soon).",
+   "tetap": true
+  },
+  "ikan_05": {
+   "nama": "Yellowfin Tuna",
+   "kategori": "Fish",
+   "ikon": "res://assets/ikan/ikan_05.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 120,
+   "tumpuk": 99,
+   "desk": "Caught with the Fishing Rod at the Lake and the sea (fishing coming soon).",
+   "tetap": true
+  },
+  "ikan_06": {
+   "nama": "Flying Fish",
+   "kategori": "Fish",
+   "ikon": "res://assets/ikan/ikan_06.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 90,
+   "tumpuk": 99,
+   "desk": "Caught with the Fishing Rod at the Lake and the sea (fishing coming soon).",
+   "tetap": true
+  },
+  "ikan_07": {
+   "nama": "Moray Eel",
+   "kategori": "Fish",
+   "ikon": "res://assets/ikan/ikan_07.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 110,
+   "tumpuk": 99,
+   "desk": "Caught with the Fishing Rod at the Lake and the sea (fishing coming soon).",
+   "tetap": true
+  },
+  "ikan_08": {
+   "nama": "Catfish",
+   "kategori": "Fish",
+   "ikon": "res://assets/ikan/ikan_08.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 50,
+   "tumpuk": 99,
+   "desk": "Caught with the Fishing Rod at the Lake and the sea (fishing coming soon).",
+   "tetap": true
+  },
+  "ikan_09": {
+   "nama": "Pufferfish",
+   "kategori": "Fish",
+   "ikon": "res://assets/ikan/ikan_09.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 85,
+   "tumpuk": 99,
+   "desk": "Caught with the Fishing Rod at the Lake and the sea (fishing coming soon).",
+   "tetap": true
+  },
+  "ikan_10": {
+   "nama": "Goldfish",
+   "kategori": "Fish",
+   "ikon": "res://assets/ikan/ikan_10.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 60,
+   "tumpuk": 99,
+   "desk": "Caught with the Fishing Rod at the Lake and the sea (fishing coming soon).",
+   "tetap": true
+  },
+  "ikan_11": {
+   "nama": "Carp",
+   "kategori": "Fish",
+   "ikon": "res://assets/ikan/ikan_11.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 45,
+   "tumpuk": 99,
+   "desk": "Caught with the Fishing Rod at the Lake and the sea (fishing coming soon).",
+   "tetap": true
+  },
+  "ikan_12": {
+   "nama": "Red Snapper",
+   "kategori": "Fish",
+   "ikon": "res://assets/ikan/ikan_12.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 65,
+   "tumpuk": 99,
+   "desk": "Caught with the Fishing Rod at the Lake and the sea (fishing coming soon).",
+   "tetap": true
+  },
+  "ikan_13": {
+   "nama": "Green Wrasse",
+   "kategori": "Fish",
+   "ikon": "res://assets/ikan/ikan_13.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 55,
+   "tumpuk": 99,
+   "desk": "Caught with the Fishing Rod at the Lake and the sea (fishing coming soon).",
+   "tetap": true
+  },
+  "ikan_14": {
+   "nama": "Starry Bass",
+   "kategori": "Fish",
+   "ikon": "res://assets/ikan/ikan_14.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 95,
+   "tumpuk": 99,
+   "desk": "Caught with the Fishing Rod at the Lake and the sea (fishing coming soon).",
+   "tetap": true
+  },
+  "ikan_15": {
+   "nama": "Seahorse",
+   "kategori": "Fish",
+   "ikon": "res://assets/ikan/ikan_15.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 140,
+   "tumpuk": 99,
+   "desk": "Caught with the Fishing Rod at the Lake and the sea (fishing coming soon).",
+   "tetap": true
+  },
+  "ikan_16": {
+   "nama": "Starry Ray",
+   "kategori": "Fish",
+   "ikon": "res://assets/ikan/ikan_16.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 130,
+   "tumpuk": 99,
+   "desk": "Caught with the Fishing Rod at the Lake and the sea (fishing coming soon).",
+   "tetap": true
+  },
+  "ikan_17": {
+   "nama": "Reef Shark",
+   "kategori": "Fish",
+   "ikon": "res://assets/ikan/ikan_17.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 200,
+   "tumpuk": 99,
+   "desk": "Caught with the Fishing Rod at the Lake and the sea (fishing coming soon).",
+   "tetap": true
+  },
+  "ikan_18": {
+   "nama": "Swordfish",
+   "kategori": "Fish",
+   "ikon": "res://assets/ikan/ikan_18.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 220,
+   "tumpuk": 99,
+   "desk": "Caught with the Fishing Rod at the Lake and the sea (fishing coming soon).",
+   "tetap": true
+  },
+  "ikan_19": {
+   "nama": "Pink Stingray",
+   "kategori": "Fish",
+   "ikon": "res://assets/ikan/ikan_19.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 150,
+   "tumpuk": 99,
+   "desk": "Caught with the Fishing Rod at the Lake and the sea (fishing coming soon).",
+   "tetap": true
+  },
+  "ikan_20": {
+   "nama": "Silver Eel",
+   "kategori": "Fish",
+   "ikon": "res://assets/ikan/ikan_20.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 100,
+   "tumpuk": 99,
+   "desk": "Caught with the Fishing Rod at the Lake and the sea (fishing coming soon).",
+   "tetap": true
+  },
+  "ikan_21": {
+   "nama": "Moon Jellyfish",
+   "kategori": "Fish",
+   "ikon": "res://assets/ikan/ikan_21.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 70,
+   "tumpuk": 99,
+   "desk": "Caught with the Fishing Rod at the Lake and the sea (fishing coming soon).",
+   "tetap": true
+  },
+  "ikan_22": {
+   "nama": "Pink Jellyfish",
+   "kategori": "Fish",
+   "ikon": "res://assets/ikan/ikan_22.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 80,
+   "tumpuk": 99,
+   "desk": "Caught with the Fishing Rod at the Lake and the sea (fishing coming soon).",
+   "tetap": true
+  },
+  "ikan_23": {
+   "nama": "Octopus",
+   "kategori": "Fish",
+   "ikon": "res://assets/ikan/ikan_23.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 160,
+   "tumpuk": 99,
+   "desk": "Caught with the Fishing Rod at the Lake and the sea (fishing coming soon).",
+   "tetap": true
+  },
+  "ikan_24": {
+   "nama": "Squid",
+   "kategori": "Fish",
+   "ikon": "res://assets/ikan/ikan_24.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 90,
+   "tumpuk": 99,
+   "desk": "Caught with the Fishing Rod at the Lake and the sea (fishing coming soon).",
+   "tetap": true
+  },
+  "ikan_25": {
+   "nama": "Shrimp",
+   "kategori": "Fish",
+   "ikon": "res://assets/ikan/ikan_25.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 60,
+   "tumpuk": 99,
+   "desk": "Caught with the Fishing Rod at the Lake and the sea (fishing coming soon).",
+   "tetap": true
+  },
+  "ikan_26": {
+   "nama": "Lobster",
+   "kategori": "Fish",
+   "ikon": "res://assets/ikan/ikan_26.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 180,
+   "tumpuk": 99,
+   "desk": "Caught with the Fishing Rod at the Lake and the sea (fishing coming soon).",
+   "tetap": true
+  },
+  "ikan_27": {
+   "nama": "Crab",
+   "kategori": "Fish",
+   "ikon": "res://assets/ikan/ikan_27.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 110,
+   "tumpuk": 99,
+   "desk": "Caught with the Fishing Rod at the Lake and the sea (fishing coming soon).",
+   "tetap": true
+  },
+  "ikan_28": {
+   "nama": "Hermit Crab",
+   "kategori": "Fish",
+   "ikon": "res://assets/ikan/ikan_28.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 95,
+   "tumpuk": 99,
+   "desk": "Caught with the Fishing Rod at the Lake and the sea (fishing coming soon).",
+   "tetap": true
+  },
+  "ikan_29": {
+   "nama": "Horseshoe Crab",
+   "kategori": "Fish",
+   "ikon": "res://assets/ikan/ikan_29.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 150,
+   "tumpuk": 99,
+   "desk": "Caught with the Fishing Rod at the Lake and the sea (fishing coming soon).",
+   "tetap": true
+  },
+  "ikan_30": {
+   "nama": "Starfish",
+   "kategori": "Fish",
+   "ikon": "res://assets/ikan/ikan_30.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 70,
+   "tumpuk": 99,
+   "desk": "Caught with the Fishing Rod at the Lake and the sea (fishing coming soon).",
+   "tetap": true
+  },
+  "ikan_31": {
+   "nama": "Sea Urchin",
+   "kategori": "Fish",
+   "ikon": "res://assets/ikan/ikan_31.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 85,
+   "tumpuk": 99,
+   "desk": "Caught with the Fishing Rod at the Lake and the sea (fishing coming soon).",
+   "tetap": true
+  },
+  "ikan_32": {
+   "nama": "Pearl Oyster",
+   "kategori": "Fish",
+   "ikon": "res://assets/ikan/ikan_32.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 120,
+   "tumpuk": 99,
+   "desk": "Caught with the Fishing Rod at the Lake and the sea (fishing coming soon).",
+   "tetap": true
+  },
+  "ikan_33": {
+   "nama": "Pink Clam",
+   "kategori": "Fish",
+   "ikon": "res://assets/ikan/ikan_33.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 90,
+   "tumpuk": 99,
+   "desk": "Caught with the Fishing Rod at the Lake and the sea (fishing coming soon).",
+   "tetap": true
+  },
+  "ikan_34": {
+   "nama": "Conch Shell",
+   "kategori": "Fish",
+   "ikon": "res://assets/ikan/ikan_34.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 80,
+   "tumpuk": 99,
+   "desk": "Caught with the Fishing Rod at the Lake and the sea (fishing coming soon).",
+   "tetap": true
+  },
+  "ikan_35": {
+   "nama": "Nautilus",
+   "kategori": "Fish",
+   "ikon": "res://assets/ikan/ikan_35.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 160,
+   "tumpuk": 99,
+   "desk": "Caught with the Fishing Rod at the Lake and the sea (fishing coming soon).",
+   "tetap": true
+  },
+  "ikan_36": {
+   "nama": "Abalone",
+   "kategori": "Fish",
+   "ikon": "res://assets/ikan/ikan_36.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 140,
+   "tumpuk": 99,
+   "desk": "Caught with the Fishing Rod at the Lake and the sea (fishing coming soon).",
+   "tetap": true
+  },
+  "ikan_37": {
+   "nama": "Mussel",
+   "kategori": "Fish",
+   "ikon": "res://assets/ikan/ikan_37.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 50,
+   "tumpuk": 99,
+   "desk": "Caught with the Fishing Rod at the Lake and the sea (fishing coming soon).",
+   "tetap": true
+  },
+  "ikan_38": {
+   "nama": "Pink Coral",
+   "kategori": "Fish",
+   "ikon": "res://assets/ikan/ikan_38.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 100,
+   "tumpuk": 99,
+   "desk": "Caught with the Fishing Rod at the Lake and the sea (fishing coming soon).",
+   "tetap": true
+  },
+  "ikan_39": {
+   "nama": "Sea Anemone",
+   "kategori": "Fish",
+   "ikon": "res://assets/ikan/ikan_39.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 90,
+   "tumpuk": 99,
+   "desk": "Caught with the Fishing Rod at the Lake and the sea (fishing coming soon).",
+   "tetap": true
+  },
+  "ikan_40": {
+   "nama": "Seaweed",
+   "kategori": "Sea Finds",
+   "ikon": "res://assets/ikan/ikan_40.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 10,
+   "tumpuk": 99,
+   "desk": "Caught with the Fishing Rod at the Lake and the sea (fishing coming soon).",
+   "tetap": true
+  },
+  "ikan_41": {
+   "nama": "Sea Grapes",
+   "kategori": "Sea Finds",
+   "ikon": "res://assets/ikan/ikan_41.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 20,
+   "tumpuk": 99,
+   "desk": "Caught with the Fishing Rod at the Lake and the sea (fishing coming soon).",
+   "tetap": true
+  },
+  "ikan_42": {
+   "nama": "Kelp",
+   "kategori": "Sea Finds",
+   "ikon": "res://assets/ikan/ikan_42.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 15,
+   "tumpuk": 99,
+   "desk": "Caught with the Fishing Rod at the Lake and the sea (fishing coming soon).",
+   "tetap": true
+  },
+  "ikan_43": {
+   "nama": "Algae Ball",
+   "kategori": "Sea Finds",
+   "ikon": "res://assets/ikan/ikan_43.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 12,
+   "tumpuk": 99,
+   "desk": "Caught with the Fishing Rod at the Lake and the sea (fishing coming soon).",
+   "tetap": true
+  },
+  "ikan_44": {
+   "nama": "Red Coral",
+   "kategori": "Sea Finds",
+   "ikon": "res://assets/ikan/ikan_44.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 60,
+   "tumpuk": 99,
+   "desk": "Caught with the Fishing Rod at the Lake and the sea (fishing coming soon).",
+   "tetap": true
+  },
+  "ikan_45": {
+   "nama": "Blue Sponge",
+   "kategori": "Sea Finds",
+   "ikon": "res://assets/ikan/ikan_45.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 70,
+   "tumpuk": 99,
+   "desk": "Caught with the Fishing Rod at the Lake and the sea (fishing coming soon).",
+   "tetap": true
+  },
+  "ikan_46": {
+   "nama": "Water Lily",
+   "kategori": "Sea Finds",
+   "ikon": "res://assets/ikan/ikan_46.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 40,
+   "tumpuk": 99,
+   "desk": "Caught with the Fishing Rod at the Lake and the sea (fishing coming soon).",
+   "tetap": true
+  },
+  "ikan_47": {
+   "nama": "Lily Pad",
+   "kategori": "Sea Finds",
+   "ikon": "res://assets/ikan/ikan_47.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 15,
+   "tumpuk": 99,
+   "desk": "Caught with the Fishing Rod at the Lake and the sea (fishing coming soon).",
+   "tetap": true
+  },
+  "ikan_48": {
+   "nama": "Treasure Chest",
+   "kategori": "Sea Finds",
+   "ikon": "res://assets/ikan/ikan_48.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 800,
+   "tumpuk": 99,
+   "desk": "A rare find while fishing (coming soon).",
+   "tetap": true
+  },
+  "ikan_49": {
+   "nama": "Old Boot",
+   "kategori": "Sea Finds",
+   "ikon": "res://assets/ikan/ikan_49.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 5,
+   "tumpuk": 99,
+   "desk": "A rare find while fishing (coming soon).",
+   "tetap": true
+  },
+  "ikan_50": {
+   "nama": "Message in a Bottle",
+   "kategori": "Sea Finds",
+   "ikon": "res://assets/ikan/ikan_50.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 30,
+   "tumpuk": 99,
+   "desk": "A rare find while fishing (coming soon).",
+   "tetap": true
+  },
+  "ikan_51": {
+   "nama": "Tin Can",
+   "kategori": "Sea Finds",
+   "ikon": "res://assets/ikan/ikan_51.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 5,
+   "tumpuk": 99,
+   "desk": "A rare find while fishing (coming soon).",
+   "tetap": true
+  },
+  "ikan_52": {
+   "nama": "Old Net",
+   "kategori": "Sea Finds",
+   "ikon": "res://assets/ikan/ikan_52.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 10,
+   "tumpuk": 99,
+   "desk": "A rare find while fishing (coming soon).",
+   "tetap": true
+  },
+  "ikan_53": {
+   "nama": "Ship Wheel",
+   "kategori": "Sea Finds",
+   "ikon": "res://assets/ikan/ikan_53.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 120,
+   "tumpuk": 99,
+   "desk": "A rare find while fishing (coming soon).",
+   "tetap": true
+  },
+  "ikan_54": {
+   "nama": "Rusty Anchor",
+   "kategori": "Sea Finds",
+   "ikon": "res://assets/ikan/ikan_54.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 60,
+   "tumpuk": 99,
+   "desk": "A rare find while fishing (coming soon).",
+   "tetap": true
+  },
+  "ikan_55": {
+   "nama": "Old Skull",
+   "kategori": "Sea Finds",
+   "ikon": "res://assets/ikan/ikan_55.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 40,
+   "tumpuk": 99,
+   "desk": "A rare find while fishing (coming soon).",
+   "tetap": true
+  },
+  "ikan_56": {
+   "nama": "Driftwood",
+   "kategori": "Sea Finds",
+   "ikon": "res://assets/ikan/ikan_56.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 15,
+   "tumpuk": 99,
+   "desk": "A rare find while fishing (coming soon).",
+   "tetap": true
+  },
+  "ikan_57": {
+   "nama": "Sea Crystal",
+   "kategori": "Sea Finds",
+   "ikon": "res://assets/ikan/ikan_57.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 300,
+   "tumpuk": 99,
+   "desk": "A rare find while fishing (coming soon).",
+   "tetap": true
+  },
+  "ikan_58": {
+   "nama": "Pearl",
+   "kategori": "Sea Finds",
+   "ikon": "res://assets/ikan/ikan_58.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 350,
+   "tumpuk": 99,
+   "desk": "A rare find while fishing (coming soon).",
+   "tetap": true
+  },
+  "ikan_59": {
+   "nama": "Water Drop",
+   "kategori": "Sea Finds",
+   "ikon": "res://assets/ikan/ikan_59.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 50,
+   "tumpuk": 99,
+   "desk": "A rare find while fishing (coming soon).",
+   "tetap": true
+  },
+  "ikan_60": {
+   "nama": "Treasure Map",
+   "kategori": "Sea Finds",
+   "ikon": "res://assets/ikan/ikan_60.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 250,
+   "tumpuk": 99,
+   "desk": "A rare find while fishing (coming soon).",
+   "tetap": true
+  },
+  "ikan_61": {
+   "nama": "Pink Crystal",
+   "kategori": "Sea Finds",
+   "ikon": "res://assets/ikan/ikan_61.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 320,
+   "tumpuk": 99,
+   "desk": "A rare find while fishing (coming soon).",
+   "tetap": true
+  },
+  "ikan_62": {
+   "nama": "Golden Key",
+   "kategori": "Sea Finds",
+   "ikon": "res://assets/ikan/ikan_62.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 450,
+   "tumpuk": 99,
+   "desk": "A rare find while fishing (coming soon).",
+   "tetap": true
+  },
+  "ikan_63": {
+   "nama": "Sapphire Ring",
+   "kategori": "Sea Finds",
+   "ikon": "res://assets/ikan/ikan_63.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 900,
+   "tumpuk": 99,
+   "desk": "A rare find while fishing (coming soon).",
+   "tetap": true
+  },
+  "legenda_00": {
+   "nama": "Crystal Betta",
+   "kategori": "Legendary Fish",
+   "ikon": "res://assets/ikan/legenda_00.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 1500,
+   "tumpuk": 9,
+   "desk": "A legendary fish - very rare. Fishing coming soon.",
+   "tetap": true
+  },
+  "legenda_01": {
+   "nama": "Sakura Koi",
+   "kategori": "Legendary Fish",
+   "ikon": "res://assets/ikan/legenda_01.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 1650,
+   "tumpuk": 9,
+   "desk": "A legendary fish - very rare. Fishing coming soon.",
+   "tetap": true
+  },
+  "legenda_02": {
+   "nama": "Angel Goldfish",
+   "kategori": "Legendary Fish",
+   "ikon": "res://assets/ikan/legenda_02.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 1800,
+   "tumpuk": 9,
+   "desk": "A legendary fish - very rare. Fishing coming soon.",
+   "tetap": true
+  },
+  "legenda_03": {
+   "nama": "Starlight Fish",
+   "kategori": "Legendary Fish",
+   "ikon": "res://assets/ikan/legenda_03.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 1950,
+   "tumpuk": 9,
+   "desk": "A legendary fish - very rare. Fishing coming soon.",
+   "tetap": true
+  },
+  "legenda_04": {
+   "nama": "Frost Fish",
+   "kategori": "Legendary Fish",
+   "ikon": "res://assets/ikan/legenda_04.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 2100,
+   "tumpuk": 9,
+   "desk": "A legendary fish - very rare. Fishing coming soon.",
+   "tetap": true
+  },
+  "legenda_05": {
+   "nama": "Royal Clownfish",
+   "kategori": "Legendary Fish",
+   "ikon": "res://assets/ikan/legenda_05.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 2250,
+   "tumpuk": 9,
+   "desk": "A legendary fish - very rare. Fishing coming soon.",
+   "tetap": true
+  },
+  "legenda_06": {
+   "nama": "Leaf Fish",
+   "kategori": "Legendary Fish",
+   "ikon": "res://assets/ikan/legenda_06.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 2400,
+   "tumpuk": 9,
+   "desk": "A legendary fish - very rare. Fishing coming soon.",
+   "tetap": true
+  },
+  "legenda_07": {
+   "nama": "Spirit Jelly",
+   "kategori": "Legendary Fish",
+   "ikon": "res://assets/ikan/legenda_07.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 2550,
+   "tumpuk": 9,
+   "desk": "A legendary fish - very rare. Fishing coming soon.",
+   "tetap": true
+  },
+  "legenda_08": {
+   "nama": "Lava Fish",
+   "kategori": "Legendary Fish",
+   "ikon": "res://assets/ikan/legenda_08.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 2700,
+   "tumpuk": 9,
+   "desk": "A legendary fish - very rare. Fishing coming soon.",
+   "tetap": true
+  },
+  "legenda_09": {
+   "nama": "Spiral Fish",
+   "kategori": "Legendary Fish",
+   "ikon": "res://assets/ikan/legenda_09.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 2850,
+   "tumpuk": 9,
+   "desk": "A legendary fish - very rare. Fishing coming soon.",
+   "tetap": true
+  },
+  "legenda_10": {
+   "nama": "Silver Tuna",
+   "kategori": "Legendary Fish",
+   "ikon": "res://assets/ikan/legenda_10.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 3000,
+   "tumpuk": 9,
+   "desk": "A legendary fish - very rare. Fishing coming soon.",
+   "tetap": true
+  },
+  "legenda_11": {
+   "nama": "Mossy Fish",
+   "kategori": "Legendary Fish",
+   "ikon": "res://assets/ikan/legenda_11.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 3150,
+   "tumpuk": 9,
+   "desk": "A legendary fish - very rare. Fishing coming soon.",
+   "tetap": true
+  },
+  "legenda_12": {
+   "nama": "Lantern Angler",
+   "kategori": "Legendary Fish",
+   "ikon": "res://assets/ikan/legenda_12.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 3300,
+   "tumpuk": 9,
+   "desk": "A legendary fish - very rare. Fishing coming soon.",
+   "tetap": true
+  },
+  "legenda_13": {
+   "nama": "Ghost Fish",
+   "kategori": "Legendary Fish",
+   "ikon": "res://assets/ikan/legenda_13.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 3450,
+   "tumpuk": 9,
+   "desk": "A legendary fish - very rare. Fishing coming soon.",
+   "tetap": true
+  },
+  "legenda_14": {
+   "nama": "Blossom Puffer",
+   "kategori": "Legendary Fish",
+   "ikon": "res://assets/ikan/legenda_14.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 3600,
+   "tumpuk": 9,
+   "desk": "A legendary fish - very rare. Fishing coming soon.",
+   "tetap": true
+  },
+  "legenda_15": {
+   "nama": "Tidal Whale",
+   "kategori": "Legendary Fish",
+   "ikon": "res://assets/ikan/legenda_15.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 3750,
+   "tumpuk": 9,
+   "desk": "A legendary fish - very rare. Fishing coming soon.",
+   "tetap": true
+  },
+  "legenda_16": {
+   "nama": "Lucky Koi",
+   "kategori": "Legendary Fish",
+   "ikon": "res://assets/ikan/legenda_16.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 3900,
+   "tumpuk": 9,
+   "desk": "A legendary fish - very rare. Fishing coming soon.",
+   "tetap": true
+  },
+  "legenda_17": {
+   "nama": "Prism Fish",
+   "kategori": "Legendary Fish",
+   "ikon": "res://assets/ikan/legenda_17.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 4050,
+   "tumpuk": 9,
+   "desk": "A legendary fish - very rare. Fishing coming soon.",
+   "tetap": true
+  },
+  "legenda_18": {
+   "nama": "Rainbow Fairy Fish",
+   "kategori": "Legendary Fish",
+   "ikon": "res://assets/ikan/legenda_18.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 4200,
+   "tumpuk": 9,
+   "desk": "A legendary fish - very rare. Fishing coming soon.",
+   "tetap": true
+  },
+  "legenda_19": {
+   "nama": "Leafy Seahorse",
+   "kategori": "Legendary Fish",
+   "ikon": "res://assets/ikan/legenda_19.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 4350,
+   "tumpuk": 9,
+   "desk": "A legendary fish - very rare. Fishing coming soon.",
+   "tetap": true
+  },
+  "legenda_20": {
+   "nama": "Starry Squid",
+   "kategori": "Legendary Fish",
+   "ikon": "res://assets/ikan/legenda_20.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 4500,
+   "tumpuk": 9,
+   "desk": "A legendary fish - very rare. Fishing coming soon.",
+   "tetap": true
+  },
+  "legenda_21": {
+   "nama": "King Crab",
+   "kategori": "Legendary Fish",
+   "ikon": "res://assets/ikan/legenda_21.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 4650,
+   "tumpuk": 9,
+   "desk": "A legendary fish - very rare. Fishing coming soon.",
+   "tetap": true
+  },
+  "legenda_22": {
+   "nama": "Star Jellyfish",
+   "kategori": "Legendary Fish",
+   "ikon": "res://assets/ikan/legenda_22.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 4800,
+   "tumpuk": 9,
+   "desk": "A legendary fish - very rare. Fishing coming soon.",
+   "tetap": true
+  },
+  "legenda_23": {
+   "nama": "Flower Turtle",
+   "kategori": "Legendary Fish",
+   "ikon": "res://assets/ikan/legenda_23.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 4950,
+   "tumpuk": 9,
+   "desk": "A legendary fish - very rare. Fishing coming soon.",
+   "tetap": true
+  },
+  "legenda_24": {
+   "nama": "Mythic Pearl Clam",
+   "kategori": "Legendary Fish",
+   "ikon": "res://assets/ikan/legenda_24.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 5100,
+   "tumpuk": 9,
+   "desk": "A legendary fish - very rare. Fishing coming soon.",
+   "tetap": true
+  },
+  "papan": {
+   "nama": "Plank",
+   "kategori": "Materials",
+   "ikon": "res://assets/bahan/papan.png",
+   "harga": 25,
+   "kristal": 0,
+   "tumpuk": 999,
+   "desk": "Planks cut from wood. Buy at the Shop.",
+   "tetap": true
+  },
+  "ranting": {
+   "nama": "Twig",
+   "kategori": "Materials",
+   "ikon": "res://assets/bahan/ranting.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 3,
+   "tumpuk": 999,
+   "desk": "Sometimes drops when you chop a tree with the Axe.",
+   "tetap": true
+  },
+  "pinus": {
+   "nama": "Pinecone",
+   "kategori": "Materials",
+   "ikon": "res://assets/bahan/pinus.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 8,
+   "tumpuk": 999,
+   "desk": "Sometimes drops when you chop a tree with the Axe.",
+   "tetap": true
+  },
+  "kayu_keras": {
+   "nama": "Hardwood",
+   "kategori": "Materials",
+   "ikon": "res://assets/bahan/kayu_keras.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 30,
+   "tumpuk": 999,
+   "desk": "Rare drop when you chop a big tree with the Axe.",
+   "tetap": true
+  },
+  "serat": {
+   "nama": "Fiber",
+   "kategori": "Materials",
+   "ikon": "res://assets/bahan/serat.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 4,
+   "tumpuk": 999,
+   "desk": "Drops when you cut wild plants with the Sickle or Knife.",
+   "tetap": true
+  },
+  "rumput": {
+   "nama": "Grass",
+   "kategori": "Materials",
+   "ikon": "res://assets/bahan/rumput.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 2,
+   "tumpuk": 999,
+   "desk": "Drops when you cut grass with the Sickle or Knife.",
+   "tetap": true
+  },
+  "semanggi": {
+   "nama": "Clover",
+   "kategori": "Materials",
+   "ikon": "res://assets/bahan/semanggi.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 6,
+   "tumpuk": 999,
+   "desk": "Sometimes drops when you cut wild plants.",
+   "tetap": true
+  },
+  "bunga_liar": {
+   "nama": "Wildflower Bunch",
+   "kategori": "Materials",
+   "ikon": "res://assets/bahan/bunga_liar.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 12,
+   "tumpuk": 999,
+   "desk": "Sometimes drops when you cut wild flowers.",
+   "tetap": true
+  },
+  "chicken_leg": {
+   "nama": "Chicken Leg",
+   "kategori": "Animal Products",
+   "ikon": "res://assets/produk/chicken_leg.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 80,
+   "tumpuk": 99,
+   "desk": "From your farm animals (meat & leather: butcher coming soon).",
+   "tetap": true
+  },
+  "chicken_breast": {
+   "nama": "Chicken Breast",
+   "kategori": "Animal Products",
+   "ikon": "res://assets/produk/chicken_breast.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 90,
+   "tumpuk": 99,
+   "desk": "From your farm animals (meat & leather: butcher coming soon).",
+   "tetap": true
+  },
+  "beef": {
+   "nama": "Beef",
+   "kategori": "Animal Products",
+   "ikon": "res://assets/produk/beef.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 200,
+   "tumpuk": 99,
+   "desk": "From your farm animals (meat & leather: butcher coming soon).",
+   "tetap": true
+  },
+  "leather": {
+   "nama": "Leather",
+   "kategori": "Animal Products",
+   "ikon": "res://assets/produk/leather.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 150,
+   "tumpuk": 99,
+   "desk": "From your farm animals (meat & leather: butcher coming soon).",
+   "tetap": true
+  },
+  "bone": {
+   "nama": "Bone",
+   "kategori": "Animal Products",
+   "ikon": "res://assets/produk/bone.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 20,
+   "tumpuk": 99,
+   "desk": "From your farm animals (meat & leather: butcher coming soon).",
+   "tetap": true
+  },
+  "wool_cloth": {
+   "nama": "Wool Cloth",
+   "kategori": "Animal Products",
+   "ikon": "res://assets/produk/wool_cloth.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 250,
+   "tumpuk": 99,
+   "desk": "Mix 3 Wool in the Guide (Alchemy).",
+   "tetap": true
+  },
+  "lamb_chop": {
+   "nama": "Lamb Chop",
+   "kategori": "Animal Products",
+   "ikon": "res://assets/produk/lamb_chop.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 180,
+   "tumpuk": 99,
+   "desk": "From your farm animals (meat & leather: butcher coming soon).",
+   "tetap": true
+  },
+  "duck_feather": {
+   "nama": "Duck Feather",
+   "kategori": "Animal Products",
+   "ikon": "res://assets/produk/duck_feather.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 50,
+   "tumpuk": 99,
+   "desk": "Dropped by fed adult ducks.",
+   "tetap": true
+  },
+  "duck_leg": {
+   "nama": "Duck Leg",
+   "kategori": "Animal Products",
+   "ikon": "res://assets/produk/duck_leg.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 90,
+   "tumpuk": 99,
+   "desk": "From your farm animals (meat & leather: butcher coming soon).",
+   "tetap": true
+  },
+  "duck_meat": {
+   "nama": "Duck Meat",
+   "kategori": "Animal Products",
+   "ikon": "res://assets/produk/duck_meat.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 100,
+   "tumpuk": 99,
+   "desk": "From your farm animals (meat & leather: butcher coming soon).",
+   "tetap": true
+  },
+  "goose_leg": {
+   "nama": "Goose Leg",
+   "kategori": "Animal Products",
+   "ikon": "res://assets/produk/goose_leg.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 110,
+   "tumpuk": 99,
+   "desk": "From your farm animals (meat & leather: butcher coming soon).",
+   "tetap": true
+  },
+  "goose_meat": {
+   "nama": "Goose Meat",
+   "kategori": "Animal Products",
+   "ikon": "res://assets/produk/goose_meat.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 120,
+   "tumpuk": 99,
+   "desk": "From your farm animals (meat & leather: butcher coming soon).",
+   "tetap": true
+  },
+  "duck_oil": {
+   "nama": "Duck Oil",
+   "kategori": "Animal Products",
+   "ikon": "res://assets/produk/duck_oil.png",
+   "harga": 0,
+   "kristal": 0,
+   "jual": 150,
+   "tumpuk": 99,
+   "desk": "From your farm animals (meat & leather: butcher coming soon).",
+   "tetap": true
   }
  },
  "tanaman": {
@@ -6206,23 +7415,19 @@
    "tahap": [
     {
      "p": "res://assets/tani/wheat_0.png",
-     "k": 0.2027
+     "k": 0.0824
     },
     {
      "p": "res://assets/tani/wheat_1.png",
-     "k": 0.2027
+     "k": 0.15
     },
     {
      "p": "res://assets/tani/wheat_2.png",
-     "k": 0.2027
+     "k": 0.1914
     },
     {
-     "p": "res://assets/tani/wheat_3.png",
-     "k": 0.2027
-    },
-    {
-     "p": "res://assets/tani/wheat_4.png",
-     "k": 0.2027
+     "p": "res://assets/tani/wheat_matang.png",
+     "k": 0.2087
     }
    ],
    "jual": 180
@@ -6235,23 +7440,19 @@
    "tahap": [
     {
      "p": "res://assets/tani/carrot_0.png",
-     "k": 0.2027
+     "k": 0.0886
     },
     {
      "p": "res://assets/tani/carrot_1.png",
-     "k": 0.2027
+     "k": 0.1244
     },
     {
      "p": "res://assets/tani/carrot_2.png",
-     "k": 0.2027
+     "k": 0.2312
     },
     {
-     "p": "res://assets/tani/carrot_3.png",
-     "k": 0.2027
-    },
-    {
-     "p": "res://assets/tani/carrot_4.png",
-     "k": 0.2027
+     "p": "res://assets/tani/carrot_matang.png",
+     "k": 0.2162
     }
    ],
    "jual": 180
@@ -6264,19 +7465,19 @@
    "tahap": [
     {
      "p": "res://assets/tani/turnip_0.png",
-     "k": 0.3125
+     "k": 0.0881
     },
     {
      "p": "res://assets/tani/turnip_1.png",
-     "k": 0.3125
+     "k": 0.143
     },
     {
      "p": "res://assets/tani/turnip_2.png",
-     "k": 0.3125
+     "k": 0.2151
     },
     {
      "p": "res://assets/tani/turnip_matang.png",
-     "k": 0.3125
+     "k": 0.2087
     }
    ],
    "jual": 180
@@ -6289,19 +7490,19 @@
    "tahap": [
     {
      "p": "res://assets/tani/bellflower_0.png",
-     "k": 0.3125
+     "k": 0.0861
     },
     {
      "p": "res://assets/tani/bellflower_1.png",
-     "k": 0.3125
+     "k": 0.1311
     },
     {
      "p": "res://assets/tani/bellflower_2.png",
-     "k": 0.3125
+     "k": 0.2073
     },
     {
      "p": "res://assets/tani/bellflower_matang.png",
-     "k": 0.3125
+     "k": 0.2143
     }
    ],
    "jual": 180
@@ -6314,19 +7515,19 @@
    "tahap": [
     {
      "p": "res://assets/tani/potato_0.png",
-     "k": 0.3125
+     "k": 0.0894
     },
     {
      "p": "res://assets/tani/potato_1.png",
-     "k": 0.3125
+     "k": 0.1453
     },
     {
      "p": "res://assets/tani/potato_2.png",
-     "k": 0.3125
+     "k": 0.2128
     },
     {
      "p": "res://assets/tani/potato_matang.png",
-     "k": 0.3125
+     "k": 0.2133
     }
    ],
    "jual": 180
@@ -6339,19 +7540,19 @@
    "tahap": [
     {
      "p": "res://assets/tani/strawberry_0.png",
-     "k": 0.3125
+     "k": 0.0886
     },
     {
      "p": "res://assets/tani/strawberry_1.png",
-     "k": 0.3125
+     "k": 0.1437
     },
     {
      "p": "res://assets/tani/strawberry_2.png",
-     "k": 0.3125
+     "k": 0.226
     },
     {
      "p": "res://assets/tani/strawberry_matang.png",
-     "k": 0.3125
+     "k": 0.2152
     }
    ],
    "jual": 180
@@ -6364,19 +7565,19 @@
    "tahap": [
     {
      "p": "res://assets/tani/cabbage_0.png",
-     "k": 0.3125
+     "k": 0.0964
     },
     {
      "p": "res://assets/tani/cabbage_1.png",
-     "k": 0.3125
+     "k": 0.1437
     },
     {
      "p": "res://assets/tani/cabbage_2.png",
-     "k": 0.3125
+     "k": 0.215
     },
     {
      "p": "res://assets/tani/cabbage_matang.png",
-     "k": 0.3125
+     "k": 0.2521
     }
    ],
    "jual": 180
@@ -6389,19 +7590,19 @@
    "tahap": [
     {
      "p": "res://assets/tani/radish_0.png",
-     "k": 0.3125
+     "k": 0.094
     },
     {
      "p": "res://assets/tani/radish_1.png",
-     "k": 0.3125
+     "k": 0.1446
     },
     {
      "p": "res://assets/tani/radish_2.png",
-     "k": 0.3125
+     "k": 0.2174
     },
     {
      "p": "res://assets/tani/radish_matang.png",
-     "k": 0.3125
+     "k": 0.2353
     }
    ],
    "jual": 180
@@ -6414,19 +7615,19 @@
    "tahap": [
     {
      "p": "res://assets/tani/peas_0.png",
-     "k": 0.3125
+     "k": 0.0931
     },
     {
      "p": "res://assets/tani/peas_1.png",
-     "k": 0.3125
+     "k": 0.1304
     },
     {
      "p": "res://assets/tani/peas_2.png",
-     "k": 0.3125
+     "k": 0.2174
     },
     {
      "p": "res://assets/tani/peas_matang.png",
-     "k": 0.3125
+     "k": 0.2376
     }
    ],
    "jual": 180
@@ -6439,19 +7640,19 @@
    "tahap": [
     {
      "p": "res://assets/tani/tulip_0.png",
-     "k": 0.3125
+     "k": 0.091
     },
     {
      "p": "res://assets/tani/tulip_1.png",
-     "k": 0.3125
+     "k": 0.1429
     },
     {
      "p": "res://assets/tani/tulip_2.png",
-     "k": 0.3125
+     "k": 0.2222
     },
     {
      "p": "res://assets/tani/tulip_matang.png",
-     "k": 0.3125
+     "k": 0.2353
     }
    ],
    "jual": 220
@@ -6464,19 +7665,19 @@
    "tahap": [
     {
      "p": "res://assets/tani/tomato_0.png",
-     "k": 0.3125
+     "k": 0.0942
     },
     {
      "p": "res://assets/tani/tomato_1.png",
-     "k": 0.3125
+     "k": 0.1373
     },
     {
      "p": "res://assets/tani/tomato_2.png",
-     "k": 0.3125
+     "k": 0.21
     },
     {
      "p": "res://assets/tani/tomato_matang.png",
-     "k": 0.3125
+     "k": 0.2319
     }
    ],
    "jual": 180
@@ -6489,19 +7690,19 @@
    "tahap": [
     {
      "p": "res://assets/tani/corn_0.png",
-     "k": 0.3125
+     "k": 0.0931
     },
     {
      "p": "res://assets/tani/corn_1.png",
-     "k": 0.3125
+     "k": 0.1412
     },
     {
      "p": "res://assets/tani/corn_2.png",
-     "k": 0.3125
+     "k": 0.2116
     },
     {
      "p": "res://assets/tani/corn_matang.png",
-     "k": 0.3125
+     "k": 0.2353
     }
    ],
    "jual": 180
@@ -6514,19 +7715,19 @@
    "tahap": [
     {
      "p": "res://assets/tani/melon_0.png",
-     "k": 0.3125
+     "k": 0.0875
     },
     {
      "p": "res://assets/tani/melon_1.png",
-     "k": 0.3125
+     "k": 0.1437
     },
     {
      "p": "res://assets/tani/melon_2.png",
-     "k": 0.3125
+     "k": 0.216
     },
     {
      "p": "res://assets/tani/melon_matang.png",
-     "k": 0.3125
+     "k": 0.2388
     }
    ],
    "jual": 180
@@ -6539,23 +7740,19 @@
    "tahap": [
     {
      "p": "res://assets/tani/blueberry_0.png",
-     "k": 0.2027
+     "k": 0.0899
     },
     {
      "p": "res://assets/tani/blueberry_1.png",
-     "k": 0.2027
+     "k": 0.146
     },
     {
      "p": "res://assets/tani/blueberry_2.png",
-     "k": 0.2027
+     "k": 0.2286
     },
     {
-     "p": "res://assets/tani/blueberry_3.png",
-     "k": 0.2027
-    },
-    {
-     "p": "res://assets/tani/blueberry_4.png",
-     "k": 0.2027
+     "p": "res://assets/tani/blueberry_matang.png",
+     "k": 0.2365
     }
    ],
    "jual": 180
@@ -6568,23 +7765,19 @@
    "tahap": [
     {
      "p": "res://assets/tani/sunflower_0.png",
-     "k": 0.2027
+     "k": 0.0859
     },
     {
      "p": "res://assets/tani/sunflower_1.png",
-     "k": 0.2027
+     "k": 0.146
     },
     {
      "p": "res://assets/tani/sunflower_2.png",
-     "k": 0.2027
+     "k": 0.2186
     },
     {
-     "p": "res://assets/tani/sunflower_3.png",
-     "k": 0.2027
-    },
-    {
-     "p": "res://assets/tani/sunflower_4.png",
-     "k": 0.2027
+     "p": "res://assets/tani/sunflower_matang.png",
+     "k": 0.233
     }
    ],
    "jual": 220
@@ -6597,19 +7790,19 @@
    "tahap": [
     {
      "p": "res://assets/tani/pumpkin_0.png",
-     "k": 0.3125
+     "k": 0.0892
     },
     {
      "p": "res://assets/tani/pumpkin_1.png",
-     "k": 0.3125
+     "k": 0.1415
     },
     {
      "p": "res://assets/tani/pumpkin_2.png",
-     "k": 0.3125
+     "k": 0.213
     },
     {
      "p": "res://assets/tani/pumpkin_matang.png",
-     "k": 0.3125
+     "k": 0.2244
     }
    ],
    "jual": 180
@@ -6622,27 +7815,19 @@
    "tahap": [
     {
      "p": "res://assets/tani/eggplant_0.png",
-     "k": 0.2027
+     "k": 0.0921
     },
     {
      "p": "res://assets/tani/eggplant_1.png",
-     "k": 0.2027
+     "k": 0.1394
     },
     {
      "p": "res://assets/tani/eggplant_2.png",
-     "k": 0.2027
+     "k": 0.2201
     },
     {
-     "p": "res://assets/tani/eggplant_3.png",
-     "k": 0.2027
-    },
-    {
-     "p": "res://assets/tani/eggplant_4.png",
-     "k": 0.2027
-    },
-    {
-     "p": "res://assets/tani/eggplant_5.png",
-     "k": 0.2027
+     "p": "res://assets/tani/eggplant_matang.png",
+     "k": 0.2412
     }
    ],
    "jual": 180
@@ -6655,19 +7840,19 @@
    "tahap": [
     {
      "p": "res://assets/tani/sweet_potato_0.png",
-     "k": 0.3125
+     "k": 0.0866
     },
     {
      "p": "res://assets/tani/sweet_potato_1.png",
-     "k": 0.3125
+     "k": 0.1437
     },
     {
      "p": "res://assets/tani/sweet_potato_2.png",
-     "k": 0.3125
+     "k": 0.2222
     },
     {
      "p": "res://assets/tani/sweet_potato_matang.png",
-     "k": 0.3125
+     "k": 0.24
     }
    ],
    "jual": 180
@@ -6680,19 +7865,19 @@
    "tahap": [
     {
      "p": "res://assets/tani/grape_0.png",
-     "k": 0.3125
+     "k": 0.0915
     },
     {
      "p": "res://assets/tani/grape_1.png",
-     "k": 0.3125
+     "k": 0.1356
     },
     {
      "p": "res://assets/tani/grape_2.png",
-     "k": 0.3125
+     "k": 0.2128
     },
     {
      "p": "res://assets/tani/grape_matang.png",
-     "k": 0.3125
+     "k": 0.2376
     }
    ],
    "jual": 220
@@ -6705,19 +7890,19 @@
    "tahap": [
     {
      "p": "res://assets/tani/cranberry_0.png",
-     "k": 0.3125
+     "k": 0.0966
     },
     {
      "p": "res://assets/tani/cranberry_1.png",
-     "k": 0.3125
+     "k": 0.1445
     },
     {
      "p": "res://assets/tani/cranberry_2.png",
-     "k": 0.3125
+     "k": 0.221
     },
     {
      "p": "res://assets/tani/cranberry_matang.png",
-     "k": 0.3125
+     "k": 0.2365
     }
    ],
    "jual": 220
@@ -6730,19 +7915,19 @@
    "tahap": [
     {
      "p": "res://assets/tani/garlic_0.png",
-     "k": 0.3125
+     "k": 0.0936
     },
     {
      "p": "res://assets/tani/garlic_1.png",
-     "k": 0.3125
+     "k": 0.1481
     },
     {
      "p": "res://assets/tani/garlic_2.png",
-     "k": 0.3125
+     "k": 0.2139
     },
     {
      "p": "res://assets/tani/garlic_matang.png",
-     "k": 0.3125
+     "k": 0.2474
     }
    ],
    "jual": 220
@@ -6755,19 +7940,19 @@
    "tahap": [
     {
      "p": "res://assets/tani/onion_0.png",
-     "k": 0.3125
+     "k": 0.0894
     },
     {
      "p": "res://assets/tani/onion_1.png",
-     "k": 0.3125
+     "k": 0.1404
     },
     {
      "p": "res://assets/tani/onion_2.png",
-     "k": 0.3125
+     "k": 0.2174
     },
     {
      "p": "res://assets/tani/onion_matang.png",
-     "k": 0.3125
+     "k": 0.2449
     }
    ],
    "jual": 220
@@ -6780,19 +7965,19 @@
    "tahap": [
     {
      "p": "res://assets/tani/daikon_0.png",
-     "k": 0.3125
+     "k": 0.0994
     },
     {
      "p": "res://assets/tani/daikon_1.png",
-     "k": 0.3125
+     "k": 0.1364
     },
     {
      "p": "res://assets/tani/daikon_2.png",
-     "k": 0.3125
+     "k": 0.211
     },
     {
      "p": "res://assets/tani/daikon_matang.png",
-     "k": 0.3125
+     "k": 0.2341
     }
    ],
    "jual": 220
@@ -6805,19 +7990,19 @@
    "tahap": [
     {
      "p": "res://assets/tani/snowdrop_0.png",
-     "k": 0.3125
+     "k": 0.0925
     },
     {
      "p": "res://assets/tani/snowdrop_1.png",
-     "k": 0.3125
+     "k": 0.1404
     },
     {
      "p": "res://assets/tani/snowdrop_2.png",
-     "k": 0.3125
+     "k": 0.2151
     },
     {
      "p": "res://assets/tani/snowdrop_matang.png",
-     "k": 0.3125
+     "k": 0.2353
     }
    ],
    "jual": 220
@@ -6830,19 +8015,19 @@
    "tahap": [
     {
      "p": "res://assets/tani/rose_0.png",
-     "k": 0.3125
+     "k": 0.087
     },
     {
      "p": "res://assets/tani/rose_1.png",
-     "k": 0.3125
+     "k": 0.1437
     },
     {
      "p": "res://assets/tani/rose_2.png",
-     "k": 0.3125
+     "k": 0.202
     },
     {
      "p": "res://assets/tani/rose_matang.png",
-     "k": 0.3125
+     "k": 0.2162
     }
    ],
    "jual": 220
@@ -6855,19 +8040,19 @@
    "tahap": [
     {
      "p": "res://assets/tani/lavender_0.png",
-     "k": 0.3125
+     "k": 0.0843
     },
     {
      "p": "res://assets/tani/lavender_1.png",
-     "k": 0.3125
+     "k": 0.1319
     },
     {
      "p": "res://assets/tani/lavender_2.png",
-     "k": 0.3125
+     "k": 0.201
     },
     {
      "p": "res://assets/tani/lavender_matang.png",
-     "k": 0.3125
+     "k": 0.2115
     }
    ],
    "jual": 220
@@ -6880,19 +8065,19 @@
    "tahap": [
     {
      "p": "res://assets/tani/apple_0.png",
-     "k": 0.3125
+     "k": 0.087
     },
     {
      "p": "res://assets/tani/apple_1.png",
-     "k": 0.3125
+     "k": 0.1404
     },
     {
      "p": "res://assets/tani/apple_2.png",
-     "k": 0.3125
+     "k": 0.2186
     },
     {
      "p": "res://assets/tani/apple_matang.png",
-     "k": 0.3125
+     "k": 0.2264
     }
    ],
    "jual": 270
@@ -6905,19 +8090,19 @@
    "tahap": [
     {
      "p": "res://assets/tani/cherry_0.png",
-     "k": 0.3125
+     "k": 0.0904
     },
     {
      "p": "res://assets/tani/cherry_1.png",
-     "k": 0.3125
+     "k": 0.142
     },
     {
      "p": "res://assets/tani/cherry_2.png",
-     "k": 0.3125
+     "k": 0.2235
     },
     {
      "p": "res://assets/tani/cherry_matang.png",
-     "k": 0.3125
+     "k": 0.2254
     }
    ],
    "jual": 270
@@ -6930,19 +8115,19 @@
    "tahap": [
     {
      "p": "res://assets/tani/herbs_0.png",
-     "k": 0.3125
+     "k": 0.0847
     },
     {
      "p": "res://assets/tani/herbs_1.png",
-     "k": 0.3125
+     "k": 0.1387
     },
     {
      "p": "res://assets/tani/herbs_2.png",
-     "k": 0.3125
+     "k": 0.2081
     },
     {
      "p": "res://assets/tani/herbs_matang.png",
-     "k": 0.3125
+     "k": 0.2182
     }
    ],
    "jual": 220
@@ -6955,19 +8140,19 @@
    "tahap": [
     {
      "p": "res://assets/tani/wildflowers_0.png",
-     "k": 0.3125
+     "k": 0.0875
     },
     {
      "p": "res://assets/tani/wildflowers_1.png",
-     "k": 0.3125
+     "k": 0.1379
     },
     {
      "p": "res://assets/tani/wildflowers_2.png",
-     "k": 0.3125
+     "k": 0.2116
     },
     {
      "p": "res://assets/tani/wildflowers_matang.png",
-     "k": 0.3125
+     "k": 0.2233
     }
    ],
    "jual": 220
@@ -7227,6 +8412,15 @@
    },
    "desk": "Silky sweet custard.",
    "nilai": 630
+  },
+  {
+   "nama": "Wool Cloth",
+   "hasil": "wool_cloth",
+   "bahan": {
+    "wool": 3
+   },
+   "desk": "Woven from soft wool.",
+   "nilai": 250
   }
  ]
 }
