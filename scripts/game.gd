@@ -8,6 +8,21 @@ const SEASONS: Array[String] = ["Spring", "Summer", "Autumn", "Winter"]
 const WEEKDAYS: Array[String] = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 const BAG_PAGES: int = 10
 const BAG_PER_PAGE: int = 25
+const BASE_INFO: Dictionary = {
+	"kayu": {"kategori": "Materials", "harga": 80, "desk": "Chop trees with the Axe in the Farm and the Forest. Also sold at the Shop."},
+	"batu": {"kategori": "Materials", "harga": 100, "desk": "Break rocks with the Pickaxe in the Forest and by the Lake. Also sold at the Shop."},
+	"kupu": {"kategori": "Bugs", "harga": 0, "jual": 450, "desk": "Catch butterflies with the Bug Net on sunny days in the Farm and the Forest."},
+	"cangkul": {"kategori": "Tools", "harga": 8000, "desk": "Till grass into farm soil. Tap a plot while holding it."},
+	"penyiram": {"kategori": "Tools", "harga": 8000, "desk": "Water tilled soil so crops can grow."},
+	"sekop": {"kategori": "Tools", "harga": 6000, "desk": "Flatten tilled soil back into grass."},
+	"arit": {"kategori": "Tools", "harga": 7000, "desk": "Cut grass and wild plants around a spot."},
+	"pisau": {"kategori": "Tools", "harga": 5000, "desk": "Cut one wild plant."},
+	"kapak": {"kategori": "Tools", "harga": 12000, "desk": "Chop trees for Wood."},
+	"beliung": {"kategori": "Tools", "harga": 12000, "desk": "Break rocks for Stone."},
+	"pedang": {"kategori": "Tools", "harga": 20000, "desk": "For hunting monsters (coming soon)."},
+	"jaring": {"kategori": "Tools", "harga": 6000, "desk": "Catch butterflies and bugs."},
+	"pancing": {"kategori": "Tools", "harga": 10000, "desk": "Fishing (coming soon)."},
+}
 var ITEMS: Dictionary = {
 	"kayu": {"nama": "Wood", "ikon": "res://assets/ui/item_kayu.png", "tumpuk": 999},
 	"kupu": {"nama": "Butterfly", "ikon": "res://assets/ui/item_kupu.png", "tumpuk": 99},
@@ -29,7 +44,7 @@ const THEMES: Dictionary = {
 	"Peach": Color("#FADCBD"), "Cream": Color("#FBEEE3"), "Mint": Color("#D8EDCF"),
 	"Sky": Color("#D3E6F3"), "Lavender": Color("#E4DAF3"), "Rose": Color("#F7D6DC"),
 }
-const SPEEDS: Dictionary = {"Slow": 0.75, "Normal": 1.0, "Fast": 1.35}
+const SPEEDS: Dictionary = {"Slow": 0.5, "Normal": 1.0, "Fast": 1.5, "Super": 2.0}
 const SETTINGS_PATH: String = "user://settings.cfg"
 const SAVE_PATH: String = "user://save.json"   # simpanan lama (sebelum ada slot) -> dipindah ke slot 1
 const SLOTS: int = 7
@@ -46,10 +61,20 @@ var minute: float = START_MINUTE          # menit dalam hari (0..1440)
 var raining: bool = false
 
 # uang & tas
-const START_COINS: int = 1000000
-const START_CRYSTALS: int = 10000
-const MAX_COINS: int = 9999999
-const MAX_CRYSTALS: int = 99999
+const START_COINS: int = 10000000
+const START_CRYSTALS: int = 100000
+const MAX_COINS: int = 99999999
+const MAX_CRYSTALS: int = 999999
+## Waktu tumbuh di mode Easy (detik nyata). Mode lain dikali MODE_MULT.
+const GROW_SEC: Dictionary = {
+	"wheat": 60, "carrot": 60, "turnip": 60, "bellflower": 60, "potato": 60, "strawberry": 60, "cabbage": 60, "radish": 60,
+	"peas": 60, "tulip": 75, "tomato": 60, "corn": 60, "melon": 60, "blueberry": 60, "sunflower": 75, "pumpkin": 60,
+	"eggplant": 60, "sweet_potato": 60, "grape": 75, "cranberry": 75, "garlic": 75, "onion": 75, "daikon": 75, "snowdrop": 75,
+	"rose": 75, "lavender": 75, "apple": 90, "cherry": 90, "herbs": 75, "wildflowers": 75,
+}
+## Waktu ternak dewasa di mode Easy (detik nyata).
+const ADULT_SEC: Dictionary = {"cow": 105, "chicken": 90, "duck": 90, "sheep": 105, "goose": 90}
+const SEASON_SPEEDS: Array[int] = [2, 3, 4]
 ## Mode kesulitan: waktu tumbuh/dewasa dikali, jumlah hasil dibagi dengan angka ini.
 const MODES: Array[String] = ["Easy", "Normal", "Hard", "Very Hard", "Extreme"]
 const MODE_MULT: Dictionary = {"Easy": 1, "Normal": 2, "Hard": 4, "Very Hard": 6, "Extreme": 8}
@@ -70,6 +95,10 @@ var selected_slot: int = 0               # -1 = tangan kosong
 # pengaturan (tersimpan di user://settings.cfg)
 var volume: float = 0.8
 var speed_name: String = "Normal"
+var season_speed: int = 2           # 2x / 3x / 4x (disimpan per permainan)
+var sow_all: bool = false           # tabur benih: satu per satu / sekaligus
+var water_all: bool = false         # siram: per petak / semua petak
+var harvest_all: bool = false       # panen: satu per satu / sekaligus
 var theme_name: String = "Peach"
 
 # tanah olahan per peta: map_id -> {Vector2i: {"wet": bool}}
@@ -111,11 +140,15 @@ func _load_katalog() -> void:
 	for k: String in (katalog["items"] as Dictionary).keys():
 		ITEMS[k] = (katalog["items"] as Dictionary)[k]
 	# pakan ternak
-	ITEMS["hay"] = {"nama": "Hay", "kategori": "Animals", "ikon": "res://assets/katalog/hay_roll.png", "harga": 30, "kristal": 0,
-		"tumpuk": 999, "desk": "Animal feed. Hold it and tap an animal once a day (Wheat works too)."}
+	ITEMS["hay"] = {"nama": "Hay", "kategori": "Animals", "ikon": "res://assets/katalog/hay_roll.png", "harga": 300, "kristal": 0,
+		"tumpuk": 999, "desk": "Animal feed. Hold it and tap an animal once a day (Wheat works too). Buy at the Shop."}
+	# alat & bahan dasar: harga + kategori + keterangan (dari mana & di mana)
+	for k: String in BASE_INFO.keys():
+		(ITEMS[k] as Dictionary).merge(BASE_INFO[k] as Dictionary, true)
 
 
 func new_game() -> void:
+	season_speed = 2
 	for i: int in range(bag.size()):
 		bag[i] = {}
 	for i: int in range(START_TOOLS.size()):
@@ -175,12 +208,24 @@ func add_exp(n: int) -> void:
 		notices.append("Level up! You are now Lv %d" % level)
 
 
-func crop_days(id: String) -> int:
-	return maxi(1, int(ceil(float((tanaman[id] as Dictionary)["hari"]) / 2.0))) * mult()
+## Detik nyata sampai tanaman matang (sudah dikali mode).
+func crop_secs(id: String) -> float:
+	return float(GROW_SEC.get(id, 60)) * mult()
 
 
-func adult_days(jenis: String) -> int:
-	return int((ternak[jenis] as Dictionary)["dewasa"]) * mult()
+## Detik nyata sampai ternak dewasa (sudah dikali mode).
+func adult_secs(jenis: String) -> float:
+	return float(ADULT_SEC.get(jenis, 90)) * mult()
+
+
+## Panjang satu musim (hari game): 28 hari x mode, dibagi kecepatan musim (2x/3x/4x).
+func season_days() -> int:
+	return maxi(1, int(round(28.0 * mult() / float(maxi(1, season_speed)))))
+
+
+func fmt_secs(t: float) -> String:
+	var n: int = int(ceil(maxf(t, 0.0)))
+	return "%d:%02d" % [n / 60, n % 60]
 
 
 # ---------------- simpan / muat (lokal di perangkat) ----------------
@@ -263,12 +308,12 @@ func save_game(map_id: String, pos: Vector2) -> bool:
 	var cr: Dictionary = {}
 	for cv: Variant in crops.keys():
 		var c: Dictionary = crops[cv] as Dictionary
-		cr[_cell_key(cv as Vector2i)] = {"id": str(c["id"]), "days": int(c["days"]), "dry": int(c.get("dry", 0)), "dead": bool(c.get("dead", false))}
+		cr[_cell_key(cv as Vector2i)] = {"id": str(c["id"]), "g": float(c.get("g", 0.0)), "dry": int(c.get("dry", 0)), "dead": bool(c.get("dead", false))}
 	var an: Array = []
 	for av: Variant in animals:
 		var a: Dictionary = av as Dictionary
 		var ap: Vector2 = a["pos"] as Vector2
-		an.append({"jenis": str(a["jenis"]), "age": int(a["age"]), "x": ap.x, "y": ap.y, "product": str(a.get("product", "")),
+		an.append({"jenis": str(a["jenis"]), "age": float(a.get("age", 0.0)), "made": bool(a.get("made", false)), "x": ap.x, "y": ap.y, "product": str(a.get("product", "")),
 			"n": int(a.get("n", 1)), "fed": bool(a.get("fed", false)), "hungry": int(a.get("hungry", 0))})
 	var data: Dictionary = {
 		"v": SAVE_VERSION, "time": int(Time.get_unix_time_from_system()),
@@ -276,7 +321,7 @@ func save_game(map_id: String, pos: Vector2) -> bool:
 		"coins": coins, "crystals": crystals, "bag": bag, "slot": selected_slot,
 		"tilled": td, "placed": pl, "crops": cr, "animals": an,
 		"map": map_id, "px": pos.x, "py": pos.y,
-		"mode": mode, "level": level, "xp": xp, "starter_house": starter_house,
+		"mode": mode, "season_speed": season_speed, "level": level, "xp": xp, "starter_house": starter_house,
 		"rx": return_pos.x, "ry": return_pos.y,
 	}
 	var tmp: String = slot_path(save_slot) + ".tmp"
@@ -340,14 +385,17 @@ func load_game(sl: int = 0) -> bool:
 	for k2: String in cr.keys():
 		var c: Dictionary = cr[k2] as Dictionary
 		if tanaman.has(str(c.get("id", ""))):
-			crops[_key_cell(k2)] = {"id": str(c["id"]), "days": int(c.get("days", 0)), "dry": int(c.get("dry", 0)), "dead": bool(c.get("dead", false))}
+			crops[_key_cell(k2)] = {"id": str(c["id"]), "g": float(c.get("g", float(c.get("days", 0)) * 60.0)), "dry": int(c.get("dry", 0)), "dead": bool(c.get("dead", false))}
 	animals = []
 	for av: Variant in d.get("animals", []) as Array:
 		var a: Dictionary = av as Dictionary
 		if ternak.has(str(a.get("jenis", ""))):
-			animals.append({"jenis": str(a["jenis"]), "age": int(a.get("age", 0)), "pos": Vector2(float(a.get("x", 0)), float(a.get("y", 0))),
+			animals.append({"jenis": str(a["jenis"]), "age": float(a.get("age", 0)), "made": bool(a.get("made", false)), "pos": Vector2(float(a.get("x", 0)), float(a.get("y", 0))),
 				"product": str(a.get("product", "")), "n": int(a.get("n", 1)), "fed": bool(a.get("fed", false)), "hungry": int(a.get("hungry", 0))})
 	mode = str(d.get("mode", "Normal"))
+	season_speed = int(d.get("season_speed", 2))
+	if not SEASON_SPEEDS.has(season_speed):
+		season_speed = 2
 	level = int(d.get("level", 1))
 	xp = int(d.get("xp", 0))
 	starter_house = bool(d.get("starter_house", false))
@@ -386,6 +434,9 @@ func load_settings() -> void:
 	if cf.load(SETTINGS_PATH) == OK:
 		volume = clampf(float(cf.get_value("game", "volume", volume)), 0.0, 1.0)
 		speed_name = str(cf.get_value("game", "speed", speed_name))
+		sow_all = bool(cf.get_value("game", "sow_all", sow_all))
+		water_all = bool(cf.get_value("game", "water_all", water_all))
+		harvest_all = bool(cf.get_value("game", "harvest_all", harvest_all))
 		theme_name = str(cf.get_value("game", "theme", theme_name))
 	if not SPEEDS.has(speed_name):
 		speed_name = "Normal"
@@ -398,6 +449,9 @@ func save_settings() -> void:
 	var cf: ConfigFile = ConfigFile.new()
 	cf.set_value("game", "volume", volume)
 	cf.set_value("game", "speed", speed_name)
+	cf.set_value("game", "sow_all", sow_all)
+	cf.set_value("game", "water_all", water_all)
+	cf.set_value("game", "harvest_all", harvest_all)
 	cf.set_value("game", "theme", theme_name)
 	cf.save(SETTINGS_PATH)
 
@@ -423,12 +477,34 @@ func theme_color() -> Color:
 
 # ---------------- waktu ----------------
 func tick(delta: float) -> void:
+	grow(delta, false)
 	minute += delta * 1440.0 / DAY_SECONDS
 	if minute >= 1440.0:
 		minute -= 1440.0
 		day += 1
 		new_day()
 		day_changed.emit()
+
+
+## Pertumbuhan waktu nyata: tanaman tumbuh selama tanahnya basah (disiram/hujan), ternak tumbuh selama sudah diberi makan.
+## offline = waktu saat tidak bermain: semua tetap tumbuh (dianggap disiram & diberi makan).
+func grow(sec: float, offline: bool) -> void:
+	var farm: Dictionary = tilled_of("ladang")
+	for cv: Variant in crops.keys():
+		var cr: Dictionary = crops[cv] as Dictionary
+		if bool(cr.get("dead", false)):
+			continue
+		if offline or raining or bool((farm.get(cv, {}) as Dictionary).get("wet", false)):
+			cr["g"] = minf(float(cr.get("g", 0.0)) + sec, crop_secs(str(cr["id"])) * 4.0)
+	for av: Variant in animals:
+		var a: Dictionary = av as Dictionary
+		if offline or bool(a.get("fed", false)):
+			a["age"] = float(a.get("age", 0.0)) + sec
+			if is_adult(a) and str(a.get("product", "")) == "" and not bool(a.get("made", false)):
+				# produk pertama langsung keluar saat dewasa; berikutnya sekali sehari
+				a["product"] = _roll_product(str(a["jenis"]), RandomNumberGenerator.new())
+				a["n"] = yield_amount(2)
+				a["made"] = true
 
 
 ## Hari baru. Tanaman: disiram/hujan -> tumbuh 1 hari; tidak disiram 1 hari -> layu, 2 hari berturut-turut -> mati.
@@ -441,7 +517,6 @@ func new_day(offline: bool = false) -> void:
 		if bool(cr.get("dead", false)) or crop_ready(cr):
 			continue
 		if offline or raining or bool((farm.get(cv, {}) as Dictionary).get("wet", false)):
-			cr["days"] = int(cr["days"]) + 1
 			cr["dry"] = 0
 		else:
 			cr["dry"] = int(cr.get("dry", 0)) + 1
@@ -455,7 +530,6 @@ func new_day(offline: bool = false) -> void:
 		var nm: String = str((ternak[str(a["jenis"])] as Dictionary)["nama"])
 		if offline or bool(a.get("fed", false)):
 			a["hungry"] = 0
-			a["age"] = int(a["age"]) + 1
 			if is_adult(a) and str(a.get("product", "")) == "":
 				a["product"] = _roll_product(str(a["jenis"]), rng)
 				a["n"] = yield_amount(2)
@@ -497,6 +571,7 @@ func advance_offline(seconds: float) -> int:
 		return 0
 	var total: float = minute + seconds * 1440.0 / DAY_SECONDS
 	var days: int = int(total / 1440.0)
+	grow(seconds, true)
 	for i: int in range(mini(days, 3650)):
 		day += 1
 		new_day(true)
@@ -513,7 +588,7 @@ func clock_text() -> String:
 
 
 func season_index() -> int:
-	return int((day - 1) / SEASON_DAYS) % 4
+	return int((day - 1) / season_days()) % 4
 
 
 func season_name() -> String:
@@ -521,7 +596,7 @@ func season_name() -> String:
 
 
 func date_in_season() -> int:
-	return (day - 1) % SEASON_DAYS + 1
+	return (day - 1) % season_days() + 1
 
 
 func date_text() -> String:
@@ -666,36 +741,66 @@ func buy(id: String, n: int = 1) -> String:
 		return "Not for sale"
 	if kr > crystals or co > coins:
 		return "Not enough " + ("crystals" if kr > crystals else "coins")
-	if add_item(id, n) < n:
+	var got: int = add_item(id, n)
+	if got < n:
+		remove_item(id, got)
 		return "Bag is full"
 	add_crystals(-kr)
 	add_coins(-co)
 	return ""
 
 
+## Harga jual satuan: [jumlah, "coins"/"crystals"]. Semua barang bisa dijual: hasil panen/ternak/tangkapan memakai
+## nilai jualnya; barang yang dibeli dijual 50% dengan mata uang yang sama.
+func sell_price(id: String) -> Array:
+	var it: Dictionary = item(id)
+	if int(it.get("jual", 0)) > 0:
+		return [int(it["jual"]), "coins"]
+	if int(it.get("kristal", 0)) > 0:
+		return [maxi(1, int(it["kristal"]) / 2), "crystals"]
+	if int(it.get("harga", 0)) > 0:
+		return [maxi(1, int(it["harga"]) / 2), "coins"]
+	return [10, "coins"]
+
+
+## Dapat dibeli di Shop? (hasil panen, hasil ternak, tangkapan & drop berburu tidak dijual)
+func buyable(id: String) -> bool:
+	var it: Dictionary = item(id)
+	return int(it.get("harga", 0)) > 0 or int(it.get("kristal", 0)) > 0
+
+
 func sell(id: String, n: int = 1) -> int:
-	var price: int = int(item(id).get("jual", 0))
-	if price <= 0 or not remove_item(id, n):
+	var sp: Array = sell_price(id)
+	if n <= 0 or not remove_item(id, n):
 		return 0
-	add_coins(price * n)
-	return price * n
+	var total: int = int(sp[0]) * n
+	if str(sp[1]) == "crystals":
+		add_crystals(total)
+	else:
+		add_coins(total)
+	return total
 
 
 func crop_stage(cr: Dictionary) -> int:
 	var t: Dictionary = tanaman[str(cr["id"])] as Dictionary
 	var n: int = (t["tahap"] as Array).size()
-	var need: int = crop_days(str(cr["id"]))
-	if int(cr["days"]) >= need:
+	var need: float = crop_secs(str(cr["id"]))
+	var g: float = float(cr.get("g", 0.0))
+	if g >= need:
 		return n - 1
-	return clampi(int(float(cr["days"]) / float(need) * float(n - 1)), 0, n - 2)
+	return clampi(int(g / need * float(n - 1)), 0, n - 2)
 
 
 func crop_ready(cr: Dictionary) -> bool:
-	return not bool(cr.get("dead", false)) and int(cr["days"]) >= crop_days(str(cr["id"]))
+	return not bool(cr.get("dead", false)) and float(cr.get("g", 0.0)) >= crop_secs(str(cr["id"]))
+
+
+func crop_left(cr: Dictionary) -> float:
+	return maxf(0.0, crop_secs(str(cr["id"])) - float(cr.get("g", 0.0)))
 
 
 func is_adult(a: Dictionary) -> bool:
-	return int(a["age"]) >= adult_days(str(a["jenis"]))
+	return float(a.get("age", 0.0)) >= adult_secs(str(a["jenis"]))
 
 
 func _roll_product(jenis: String, rng: RandomNumberGenerator) -> String:

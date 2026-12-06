@@ -317,3 +317,4 @@ print(len(ITEMS), Counter(v['kategori'] for v in ITEMS.values()))
 
 import subprocess, sys as _s
 subprocess.run([_s.executable, __file__.replace('buat_katalog.py', 'skala_nyata.py')], check=True)
+subprocess.run([_s.executable, __file__.replace('buat_katalog.py', 'harga.py')], check=True)

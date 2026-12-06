@@ -29,9 +29,9 @@ def target_h(i, it, h):
     if i in ANAKAN:
         return 1.5 * P
     if i in POHON_KECIL:
-        return 3.0 * P
+        return 2.2 * P
     if any(k in i for k in POHON_KATA) and 'log' not in i and 'stump' not in i and 'twig' not in i and 'branch' not in i:
-        return 6.0 * P * min(1.1, h / 112.0)          # pohon besar +-6x karakter (variasi bentuk tetap)
+        return 4.0 * P * min(1.1, h / 112.0)          # pohon besar +-4x karakter (variasi bentuk tetap)
     if any(k in i for k in BUNGA_KATA) and 'log' not in i and 'patch' not in i:
         return h * 0.55                                # bunga, rumput, jamur: setinggi lutut
     return None

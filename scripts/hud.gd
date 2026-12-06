@@ -25,6 +25,7 @@ var crystal_cells: Array[Label] = []
 var btn_short: TextureButton
 var bar_shown: bool = false
 var lv_fill: ColorRect
+var lb_lv_num: Label
 var btn_set: TextureButton
 var btn_book: TextureButton
 var bar: Control
@@ -124,7 +125,7 @@ func _layout() -> void:
 	btn_map.position = Vector2(lx, by - ICON_BIG)
 	btn_short.position = Vector2(lx + ICON_BIG + GAP, by - ICON_BIG)
 	btn_bag.position = Vector2(rx - ICON_BIG, by - ICON_BIG)
-	bar.position = Vector2(((vs.x - bar.size.x) / 2.0), by - bar.size.y * 0.86)
+	bar.position = Vector2(((vs.x - bar.size.x) / 2.0), by - bar.size.y * 0.92)
 	lv_box.position = Vector2(0, vs.y - LV_H)
 	lv_box.size = Vector2(vs.x, LV_H)
 	lb_level.position = Vector2(lx + 4.0, top + status.size.y + 2.0)
@@ -150,17 +151,21 @@ func _build_status() -> void:
 	status = Control.new()
 	status.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(status)
-	st_day = UIKit.image_hq("res://assets/ui/status_hud.png", STATUS_W)
+	st_day = UIKit.image_hq("res://assets/ui/status3.png", STATUS_W)
 	status.add_child(st_day)
 	status.size = st_day.size
-	var L: Dictionary = UIKit.layout["status2"] as Dictionary
+	var L: Dictionary = UIKit.layout["status3"] as Dictionary
 	var sz: Vector2 = st_day.size
-	badge = UIKit.image_hq("res://assets/ui/roda_musim.png", 10.0)
-	UIKit.place(badge, sz, L["roda"] as Array)
+	badge = UIKit.image_hq("res://assets/ui/roda3.png", 10.0)
 	badge.custom_minimum_size = Vector2.ZERO
 	UIKit.place(badge, sz, L["roda"] as Array)
 	badge.pivot_offset = badge.size / 2.0
 	status.add_child(badge)
+	var fl: TextureRect = UIKit.image_hq("res://assets/ui/status3_bunga.png", 10.0)
+	fl.custom_minimum_size = Vector2.ZERO
+	UIKit.place(fl, sz, L["bunga"] as Array)
+	status.add_child(fl)
+	lb_lv_num = _field_label(L["lv"] as Array, sz, 18, HORIZONTAL_ALIGNMENT_CENTER)
 	lb_date = _field_label(L["tanggal"] as Array, sz, 18, HORIZONTAL_ALIGNMENT_CENTER)
 	lb_clock = _field_label(L["jam"] as Array, sz, 20, HORIZONTAL_ALIGNMENT_CENTER)
 	for r: Variant in L["koin"] as Array:
@@ -194,7 +199,8 @@ func _fill_cells(cells: Array[Label], v: int) -> void:
 		cells[i].text = t[k] if k >= 0 and k < t.length() else ""
 
 
-const SEASON_ANGLE: Dictionary = {"spring": -45.0, "summer": -135.0, "autumn": 45.0, "winter": 135.0}
+## Musim sekarang diputar ke bawah penunjuk (atas).
+const SEASON_ANGLE: Dictionary = {"spring": 45.0, "summer": -45.0, "autumn": 135.0, "winter": -135.0}
 
 
 func _refresh_status(force: bool = false) -> void:
@@ -237,6 +243,7 @@ func _build_level() -> void:
 		lv_fill.size = Vector2(lv_box.size.x * clampf(v, 0.0, 1.0), LV_H - 1.0)
 	lv_box.resized.connect(func() -> void: last_xp = -1)
 	lb_level = UIKit.pixel_label("Lv 1", 15, UIKit.CREAM, 4, Color("#43251D"))
+	lb_level.visible = false     # level tampil di kotak "Lv." pada status bar
 	lb_level.size = Vector2(80, 18)
 	root.add_child(lb_level)
 	lb_xp = UIKit.pixel_label("", 13, UIKit.CREAM, 4, Color("#43251D"))
@@ -250,6 +257,7 @@ func _refresh_level() -> void:
 		return
 	last_xp = key
 	lb_level.text = "Lv %d" % Game.level
+	lb_lv_num.text = str(Game.level)
 	var need: int = Game.exp_need(Game.level)
 	lv_set.call(float(Game.xp) / float(need))
 	lb_xp.text = "%d / %d EXP" % [Game.xp, need]
@@ -259,68 +267,38 @@ func _refresh_level() -> void:
 func ask_sleep() -> void:
 	if modal_open:
 		return
-	var vs: Vector2 = root.get_viewport_rect().size
-	var cover: ColorRect = ColorRect.new()
-	cover.color = Color(0.05, 0.05, 0.12, 0.5)
-	cover.size = vs
-	cover.mouse_filter = Control.MOUSE_FILTER_STOP
-	root.add_child(cover)
 	modal_open = true
-	var fr: Array = UIKit.art_panel("panel_konfirmasi", minf(vs.x * 0.5, 600.0), [0.06, 0.14, 0.94, 0.9])
-	var p: TextureRect = fr[0] as TextureRect
-	var inner: Control = fr[1] as Control
-	p.position = ((vs - p.size) / 2.0).round()
-	cover.add_child(p)
-	var bh: float = 150.0 * 246.0 / 597.0
-	var q: Label = UIKit.pixel_label("Go to sleep until morning?", 26, UIKit.BROWN)
-	q.position = Vector2(0, 0)
-	q.size = Vector2(inner.size.x, inner.size.y - bh)
-	q.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	q.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	inner.add_child(q)
-	var yes: TextureButton = UIKit.menu_button("Sleep", 150.0, false)
-	var no: TextureButton = UIKit.menu_button("Cancel", 150.0, false)
-	yes.position = Vector2(inner.size.x / 2.0 - yes.size.x - 16.0, inner.size.y - yes.size.y)
-	no.position = Vector2(inner.size.x / 2.0 + 16.0, yes.position.y)
-	yes.pressed.connect(func() -> void:
-		cover.queue_free()
+	UIKit.confirm(root, "Go to sleep until morning?", func() -> void:
 		modal_open = false
-		world.call("sleep"))
-	no.pressed.connect(func() -> void:
-		cover.queue_free()
-		modal_open = false)
-	inner.add_child(yes)
-	inner.add_child(no)
+		world.call("sleep"), func() -> void: modal_open = false)
 
 
 # ---------------- kanan atas: setting, buku, shop, build ----------------
 func _build_left() -> void:
-	btn_set = _icon("res://assets/ui/ikon_setting2.png", true, ICON_SET)
+	btn_set = _icon("res://assets/ui/ikon_setting3.png", true, ICON_SET)
 	btn_set.pressed.connect(func() -> void: open_popup("setting"))
 	root.add_child(btn_set)
-	btn_book = _icon("res://assets/ui/ikon_buku.png", false, ICON_SET)
+	btn_book = _icon("res://assets/ui/ikon_buku3.png", true, ICON_SET)
 	btn_book.pressed.connect(func() -> void: open_popup("buku"))
 	root.add_child(btn_book)
-	btn_shop = _icon("res://assets/ui/ikon_toko2.png", true, ICON_SET)
+	btn_shop = _icon("res://assets/ui/ikon_toko3.png", true, ICON_SET)
 	btn_shop.pressed.connect(func() -> void: open_popup("toko"))
 	root.add_child(btn_shop)
-	btn_build = _icon("res://assets/ui/ikon_build2.png", true, ICON_SET)
+	btn_build = _icon("res://assets/ui/ikon_build3.png", true, ICON_SET)
 	btn_build.pressed.connect(func() -> void: world.get("farm").call("set_build_mode", true))
 	root.add_child(btn_build)
 
 
 # ---------------- bawah: peta + tombol shortcut (kiri), tas (kanan), shortcut bar (tengah, buka/tutup) ----------------
 func _build_bottom() -> void:
-	bar = UIKit.image_hq("res://assets/ui/bar_shortcut2.png", BAR_W)
+	bar = UIKit.image_hq("res://assets/ui/bar_shortcut3.png", BAR_W)
 	bar.mouse_filter = Control.MOUSE_FILTER_PASS
 	root.add_child(bar)
-	var L: Dictionary = UIKit.layout["shortcut2"] as Dictionary
+	var L: Dictionary = UIKit.layout["shortcut3"] as Dictionary
 	var i: int = 0
 	for rv: Variant in L["slot"] as Array:
 		slot_nodes.append(_make_slot(bar, bar.size, rv as Array, i))
 		i += 1
-	var bag_hit: Button = _hit_button(bar, L["tas"] as Array)
-	bag_hit.pressed.connect(func() -> void: open_popup("tas"))
 	var trash_hit: Button = _hit_button(bar, L["sampah"] as Array)
 	trash_hit.pressed.connect(func() -> void:
 		if Game.selected_slot < 0 or (Game.bag[Game.selected_slot] as Dictionary).is_empty():
@@ -329,13 +307,13 @@ func _build_bottom() -> void:
 		open_popup("tas")
 		_bag_ask_delete())
 	bar.visible = false
-	btn_map = _icon("res://assets/ui/ikon_peta2.png", true, ICON_BIG)
+	btn_map = _icon("res://assets/ui/ikon_peta3.png", true, ICON_BIG)
 	btn_map.pressed.connect(func() -> void: open_popup("peta"))
 	root.add_child(btn_map)
-	btn_short = _icon("res://assets/ui/ikon_shortcut.png", true, ICON_BIG)
+	btn_short = _icon("res://assets/ui/ikon_shortcut3.png", true, ICON_BIG)
 	btn_short.pressed.connect(toggle_bar)
 	root.add_child(btn_short)
-	btn_bag = _icon("res://assets/ui/ikon_tas2.png", true, ICON_BIG)
+	btn_bag = _icon("res://assets/ui/ikon_tas3.png", true, ICON_BIG)
 	btn_bag.pressed.connect(func() -> void: open_popup("tas"))
 	root.add_child(btn_bag)
 
@@ -496,7 +474,7 @@ func close_popup() -> void:
 func _frame(name: String, h_max: float, title: String) -> Array:
 	var vs: Vector2 = root.get_viewport_rect().size
 	var fr: Array = UIKit.frame(name, minf(h_max, vs.y - 40.0), vs.x - 60.0)
-	var p: TextureRect = fr[0] as TextureRect
+	var p: Control = fr[0] as Control
 	var inner: Control = fr[1] as Control
 	p.position = ((vs - p.size) / 2.0).round()
 	modal.add_child(p)
@@ -507,22 +485,6 @@ func _frame(name: String, h_max: float, title: String) -> Array:
 
 func _blank_panel(title: String) -> Array:
 	return _frame("bingkai_15", 600.0, title)
-
-
-func _nav_button(txt: String, d: float) -> Button:
-	var b: Button = Button.new()
-	b.text = txt
-	b.add_theme_font_override("font", UIKit.font)
-	b.add_theme_font_size_override("font_size", int(d * 0.55))
-	for c: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
-		b.add_theme_color_override(c, UIKit.BROWN)
-	b.add_theme_stylebox_override("normal", UIKit.box(Color("#FEC473"), Color("#7F442C"), 4, 10))
-	b.add_theme_stylebox_override("hover", UIKit.box(Color("#FFD65A"), Color("#7F442C"), 4, 10))
-	b.add_theme_stylebox_override("pressed", UIKit.box(Color("#DE9A4C"), Color("#7F442C"), 4, 10))
-	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
-	b.size = Vector2(d * 1.2, d)
-	b.button_down.connect(func() -> void: UIKit.sfx("klik"))
-	return b
 
 
 func _popup_bag() -> void:
@@ -538,7 +500,7 @@ func _popup_bag() -> void:
 	var cw: float = (inner.size.x - side * 2.0 - gap * 4.0) / 5.0
 	var chh: float = (inner.size.y - top - nav_h - dots_h - 22.0 - gap * 4.0) / 5.0
 	var gx: float = side
-	var slot_bg: StyleBox = UIKit.box(Game.theme_color().darkened(0.09), Color("#B58A2A"), 3, 8)
+	var slot_bg: StyleBox = UIKit.slot_style()
 	for ri: int in range(5):
 		for ci: int in range(5):
 			var x: float = gx + ci * (cw + gap)
@@ -573,18 +535,18 @@ func _popup_bag() -> void:
 	bag_page_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	bag_page_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	inner.add_child(bag_page_label)
-	var lb: Button = _nav_button("<", nav_h)
+	var lb: BaseButton = _nav_button("<", nav_h)
 	lb.position = Vector2(bag_page_label.position.x - lb.size.x - 10.0, ny)
 	lb.pressed.connect(func() -> void: _bag_turn(-1))
 	inner.add_child(lb)
-	var rb: Button = _nav_button(">", nav_h)
+	var rb: BaseButton = _nav_button(">", nav_h)
 	rb.position = Vector2(bag_page_label.position.x + lw + 10.0, ny)
 	rb.pressed.connect(func() -> void: _bag_turn(1))
 	inner.add_child(rb)
 	# tombol hapus (tempat sampah) di kiri atas = cermin tombol X di kanan atas
 	# tombol hapus (pixel art) di kiri atas, cermin tombol X; agak ke dalam agar tidak menutupi hiasan bingkai
-	var tb: TextureButton = UIKit.round_button("tombol_sampah", 46.0)
-	tb.position = Vector2(UIKit.corner_inset(fr[0] as Control), 10.0)
+	var tb: TextureButton = UIKit.kit_icon("ikon_sampah3", 44.0)
+	tb.position = Vector2(4.0, 2.0)
 	tb.pressed.connect(_bag_ask_delete)
 	inner.add_child(tb)
 	_bag_show()
@@ -598,35 +560,7 @@ func _bag_ask_delete() -> void:
 		return
 	var it: Dictionary = Game.bag[idx] as Dictionary
 	var nm: String = str((Game.ITEMS[str(it["id"])] as Dictionary)["nama"])
-	var cover: ColorRect = ColorRect.new()
-	cover.color = Color(0.08, 0.06, 0.05, 0.45)
-	cover.size = modal.size
-	cover.mouse_filter = Control.MOUSE_FILTER_STOP
-	modal.add_child(cover)
-	var fr: Array = UIKit.frame("bingkai_21", 250.0)
-	var p: TextureRect = fr[0] as TextureRect
-	var inner: Control = fr[1] as Control
-	p.position = ((modal.size - p.size) / 2.0).round()
-	cover.add_child(p)
-	var q: Label = UIKit.pixel_label("Delete %s%s?" % [nm, (" x%d" % int(it["n"])) if int(it["n"]) > 1 else ""], 26, UIKit.BROWN)
-	q.position = Vector2(0, 18)
-	q.size = Vector2(inner.size.x, 40)
-	q.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	inner.add_child(q)
-	var row: HBoxContainer = HBoxContainer.new()
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation", 30)
-	row.position = Vector2(0, inner.size.y - 74)
-	row.size = Vector2(inner.size.x, 60)
-	inner.add_child(row)
-	var yes: TextureButton = UIKit.pill_button("Delete", 190.0)
-	yes.pressed.connect(func() -> void:
-		bag_delete(idx)
-		cover.queue_free())
-	row.add_child(yes)
-	var no: TextureButton = UIKit.pill_button("Cancel", 190.0)
-	no.pressed.connect(cover.queue_free)
-	row.add_child(no)
+	UIKit.confirm(modal if modal != null else root, "Delete %s%s?" % [nm, (" x%d" % int(it["n"])) if int(it["n"]) > 1 else ""], func() -> void: bag_delete(idx))
 
 
 func bag_delete(idx: int) -> void:
@@ -678,139 +612,6 @@ func _popup_map() -> void:
 	inner.add_child(hint)
 
 
-func _popup_settings() -> void:
-	var pi: Array = _blank_panel("Settings")
-	var inner: Control = pi[1] as Control
-	var lx: float = 60.0
-	var cx: float = inner.size.x * 0.40
-	var cw: float = inner.size.x - cx - 60.0
-	var rh: float = 46.0
-	var y: float = 70.0
-	# --- Volume: [-] batang [+] persen
-	_setting_label(inner, "Volume", lx, y, rh)
-	var minus: Button = _nav_button("-", rh)
-	minus.position = Vector2(cx, y)
-	inner.add_child(minus)
-	var plus: Button = _nav_button("+", rh)
-	plus.position = Vector2(cx + cw - plus.size.x, y)
-	inner.add_child(plus)
-	var bar_bg: Panel = Panel.new()
-	bar_bg.add_theme_stylebox_override("panel", UIKit.box(Color("#43251D"), Color("#7F442C"), 3, 8))
-	bar_bg.position = Vector2(cx + minus.size.x + 14.0, y + 9.0)
-	bar_bg.size = Vector2(cw - minus.size.x * 2.0 - 28.0, rh - 18.0)
-	bar_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	inner.add_child(bar_bg)
-	var fill: Panel = Panel.new()
-	fill.add_theme_stylebox_override("panel", UIKit.box(Color("#FFD65A"), Color("#FFD65A"), 0, 5))
-	fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	fill.position = Vector2(4, 4)
-	bar_bg.add_child(fill)
-	var pct: Label = UIKit.pixel_label("", 22, UIKit.CREAM, 6, Color("#43251D"))
-	pct.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	pct.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	pct.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	bar_bg.add_child(pct)
-	var show_vol: Callable = func() -> void:
-		fill.size = Vector2((bar_bg.size.x - 8.0) * Game.volume, bar_bg.size.y - 8.0)
-		fill.visible = Game.volume > 0.0
-		pct.text = "%d%%" % roundi(Game.volume * 100.0)
-	show_vol.call()
-	minus.pressed.connect(func() -> void:
-		Game.set_volume(Game.volume - 0.1)
-		show_vol.call())
-	plus.pressed.connect(func() -> void:
-		Game.set_volume(Game.volume + 0.1)
-		show_vol.call())
-	# --- Walk Speed: Slow / Normal / Fast
-	y += rh + 26.0
-	_setting_label(inner, "Walk Speed", lx, y, rh)
-	var bw: float = (cw - 20.0) / 3.0
-	var i: int = 0
-	for sp: String in ["Slow", "Normal", "Fast"]:
-		var b2: Button = _nav_button(sp, rh)
-		b2.add_theme_font_size_override("font_size", 20)
-		b2.size = Vector2(bw, rh)
-		b2.position = Vector2(cx + i * (bw + 10.0), y)
-		if sp == Game.speed_name:
-			b2.add_theme_stylebox_override("normal", UIKit.box(Color("#7DBE5A"), Color("#2F6A32"), 4, 10))
-			b2.add_theme_color_override("font_color", UIKit.CREAM)
-		b2.pressed.connect(func() -> void:
-			Game.speed_name = sp
-			Game.save_settings()
-			open_popup("setting"))
-		inner.add_child(b2)
-		i += 1
-	# --- Theme: [<] contoh warna + nama [>]
-	y += rh + 26.0
-	_setting_label(inner, "Theme", lx, y, rh)
-	var names: Array = Game.THEMES.keys()
-	var prev: Button = _nav_button("<", rh)
-	prev.position = Vector2(cx, y)
-	inner.add_child(prev)
-	var next: Button = _nav_button(">", rh)
-	next.position = Vector2(cx + cw - next.size.x, y)
-	inner.add_child(next)
-	var sw: Panel = Panel.new()
-	sw.add_theme_stylebox_override("panel", UIKit.box(Game.theme_color(), Color("#7F442C"), 3, 8))
-	sw.position = Vector2(cx + prev.size.x + 14.0, y + 4.0)
-	sw.size = Vector2(cw - prev.size.x * 2.0 - 28.0, rh - 8.0)
-	sw.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	inner.add_child(sw)
-	var tn: Label = UIKit.pixel_label(Game.theme_name, 22, UIKit.BROWN)
-	tn.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	tn.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	tn.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	sw.add_child(tn)
-	for pair: Array in [[prev, -1], [next, 1]]:
-		var d: int = int(pair[1])
-		(pair[0] as Button).pressed.connect(func() -> void:
-			var k: int = names.find(Game.theme_name)
-			Game.theme_name = str(names[(k + d + names.size()) % names.size()])
-			Game.save_settings()
-			open_popup("setting"))
-	# --- Resume / Main Menu
-	y += rh + 34.0
-	var row: HBoxContainer = HBoxContainer.new()
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation", 30)
-	row.position = Vector2(0, y)
-	row.size = Vector2(inner.size.x, 64)
-	inner.add_child(row)
-	row.add_theme_constant_override("separation", 20)
-	var res: TextureButton = UIKit.pill_button("Resume", 210.0)
-	res.pressed.connect(close_popup)
-	row.add_child(res)
-	var sv: TextureButton = UIKit.pill_button("Save", 210.0)
-	sv.pressed.connect(func() -> void:
-		world.call("save_now", true)
-		_reopen("setting"))
-	row.add_child(sv)
-	var mm: TextureButton = UIKit.pill_button("Main Menu", 210.0)
-	mm.pressed.connect(func() -> void:
-		world.call("save_now", false)
-		close_popup()
-		world.get_parent().call("back_to_title"))
-	row.add_child(mm)
-	var ls: Label = UIKit.pixel_label(_last_saved_text(), 18, Color("#7F442C"))
-	ls.position = Vector2(0, y + 70.0)
-	ls.size = Vector2(inner.size.x, 24)
-	ls.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	inner.add_child(ls)
-	var v: Label = UIKit.pixel_label(UIKit.version(), 18, Color("#7F442C"))
-	v.position = Vector2(0, inner.size.y - 32)
-	v.size = Vector2(inner.size.x, 24)
-	v.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	inner.add_child(v)
-
-
-func _setting_label(inner: Control, text: String, x: float, y: float, h: float) -> void:
-	var l: Label = UIKit.pixel_label(text, 24, UIKit.BROWN)
-	l.position = Vector2(x, y)
-	l.size = Vector2(inner.size.x * 0.4 - x, h)
-	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	inner.add_child(l)
-
-
 # ---------------- lain-lain ----------------
 func show_toast(t: String) -> void:
 	toast.text = t
@@ -842,32 +643,6 @@ func fmt(n: int) -> String:
 	return ("-" if n < 0 else "") + s + out
 
 
-func _tab_button(txt: String, on: bool, h: float, fs: int = 18) -> Button:
-	var b: Button = _nav_button(txt, h)
-	b.add_theme_font_size_override("font_size", fs)
-	if on:
-		b.add_theme_stylebox_override("normal", UIKit.box(Color("#7DBE5A"), Color("#2F6A32"), 4))
-		b.add_theme_stylebox_override("hover", UIKit.box(Color("#7DBE5A"), Color("#2F6A32"), 4))
-		for c: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
-			b.add_theme_color_override(c, UIKit.CREAM)
-	return b
-
-
-## Ikon koin/kristal + angka.
-func _price_row(it: Dictionary, fs: int, w: float) -> HBoxContainer:
-	var row: HBoxContainer = HBoxContainer.new()
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation", 4)
-	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.size = Vector2(w, fs + 4)
-	var kr: int = int(it.get("kristal", 0))
-	var ic: TextureRect = UIKit.image("res://assets/ui/%s.png" % ("ikon_kristal" if kr > 0 else "ikon_koin"), fs * 0.9, fs * 0.9)
-	row.add_child(ic)
-	var l: Label = UIKit.pixel_label(fmt(kr if kr > 0 else int(it.get("harga", 0))), fs, UIKit.BROWN)
-	row.add_child(l)
-	return row
-
-
 func _icon_rect(tex: Texture2D, sz: Vector2) -> TextureRect:
 	var t: TextureRect = TextureRect.new()
 	t.texture = tex
@@ -892,32 +667,6 @@ func _ids_in(cat: String) -> Array[String]:
 
 
 # ================= Build mode =================
-func _build_build_ui() -> void:
-	build_panel = Control.new()
-	build_panel.size = Vector2(980, 176)
-	build_panel.visible = false
-	root.add_child(build_panel)
-	var bg: Panel = Panel.new()
-	bg.add_theme_stylebox_override("panel", UIKit.box(Game.theme_color(), Color("#7F442C"), 4))
-	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	bg.mouse_filter = Control.MOUSE_FILTER_STOP
-	build_panel.add_child(bg)
-	build_hint = UIKit.pixel_label("Drag items onto your farm - drag placed items to move - tap one to store it", 22, UIKit.CREAM, 6, Color("#2B2730"))
-	build_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	build_hint.visible = false
-	root.add_child(build_hint)
-	build_done = UIKit.pill_button("Done", 150.0)
-	build_done.visible = false
-	build_done.pressed.connect(func() -> void:
-		world.get("farm").call("set_build_mode", false)
-		world.call("save_now", false))
-	root.add_child(build_done)
-	sel_panel = Control.new()
-	sel_panel.size = Vector2(460, 64)
-	sel_panel.visible = false
-	root.add_child(sel_panel)
-
-
 func on_map_changed() -> void:
 	if btn_build != null:
 		btn_build.visible = str(world.get("map_id")) == "ladang"
@@ -958,382 +707,10 @@ func _owned(cat: String) -> Array:
 	return out
 
 
-func refresh_build_panel() -> void:
-	for c: Node in build_panel.get_children():
-		if c.get_index() > 0:
-			c.queue_free()
-	var x: float = 14.0
-	for t: String in BUILD_TABS:
-		var tb: Button = _tab_button(t, t == build_tab, 38.0, 18)
-		tb.size = Vector2(140, 38)
-		tb.position = Vector2(x, 10)
-		tb.pressed.connect(func() -> void:
-			build_tab = t
-			build_page = 0
-			refresh_build_panel())
-		build_panel.add_child(tb)
-		x += 150.0
-	var items: Array = _owned(build_tab)
-	var per: int = 9
-	var pages: int = maxi(1, int(ceil(items.size() / float(per))))
-	build_page = clampi(build_page, 0, pages - 1)
-	var y: float = 58.0
-	var cs: float = 96.0
-	var x0: float = (build_panel.size.x - (cs * per + 8.0 * (per - 1))) / 2.0
-	if items.is_empty():
-		var l: Label = UIKit.pixel_label("Nothing to place here - buy %s at the Shop" % build_tab.to_lower(), 22, UIKit.BROWN)
-		l.position = Vector2(0, y + 30)
-		l.size = Vector2(build_panel.size.x, 30)
-		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		build_panel.add_child(l)
-	for i: int in range(per):
-		var k: int = build_page * per + i
-		if k >= items.size():
-			break
-		var id: String = str((items[k] as Array)[0])
-		var n: int = int((items[k] as Array)[1])
-		var b: Button = Button.new()
-		b.add_theme_stylebox_override("normal", UIKit.box(Game.theme_color().darkened(0.09), Color("#B58A2A"), 3))
-		b.add_theme_stylebox_override("hover", UIKit.box(Game.theme_color().darkened(0.09), Color("#B58A2A"), 3))
-		b.add_theme_stylebox_override("pressed", UIKit.box(Color("#FFE9A8"), Color("#FFD65A"), 3))
-		b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
-		b.position = Vector2(x0 + i * (cs + 8.0), y)
-		b.size = Vector2(cs, cs + 8.0)
-		var ic: TextureRect = _icon_rect(Game.item_icon(id), Vector2(cs - 16.0, cs - 26.0))
-		ic.position = Vector2(8, 6)
-		b.add_child(ic)
-		var nl: Label = UIKit.pixel_label("x%d" % n, 17, UIKit.CREAM, 4, Color("#43251D"))
-		nl.position = Vector2(0, cs - 18.0)
-		nl.size = Vector2(cs - 6.0, 22)
-		nl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		b.add_child(nl)
-		b.button_down.connect(func() -> void:
-			UIKit.sfx("klik")
-			world.get("farm").call("begin_new", id))
-		build_panel.add_child(b)
-	if pages > 1:
-		var lb: Button = _nav_button("<", 34.0)
-		lb.position = Vector2(build_panel.size.x - 110.0, 14)
-		lb.pressed.connect(func() -> void:
-			build_page = (build_page - 1 + pages) % pages
-			refresh_build_panel())
-		build_panel.add_child(lb)
-		var rb: Button = _nav_button(">", 34.0)
-		rb.position = Vector2(build_panel.size.x - 58.0, 14)
-		rb.pressed.connect(func() -> void:
-			build_page = (build_page + 1) % pages
-			refresh_build_panel())
-		build_panel.add_child(rb)
-
-
-## Objek terpilih di Build mode: nama + Store (kembali ke tas).
-func show_selected(e: Dictionary) -> void:
-	for c: Node in sel_panel.get_children():
-		c.queue_free()
-	sel_panel.visible = not e.is_empty()
-	if e.is_empty():
-		return
-	var bg: Panel = Panel.new()
-	bg.add_theme_stylebox_override("panel", UIKit.box(Game.theme_color(), Color("#7F442C"), 4))
-	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	sel_panel.add_child(bg)
-	var l: Label = UIKit.pixel_label(str(Game.item(str(e["id"]))["nama"]), 22, UIKit.BROWN)
-	l.position = Vector2(16, 0)
-	l.size = Vector2(240, 64)
-	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	l.clip_text = true
-	sel_panel.add_child(l)
-	var st: TextureButton = UIKit.pill_button("Store", 130.0)
-	st.position = Vector2(260, (64 - st.size.y) / 2.0)
-	st.pressed.connect(func() -> void:
-		world.get("farm").call("store", e)
-		show_selected({})
-		refresh_build_panel())
-	sel_panel.add_child(st)
-	var x: TextureButton = UIKit.round_button("tombol_x", 40.0)
-	x.position = Vector2(406, 12)
-	x.pressed.connect(func() -> void: show_selected({}))
-	sel_panel.add_child(x)
-
-
 # ================= Shop =================
-func _popup_shop() -> void:
-	var fr: Array = _frame("bingkai_15", 640.0, "Shop")
-	var inner: Control = fr[1] as Control
-	var tx: float = 20.0
-	var tw: float = (inner.size.x - 40.0 - 6.0 * 7.0) / 8.0
-	for t: String in SHOP_TABS:
-		var tb: Button = _tab_button(t, t == shop_tab, 34.0, 17)
-		tb.size = Vector2(tw, 34)
-		tb.position = Vector2(tx, 50)
-		tb.pressed.connect(func() -> void:
-			shop_tab = t
-			shop_page = 0
-			shop_sel = ""
-			_reopen("toko"))
-		inner.add_child(tb)
-		tx += tw + 6.0
-	var ids: Array[String] = []
-	if shop_tab == "Sell":
-		for sv: Variant in Game.bag:
-			var d: Dictionary = sv as Dictionary
-			if not d.is_empty() and int(Game.item(str(d["id"])).get("jual", 0)) > 0 and not ids.has(str(d["id"])):
-				ids.append(str(d["id"]))
-	else:
-		ids = _ids_in(shop_tab)
-	var cols: int = 6
-	var rows: int = 2
-	var per: int = cols * rows
-	var pages: int = maxi(1, int(ceil(ids.size() / float(per))))
-	shop_page = clampi(shop_page, 0, pages - 1)
-	var gx: float = 20.0
-	var gy: float = 94.0
-	var gap: float = 8.0
-	var cw: float = (inner.size.x - 40.0 - gap * (cols - 1)) / cols
-	var ch: float = (inner.size.y - gy - 104.0 - gap) / rows
-	if ids.is_empty():
-		var el: Label = UIKit.pixel_label("Nothing to sell yet - harvest crops and collect animal products", 22, UIKit.BROWN)
-		el.position = Vector2(0, gy + 60)
-		el.size = Vector2(inner.size.x, 30)
-		el.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		inner.add_child(el)
-	for i: int in range(per):
-		var k: int = shop_page * per + i
-		if k >= ids.size():
-			break
-		var id: String = ids[k]
-		var it: Dictionary = Game.item(id)
-		var b: Button = Button.new()
-		var on: bool = id == shop_sel
-		var bx: StyleBox = UIKit.box(Color("#FFE9A8") if on else Game.theme_color().darkened(0.07), Color("#FFD65A") if on else Color("#B58A2A"), 3)
-		for st: String in ["normal", "hover", "pressed"]:
-			b.add_theme_stylebox_override(st, bx)
-		b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
-		b.position = Vector2(gx + (i % cols) * (cw + gap), gy + (i / cols) * (ch + gap))
-		b.size = Vector2(cw, ch)
-		var ic: TextureRect = _icon_rect(Game.item_icon(id), Vector2(cw - 20.0, ch - 58.0))
-		ic.position = Vector2(10, 6)
-		b.add_child(ic)
-		var nl: Label = UIKit.pixel_label(str(it["nama"]), 16, UIKit.BROWN)
-		nl.position = Vector2(4, ch - 50.0)
-		nl.size = Vector2(cw - 8.0, 22)
-		nl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		nl.clip_text = true
-		b.add_child(nl)
-		var pr: HBoxContainer
-		if shop_tab == "Sell":
-			pr = _price_row({"harga": int(it.get("jual", 0))}, 16, cw)
-			var cnt: Label = UIKit.pixel_label("x%d" % Game.count(id), 16, UIKit.CREAM, 4, Color("#43251D"))
-			cnt.position = Vector2(cw - 44.0, 4)
-			cnt.size = Vector2(40, 20)
-			cnt.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-			b.add_child(cnt)
-		else:
-			pr = _price_row(it, 16, cw)
-		pr.position = Vector2(0, ch - 27.0)
-		b.add_child(pr)
-		if str(it.get("musim", "")) != "":
-			var sl: Label = UIKit.pixel_label(str(it["musim"]), 14, UIKit.CREAM, 4, Color("#43251D"))
-			sl.position = Vector2(6, 4)
-			sl.size = Vector2(cw, 18)
-			b.add_child(sl)
-		b.pressed.connect(func() -> void:
-			UIKit.sfx("klik")
-			shop_sel = id
-			_reopen("toko"))
-		inner.add_child(b)
-	# bawah: halaman + rincian + tombol Buy/Sell
-	var by: float = inner.size.y - 98.0
-	if pages > 1:
-		var lb: Button = _nav_button("<", 36.0)
-		lb.position = Vector2(20, by)
-		lb.pressed.connect(func() -> void:
-			shop_page = (shop_page - 1 + pages) % pages
-			_reopen("toko"))
-		inner.add_child(lb)
-		var pl: Label = UIKit.pixel_label("%d / %d" % [shop_page + 1, pages], 20, UIKit.BROWN)
-		pl.position = Vector2(70, by)
-		pl.size = Vector2(80, 36)
-		pl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		pl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		inner.add_child(pl)
-		var rb: Button = _nav_button(">", 36.0)
-		rb.position = Vector2(152, by)
-		rb.pressed.connect(func() -> void:
-			shop_page = (shop_page + 1) % pages
-			_reopen("toko"))
-		inner.add_child(rb)
-	if shop_sel != "" and Game.ITEMS.has(shop_sel):
-		var it2: Dictionary = Game.item(shop_sel)
-		var dl: Label = UIKit.pixel_label("%s - %s" % [str(it2["nama"]), str(it2.get("desk", ""))], 18, UIKit.BROWN)
-		dl.position = Vector2(220, by - 4)
-		dl.size = Vector2(inner.size.x - 440.0, 44)
-		dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		dl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		inner.add_child(dl)
-		var act: TextureButton = UIKit.pill_button("Sell" if shop_tab == "Sell" else "Buy", 180.0)
-		act.position = Vector2(inner.size.x - 200.0, by - 6.0)
-		act.pressed.connect(func() -> void:
-			if shop_tab == "Sell":
-				var got: int = Game.sell(shop_sel, 1)
-				show_toast("Sold %s +%s" % [str(it2["nama"]), fmt(got)] if got > 0 else "Nothing to sell")
-				if Game.count(shop_sel) <= 0:
-					shop_sel = ""
-			else:
-				var err: String = Game.buy(shop_sel, 1)
-				show_toast(err if err != "" else "Bought %s (you have %d)" % [str(it2["nama"]), Game.count(shop_sel)])
-			_refresh_status(true)
-			_reopen("toko"))
-		inner.add_child(act)
-	else:
-		var hl: Label = UIKit.pixel_label("Tap an item to see it", 18, Color("#7F442C"))
-		hl.position = Vector2(220, by)
-		hl.size = Vector2(inner.size.x - 440.0, 36)
-		hl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		inner.add_child(hl)
-	var money: Label = UIKit.pixel_label("Coins %s   Crystals %s" % [fmt(Game.coins), fmt(Game.crystals)], 18, Color("#7F442C"))
-	money.position = Vector2(0, inner.size.y - 40.0)
-	money.size = Vector2(inner.size.x, 26)
-	money.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	inner.add_child(money)
-
-
 # ================= Buku: ensiklopedia + resep =================
-const TOOL_INFO: Dictionary = {
-	"cangkul": "Till farm grass into soil for planting.", "penyiram": "Water tilled soil so crops grow each day.",
-	"sekop": "Flatten tilled soil back into grass.", "arit": "Cut all plants around the target.",
-	"pisau": "Cut a single plant.", "kapak": "Chop trees (Woodland) for Wood.", "beliung": "Break rocks for Stone.",
-	"pedang": "Swing at things. Monsters coming soon.", "jaring": "Catch butterflies on sunny days.",
-	"pancing": "Fishing at the Lake - coming soon.",
-}
 
 
-func _book_entries(tab: String) -> Array:
-	var out: Array = []   # [ikon, nama, baris1, baris2]
-	match tab:
-		"Crops":
-			for k: String in Game.tanaman.keys():
-				var t: Dictionary = Game.tanaman[k] as Dictionary
-				out.append([Game.item_icon(k), str(t["nama"]), "Get: grow %s Seeds on tilled soil, water daily (%d days)." % [str(t["nama"]), int(t["hari"])],
-					"Where: your Farm. Sells for %s coins." % fmt(int(t["jual"]))])
-		"Seeds":
-			for k: String in _ids_in("Seeds"):
-				var it: Dictionary = Game.item(k)
-				out.append([Game.item_icon(k), str(it["nama"]), "Get: buy at the Shop for %s coins." % fmt(int(it["harga"])), "Where: sow on tilled soil on your Farm. " + str(it["desk"]).get_slice(".", 2).strip_edges()])
-		"Animals":
-			for k: String in _ids_in("Animals"):
-				var it2: Dictionary = Game.item(k)
-				out.append([Game.item_icon(k), str(it2["nama"]), str(it2["desk"]), "Get: Shop (%s coins). Where: place on your Farm in Build mode." % fmt(int(it2["harga"]))])
-		"Products":
-			for k: String in _ids_in("Animal Products"):
-				var it3: Dictionary = Game.item(k)
-				out.append([Game.item_icon(k), str(it3["nama"]), str(it3["desk"]), "Where: your Farm animals. Sells for %s coins." % fmt(int(it3.get("jual", 0)))])
-		"Tools":
-			for k: String in Game.START_TOOLS:
-				out.append([Game.item_icon(k), str(Game.item(k)["nama"]), str(TOOL_INFO.get(k, "")), "Get: starter tool. Where: your Bag."])
-			out.append([Game.item_icon("kayu"), "Wood", "Get: chop trees with the Axe.", "Where: the Woodland, west of the Farm."])
-			out.append([Game.item_icon("batu"), "Stone", "Get: break rocks with the Pickaxe.", "Where: rocks around the Farm and Woodland."])
-			out.append([Game.item_icon("kupu"), "Butterfly", "Get: catch with the Bug Net on sunny days.", "Where: everywhere, in daytime."])
-		"Recipes":
-			for rv: Variant in Game.resep:
-				var r: Dictionary = rv as Dictionary
-				var parts: PackedStringArray = PackedStringArray()
-				for b: String in (r["bahan"] as Dictionary).keys():
-					parts.append("%s x%d" % [str(Game.item(b).get("nama", b)), int((r["bahan"] as Dictionary)[b])])
-				var ic: Texture2D = Game.item_icon(str(r["hasil"])) if r.has("hasil") else Game.item_icon(str((r["bahan"] as Dictionary).keys()[0]))
-				out.append([ic, str(r["nama"]), "Needs: " + ", ".join(parts), str(r["desk"]) + ("" if r.has("hasil") else " (cooking coming soon)"), r])
-		_:
-			for k: String in _ids_in(tab):
-				var it4: Dictionary = Game.item(k)
-				var price: String = ("%s crystals" % fmt(int(it4["kristal"]))) if int(it4.get("kristal", 0)) > 0 else ("%s coins" % fmt(int(it4.get("harga", 0))))
-				out.append([Game.item_icon(k), str(it4["nama"]), str(it4.get("desk", "")), "Get: Shop (%s). Where: place on your Farm in Build mode." % price])
-	return out
-
-
-func _popup_book() -> void:
-	var fr: Array = _frame("bingkai_21", 600.0, "Journal")
-	var inner: Control = fr[1] as Control
-	var ty: float = 52.0
-	var th: float = (inner.size.y - ty - 14.0) / BOOK_TABS.size() - 4.0
-	for t: String in BOOK_TABS:
-		var tb: Button = _tab_button(t, t == book_tab, th, 17)
-		tb.size = Vector2(150, th)
-		tb.position = Vector2(22, ty)
-		tb.pressed.connect(func() -> void:
-			book_tab = t
-			book_page = 0
-			_reopen("buku"))
-		inner.add_child(tb)
-		ty += th + 4.0
-	var ents: Array = _book_entries(book_tab)
-	var per: int = 5
-	var pages: int = maxi(1, int(ceil(ents.size() / float(per))))
-	book_page = clampi(book_page, 0, pages - 1)
-	var lx: float = 190.0
-	var lw: float = inner.size.x - lx - 24.0
-	var rh: float = (inner.size.y - 52.0 - 50.0) / per
-	for i: int in range(per):
-		var k: int = book_page * per + i
-		if k >= ents.size():
-			break
-		var e: Array = ents[k] as Array
-		var y: float = 52.0 + i * rh
-		var bg: Panel = Panel.new()
-		bg.add_theme_stylebox_override("panel", UIKit.box(Game.theme_color().darkened(0.06), Color("#D9B88A"), 2))
-		bg.position = Vector2(lx, y)
-		bg.size = Vector2(lw, rh - 6.0)
-		bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		inner.add_child(bg)
-		var ic: TextureRect = _icon_rect(e[0] as Texture2D, Vector2(rh - 18.0, rh - 18.0))
-		ic.position = Vector2(lx + 6.0, y + 6.0)
-		inner.add_child(ic)
-		var tx: float = lx + rh
-		var nl: Label = UIKit.pixel_label(str(e[1]), 21, UIKit.BROWN)
-		nl.position = Vector2(tx, y + 2.0)
-		nl.size = Vector2(lw - rh - 10.0, 24)
-		inner.add_child(nl)
-		for j: int in range(2):
-			var dl: Label = UIKit.pixel_label(str(e[2 + j]), 16, Color("#6B4A2E"))
-			dl.position = Vector2(tx, y + 25.0 + j * 18.0)
-			dl.size = Vector2(lw - rh - 120.0, 20)
-			dl.clip_text = true
-			inner.add_child(dl)
-		if e.size() > 4:
-			var r: Dictionary = e[4] as Dictionary
-			if r.has("hasil"):
-				var cb: Button = _tab_button("Cook", Game.can_cook(r), 32.0, 17)
-				cb.size = Vector2(96, 32)
-				cb.position = Vector2(lx + lw - 106.0, y + (rh - 38.0) / 2.0)
-				cb.pressed.connect(func() -> void:
-					if Game.cook(r):
-						show_toast("Made %s!" % str(r["nama"]))
-						_reopen("buku")
-					else:
-						show_toast("Not enough ingredients"))
-				inner.add_child(cb)
-	var nav_y: float = inner.size.y - 44.0
-	if pages > 1:
-		var lb: Button = _nav_button("<", 34.0)
-		lb.position = Vector2(lx + lw / 2.0 - 110.0, nav_y)
-		lb.pressed.connect(func() -> void:
-			book_page = (book_page - 1 + pages) % pages
-			_reopen("buku"))
-		inner.add_child(lb)
-		var rb: Button = _nav_button(">", 34.0)
-		rb.position = Vector2(lx + lw / 2.0 + 70.0, nav_y)
-		rb.pressed.connect(func() -> void:
-			book_page = (book_page + 1) % pages
-			_reopen("buku"))
-		inner.add_child(rb)
-	var pl: Label = UIKit.pixel_label("%s  %d / %d" % [book_tab, book_page + 1, pages], 18, UIKit.BROWN)
-	pl.position = Vector2(lx + lw / 2.0 - 65.0, nav_y)
-	pl.size = Vector2(130, 34)
-	pl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	pl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	inner.add_child(pl)
-
-
-## Buka ulang popup tanpa animasi muncul (dipakai saat isi popup diperbarui).
 func _reopen(kind: String) -> void:
 	open_popup(kind)
 	modal.modulate.a = 1.0
@@ -1363,3 +740,811 @@ func flash_saved(ok: bool) -> void:
 	var tw: Tween = create_tween()
 	tw.tween_interval(1.4)
 	tw.tween_property(saved_mark, "modulate:a", 0.0, 0.6)
+
+
+func _nav_button(txt: String, d: float) -> BaseButton:
+	if txt == "<" or txt == ">":
+		var a: TextureButton = UIKit.kit_icon("ikon_kiri3" if txt == "<" else "ikon_kanan3", d)
+		return a
+	return UIKit.kit_button(txt, Vector2(d * 1.6, d), int(d * 0.5))
+
+
+func _tab_button(txt: String, on: bool, h: float, fs: int = 18) -> Button:
+	return UIKit.kit_button(txt, Vector2(h * 3.0, h), fs, on)
+
+
+## Baris tab (bisa digeser bila tidak muat). Hasil: ScrollContainer.
+func _tab_row(parent: Control, tabs: Array, current: String, pos: Vector2, w: float, h: float, fs: int, on_pick: Callable) -> ScrollContainer:
+	var sc: ScrollContainer = ScrollContainer.new()
+	sc.position = pos
+	sc.size = Vector2(w, h + 6.0)
+	sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+	parent.add_child(sc)
+	var row: HBoxContainer = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	sc.add_child(row)
+	var total: float = 0.0
+	var widths: Array[float] = []
+	for t: Variant in tabs:
+		var tw: float = maxf(h * 2.2, UIKit.font.get_string_size(str(t), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 34.0)
+		widths.append(tw)
+		total += tw + 6.0
+	var stretch: float = maxf(1.0, (w + 6.0) / total)
+	var i: int = 0
+	for t: Variant in tabs:
+		var b: Button = UIKit.kit_button(str(t), Vector2(widths[i] * stretch - (6.0 if stretch > 1.0 else 0.0), h), fs, str(t) == current)
+		var tname: String = str(t)
+		b.pressed.connect(func() -> void: on_pick.call(tname))
+		row.add_child(b)
+		i += 1
+	return sc
+
+
+# ================= Setting (bingkai 6:4) =================
+func _popup_settings() -> void:
+	var vs: Vector2 = root.get_viewport_rect().size
+	var w: float = minf(vs.x - 60.0, minf(820.0, (vs.y - 24.0) * 1.5))
+	var fr: Array = UIKit.panel(Vector2(w, w * 4.0 / 6.0))
+	var p: NinePatchRect = fr[0] as NinePatchRect
+	var inner: Control = fr[1] as Control
+	p.position = ((vs - p.size) / 2.0).round()
+	modal.add_child(p)
+	UIKit.frame_title(inner, "Settings", 28)
+	UIKit.close_button(p, inner, 44.0).pressed.connect(close_popup)
+	var lx: float = 18.0
+	var cx: float = inner.size.x * 0.30
+	var cw: float = inner.size.x - cx - 14.0
+	var bottom_h: float = 52.0
+	var rows: int = 7
+	var y: float = 44.0
+	var rh: float = minf(40.0, (inner.size.y - y - bottom_h - 34.0) / rows - 6.0)
+	var step: float = rh + 6.0
+	var fs: int = int(rh * 0.48)
+	# 1. Volume
+	_setting_label(inner, "Volume", lx, y, rh)
+	var minus: BaseButton = _nav_button("<", rh)
+	minus.position = Vector2(cx, y)
+	inner.add_child(minus)
+	var plus: BaseButton = _nav_button(">", rh)
+	plus.position = Vector2(cx + cw - rh, y)
+	inner.add_child(plus)
+	var vol_bg: Panel = Panel.new()
+	vol_bg.add_theme_stylebox_override("panel", UIKit.slot_style())
+	vol_bg.position = Vector2(cx + rh + 10.0, y + 2.0)
+	vol_bg.size = Vector2(cw - rh * 2.0 - 20.0, rh - 4.0)
+	vol_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	inner.add_child(vol_bg)
+	var vol_fill: ColorRect = ColorRect.new()
+	vol_fill.color = Color("#E9A23B")
+	vol_fill.position = Vector2(7, 7)
+	vol_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	vol_bg.add_child(vol_fill)
+	var pct: Label = UIKit.pixel_label("", fs, UIKit.BROWN)
+	pct.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	pct.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	pct.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	vol_bg.add_child(pct)
+	var show_vol: Callable = func() -> void:
+		vol_fill.size = Vector2((vol_bg.size.x - 14.0) * Game.volume, vol_bg.size.y - 14.0)
+		vol_fill.visible = Game.volume > 0.0
+		pct.text = "%d%%" % roundi(Game.volume * 100.0)
+	show_vol.call()
+	minus.pressed.connect(func() -> void:
+		Game.set_volume(Game.volume - 0.1)
+		show_vol.call())
+	plus.pressed.connect(func() -> void:
+		Game.set_volume(Game.volume + 0.1)
+		show_vol.call())
+	y += step
+	# 2. Walk speed
+	_choice_row(inner, "Walk Speed", ["Slow", "Normal", "Fast", "Super"], Game.speed_name, lx, cx, cw, y, rh, fs, func(v: String) -> void:
+		Game.speed_name = v
+		Game.save_settings())
+	y += step
+	# 3-5. tabur / siram / panen
+	_choice_row(inner, "Sow Seeds", ["One by one", "All at once"], "All at once" if Game.sow_all else "One by one", lx, cx, cw, y, rh, fs, func(v: String) -> void:
+		Game.sow_all = v == "All at once"
+		Game.save_settings())
+	y += step
+	_choice_row(inner, "Watering", ["Per plot", "All plots"], "All plots" if Game.water_all else "Per plot", lx, cx, cw, y, rh, fs, func(v: String) -> void:
+		Game.water_all = v == "All plots"
+		Game.save_settings())
+	y += step
+	_choice_row(inner, "Harvest", ["One by one", "All at once"], "All at once" if Game.harvest_all else "One by one", lx, cx, cw, y, rh, fs, func(v: String) -> void:
+		Game.harvest_all = v == "All at once"
+		Game.save_settings())
+	y += step
+	# 6. mode (waktu tumbuh & hasil ikut berubah)
+	_choice_row(inner, "Mode", Game.MODES, Game.mode, lx, cx, cw, y, rh, int(fs * 0.85), func(v: String) -> void:
+		Game.mode = v
+		show_toast("Mode: %s - growing times and harvests adjusted" % v))
+	y += step
+	# 7. kecepatan musim
+	var spd: Array[String] = []
+	for k: int in Game.SEASON_SPEEDS:
+		spd.append("%dx" % k)
+	_choice_row(inner, "Season Speed", spd, "%dx" % Game.season_speed, lx, cx, cw, y, rh, fs, func(v: String) -> void:
+		Game.season_speed = int(v.trim_suffix("x"))
+		show_toast("Each season now lasts %d days" % Game.season_days()))
+	y += step + 4.0
+	# keterangan simpan + tombol Resume / Save / Main Menu
+	var ls: Label = UIKit.pixel_label(_last_saved_text() + "   -   " + UIKit.version(), 15, Color("#7F442C"))
+	ls.position = Vector2(0, y)
+	ls.size = Vector2(inner.size.x, 20)
+	ls.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	inner.add_child(ls)
+	var bw: float = minf(200.0, (inner.size.x - 40.0) / 3.0)
+	var bx: float = (inner.size.x - bw * 3.0 - 40.0) / 2.0
+	var by: float = inner.size.y - bottom_h
+	var i: int = 0
+	for nm: String in ["Resume", "Save", "Main Menu"]:
+		var b: Button = UIKit.kit_button(nm, Vector2(bw, bottom_h - 4.0), int(fs * 1.1))
+		b.position = Vector2(bx + i * (bw + 20.0), by)
+		inner.add_child(b)
+		match nm:
+			"Resume":
+				b.pressed.connect(close_popup)
+			"Save":
+				b.pressed.connect(func() -> void:
+					world.call("save_now", true)
+					_reopen("setting"))
+			"Main Menu":
+				b.pressed.connect(func() -> void:
+					world.call("save_now", false)
+					close_popup()
+					world.get_parent().call("back_to_title"))
+		i += 1
+
+
+## Satu baris pilihan: label + tombol-tombol pilihan (yang aktif berwarna emas).
+func _choice_row(inner: Control, label: String, opts: Array, cur: String, lx: float, cx: float, cw: float, y: float, rh: float, fs: int, on_pick: Callable) -> void:
+	_setting_label(inner, label, lx, y, rh)
+	var gap: float = 6.0
+	var bw: float = (cw - gap * (opts.size() - 1)) / opts.size()
+	var i: int = 0
+	for o: Variant in opts:
+		var v: String = str(o)
+		var b: Button = UIKit.kit_button(v, Vector2(bw, rh), fs, v == cur)
+		b.position = Vector2(cx + i * (bw + gap), y)
+		b.pressed.connect(func() -> void:
+			on_pick.call(v)
+			_reopen("setting"))
+		inner.add_child(b)
+		i += 1
+
+
+func _setting_label(inner: Control, text: String, x: float, y: float, h: float) -> void:
+	var l: Label = UIKit.pixel_label(text, int(h * 0.55), UIKit.BROWN)
+	l.position = Vector2(x, y)
+	l.size = Vector2(inner.size.x * 0.30 - x - 4.0, h)
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	l.clip_text = true
+	inner.add_child(l)
+
+
+# ================= Shop: Buy / Sell + kategori (tab bertingkat), beli/jual banyak sekaligus =================
+const SHOP_BUY: Array[String] = ["Seeds", "Animals", "Buildings", "Houses", "Fences", "Decor", "Nature", "Tools", "Materials"]
+const SHOP_SELL: Array[String] = ["All", "Crops", "Animal Products", "Seeds", "Materials", "Bugs", "Farm Items", "Tools"]
+const FARM_KATS: Array[String] = ["Buildings", "Houses", "Fences", "Decor", "Nature", "Animals"]
+var shop_mode: String = "Buy"
+var shop_qty: int = 1
+
+
+func _shop_ids() -> Array[String]:
+	var ids: Array[String] = []
+	if shop_mode == "Buy":
+		for k: String in _ids_in(shop_tab):
+			if Game.buyable(k):
+				ids.append(k)
+		return ids
+	for sv: Variant in Game.bag:
+		var d: Dictionary = sv as Dictionary
+		if d.is_empty() or ids.has(str(d["id"])):
+			continue
+		var id: String = str(d["id"])
+		var kat: String = str(Game.item(id).get("kategori", ""))
+		var ok: bool = shop_tab == "All" or kat == shop_tab or (shop_tab == "Farm Items" and FARM_KATS.has(kat))
+		if ok:
+			ids.append(id)
+	return ids
+
+
+func _shop_max(id: String) -> int:
+	if shop_mode == "Sell":
+		return Game.count(id)
+	var it: Dictionary = Game.item(id)
+	var kr: int = int(it.get("kristal", 0))
+	var co: int = int(it.get("harga", 0))
+	var afford: int = (Game.crystals / kr) if kr > 0 else (Game.coins / maxi(co, 1))
+	return clampi(afford, 0, 999)
+
+
+func _popup_shop() -> void:
+	var vs: Vector2 = root.get_viewport_rect().size
+	var fr: Array = UIKit.panel(Vector2(minf(vs.x - 40.0, 1120.0), minf(vs.y - 16.0, 690.0)))
+	var p: NinePatchRect = fr[0] as NinePatchRect
+	var inner: Control = fr[1] as Control
+	p.position = ((vs - p.size) / 2.0).round()
+	modal.add_child(p)
+	UIKit.frame_title(inner, "Shop", 28)
+	UIKit.close_button(p, inner, 44.0).pressed.connect(close_popup)
+	var tabs: Array[String] = SHOP_BUY if shop_mode == "Buy" else SHOP_SELL
+	if not tabs.has(shop_tab):
+		shop_tab = tabs[0]
+	# tingkat 1: Buy / Sell
+	var mx: float = 6.0
+	for m: String in ["Buy", "Sell"]:
+		var mb: Button = UIKit.kit_button(m, Vector2(104, 40), 20, m == shop_mode)
+		mb.position = Vector2(mx, 42)
+		mb.pressed.connect(func() -> void:
+			shop_mode = m
+			shop_page = 0
+			shop_sel = ""
+			shop_qty = 1
+			_reopen("toko"))
+		inner.add_child(mb)
+		mx += 110.0
+	# tingkat 2: kategori (bisa digeser)
+	_tab_row(inner, tabs, shop_tab, Vector2(mx + 10.0, 44), inner.size.x - mx - 16.0, 36.0, 17, func(t: String) -> void:
+		shop_tab = t
+		shop_page = 0
+		shop_sel = ""
+		shop_qty = 1
+		_reopen("toko"))
+	var ids: Array[String] = _shop_ids()
+	var cols: int = 6
+	var rows: int = 2
+	var per: int = cols * rows
+	var pages: int = maxi(1, int(ceil(ids.size() / float(per))))
+	shop_page = clampi(shop_page, 0, pages - 1)
+	var detail_h: float = 128.0
+	var gy: float = 92.0
+	var gap: float = 8.0
+	var nav_w: float = 44.0
+	var gx: float = nav_w + 8.0
+	var cw: float = (inner.size.x - gx * 2.0 - gap * (cols - 1)) / cols
+	var ch: float = (inner.size.y - gy - detail_h - 10.0 - gap) / rows
+	if ids.is_empty():
+		var el: Label = UIKit.pixel_label("Nothing here yet" if shop_mode == "Buy" else "Nothing to sell in this tab", 22, UIKit.BROWN)
+		el.position = Vector2(0, gy + ch * 0.8)
+		el.size = Vector2(inner.size.x, 30)
+		el.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		inner.add_child(el)
+	for i: int in range(per):
+		var k: int = shop_page * per + i
+		if k >= ids.size():
+			break
+		var id: String = ids[k]
+		var it: Dictionary = Game.item(id)
+		var b: Button = Button.new()
+		var on: bool = id == shop_sel
+		for st: String in ["normal", "hover", "pressed", "hover_pressed"]:
+			b.add_theme_stylebox_override(st, UIKit.slot_style(on))
+		b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+		b.position = Vector2(gx + (i % cols) * (cw + gap), gy + (i / cols) * (ch + gap))
+		b.size = Vector2(cw, ch)
+		var ic: TextureRect = _icon_rect(Game.item_icon(id), Vector2(cw - 26.0, ch - 64.0))
+		ic.position = Vector2(13, 10)
+		b.add_child(ic)
+		var nl: Label = UIKit.pixel_label(str(it["nama"]), 15, UIKit.BROWN)
+		nl.position = Vector2(8, ch - 52.0)
+		nl.size = Vector2(cw - 16.0, 20)
+		nl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		nl.clip_text = true
+		b.add_child(nl)
+		var pr: HBoxContainer = _price_row(id, 15, cw)
+		pr.position = Vector2(0, ch - 32.0)
+		b.add_child(pr)
+		if shop_mode == "Sell":
+			var cnt: Label = UIKit.pixel_label("x%d" % Game.count(id), 15, UIKit.CREAM, 4, Color("#43251D"))
+			cnt.position = Vector2(cw - 58.0, 8)
+			cnt.size = Vector2(48, 20)
+			cnt.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+			b.add_child(cnt)
+		elif str(it.get("musim", "")) != "":
+			var sl: Label = UIKit.pixel_label(str(it["musim"]), 13, UIKit.CREAM, 4, Color("#43251D"))
+			sl.position = Vector2(10, 8)
+			sl.size = Vector2(cw, 18)
+			b.add_child(sl)
+		b.pressed.connect(func() -> void:
+			UIKit.sfx("klik")
+			if shop_sel != id:
+				shop_qty = 1
+			shop_sel = id
+			_reopen("toko"))
+		inner.add_child(b)
+	# panah halaman di kiri & kanan grid
+	if pages > 1:
+		var ay: float = gy + (ch * rows + gap) / 2.0 - nav_w / 2.0
+		var lb: BaseButton = _nav_button("<", nav_w)
+		lb.position = Vector2(0, ay)
+		lb.pressed.connect(func() -> void:
+			shop_page = (shop_page - 1 + pages) % pages
+			_reopen("toko"))
+		inner.add_child(lb)
+		var rb: BaseButton = _nav_button(">", nav_w)
+		rb.position = Vector2(inner.size.x - nav_w, ay)
+		rb.pressed.connect(func() -> void:
+			shop_page = (shop_page + 1) % pages
+			_reopen("toko"))
+		inner.add_child(rb)
+		var pl: Label = UIKit.pixel_label("%d / %d" % [shop_page + 1, pages], 15, Color("#7F442C"))
+		pl.position = Vector2(0, gy + ch * rows + gap + 1.0)
+		pl.size = Vector2(inner.size.x, 18)
+		pl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		inner.add_child(pl)
+	_shop_detail(inner, Vector2(6, inner.size.y - detail_h), Vector2(inner.size.x - 12.0, detail_h))
+
+
+## Bagian bawah Shop: rincian barang terpilih + jumlah (1 .. Max) + total + tombol Buy / Sell.
+func _shop_detail(inner: Control, pos: Vector2, sz: Vector2) -> void:
+	var box: Panel = Panel.new()
+	box.add_theme_stylebox_override("panel", UIKit.slot_style())
+	box.position = pos
+	box.size = sz
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	inner.add_child(box)
+	if shop_sel == "" or not Game.ITEMS.has(shop_sel):
+		var hl: Label = UIKit.pixel_label("Tap an item to see it. You can %s many at once." % shop_mode.to_lower(), 19, Color("#7F442C"))
+		hl.position = pos
+		hl.size = sz
+		hl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		hl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		inner.add_child(hl)
+		return
+	var id: String = shop_sel
+	var it: Dictionary = Game.item(id)
+	var ic: TextureRect = _icon_rect(Game.item_icon(id), Vector2(sz.y - 30.0, sz.y - 30.0))
+	ic.position = pos + Vector2(14, 15)
+	inner.add_child(ic)
+	var tx: float = pos.x + sz.y
+	var right_w: float = 400.0
+	var nm: Label = UIKit.pixel_label(str(it["nama"]), 22, UIKit.BROWN)
+	nm.position = Vector2(tx, pos.y + 12.0)
+	nm.size = Vector2(sz.x - sz.y - right_w, 26)
+	nm.clip_text = true
+	inner.add_child(nm)
+	var dl: Label = UIKit.pixel_label(str(it.get("desk", "")), 16, Color("#6B4A2E"))
+	dl.position = Vector2(tx, pos.y + 40.0)
+	dl.size = Vector2(sz.x - sz.y - right_w, sz.y - 50.0)
+	dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	dl.clip_text = true
+	inner.add_child(dl)
+	# jumlah: [<] n [>] [+10] [Max]
+	var mx: int = maxi(_shop_max(id), 0)
+	shop_qty = clampi(shop_qty, 1, maxi(mx, 1))
+	var rx: float = pos.x + sz.x - right_w + 6.0
+	var ry: float = pos.y + 14.0
+	var d: float = 38.0
+	var minus: BaseButton = _nav_button("<", d)
+	minus.position = Vector2(rx, ry)
+	inner.add_child(minus)
+	var ql: Label = UIKit.pixel_label(str(shop_qty), 22, UIKit.BROWN)
+	ql.position = Vector2(rx + d, ry)
+	ql.size = Vector2(70, d)
+	ql.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	ql.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	inner.add_child(ql)
+	var plus: BaseButton = _nav_button(">", d)
+	plus.position = Vector2(rx + d + 70.0, ry)
+	inner.add_child(plus)
+	var p10: Button = UIKit.kit_button("+10", Vector2(70, d), 17)
+	p10.position = Vector2(rx + d * 2.0 + 80.0, ry)
+	inner.add_child(p10)
+	var pmax: Button = UIKit.kit_button("Max", Vector2(78, d), 17)
+	pmax.position = Vector2(rx + d * 2.0 + 156.0, ry)
+	inner.add_child(pmax)
+	for pair: Array in [[minus, -1], [plus, 1], [p10, 10], [pmax, 100000]]:
+		var dq: int = int(pair[1])
+		(pair[0] as BaseButton).pressed.connect(func() -> void:
+			shop_qty = clampi(shop_qty + dq if dq != 100000 else mx, 1, maxi(mx, 1))
+			_reopen("toko"))
+	# total + tombol
+	var unit: Array = [int(it.get("kristal", 0)) if int(it.get("kristal", 0)) > 0 else int(it.get("harga", 0)), "crystals" if int(it.get("kristal", 0)) > 0 else "coins"]
+	if shop_mode == "Sell":
+		unit = Game.sell_price(id)
+	var total: int = int(unit[0]) * shop_qty
+	var tl: Label = UIKit.pixel_label("Total %s %s" % [fmt(total), str(unit[1])], 18, UIKit.BROWN)
+	tl.position = Vector2(rx, ry + d + 12.0)
+	tl.size = Vector2(right_w - 160.0, 40)
+	tl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	inner.add_child(tl)
+	var act: Button = UIKit.kit_button(shop_mode, Vector2(140, 46), 21, true)
+	act.position = Vector2(pos.x + sz.x - 150.0, ry + d + 8.0)
+	act.disabled = mx <= 0
+	act.pressed.connect(func() -> void:
+		var nm2: String = str(it["nama"])
+		if shop_mode == "Sell":
+			var n: int = mini(shop_qty, Game.count(id))
+			var got: int = Game.sell(id, n)
+			show_toast("Sold %s x%d  +%s %s" % [nm2, n, fmt(got), str(unit[1])] if got > 0 else "Nothing to sell")
+			if Game.count(id) <= 0:
+				shop_sel = ""
+		else:
+			var err: String = Game.buy(id, shop_qty)
+			show_toast(err if err != "" else "Bought %s x%d (you have %d)" % [nm2, shop_qty, Game.count(id)])
+		shop_qty = 1
+		_refresh_status(true)
+		_reopen("toko"))
+	inner.add_child(act)
+
+
+## Ikon koin/kristal + harga (Sell: harga jual).
+func _price_row(id: String, fs: int, w: float) -> HBoxContainer:
+	var row: HBoxContainer = HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 4)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.size = Vector2(w, fs + 4)
+	var it: Dictionary = Game.item(id)
+	var amt: int = int(it.get("harga", 0))
+	var cur: String = "coins"
+	if int(it.get("kristal", 0)) > 0:
+		amt = int(it["kristal"])
+		cur = "crystals"
+	if shop_mode == "Sell":
+		var sp: Array = Game.sell_price(id)
+		amt = int(sp[0])
+		cur = str(sp[1])
+	var ic: TextureRect = UIKit.image("res://assets/ui/%s.png" % ("ikon_kristal" if cur == "crystals" else "ikon_koin"), fs * 0.9, fs * 0.9)
+	row.add_child(ic)
+	row.add_child(UIKit.pixel_label(fmt(amt), fs, UIKit.BROWN))
+	return row
+
+
+# ================= Guide (buku terbuka): Items / Recipes / Alchemy / Journal =================
+const GUIDE_TABS: Array[String] = ["Items", "Recipes", "Alchemy", "Journal"]
+const GUIDE_CATS: Array[String] = ["Crops", "Seeds", "Animals", "Animal Products", "Buildings", "Houses", "Fences", "Decor", "Nature", "Tools", "Materials", "Bugs"]
+var guide_tab: String = "Items"
+
+
+func _price_text(id: String) -> String:
+	var it: Dictionary = Game.item(id)
+	if int(it.get("kristal", 0)) > 0:
+		return "%s crystals" % fmt(int(it["kristal"]))
+	return "%s coins" % fmt(int(it.get("harga", 0)))
+
+
+## Isi panduan: [ikon, nama, keterangan, cara mendapatkan, di mana, resep?]
+func _guide_entries() -> Array:
+	var out: Array = []
+	match guide_tab:
+		"Recipes", "Alchemy":
+			for rv: Variant in Game.resep:
+				var r: Dictionary = rv as Dictionary
+				var mix: bool = r.has("hasil")
+				if mix != (guide_tab == "Alchemy"):
+					continue
+				var parts: PackedStringArray = PackedStringArray()
+				for b: String in (r["bahan"] as Dictionary).keys():
+					parts.append("%s x%d" % [str(Game.item(b).get("nama", b)), int((r["bahan"] as Dictionary)[b])])
+				var ic: Texture2D = Game.item_icon(str(r["hasil"])) if mix else Game.item_icon(str((r["bahan"] as Dictionary).keys()[0]))
+				out.append([ic, str(r["nama"]), str(r["desk"]), ("Mix: " if mix else "Ingredients: ") + ", ".join(parts),
+					("Where: anywhere - tap Mix. Sells for %s coins." % fmt(int(Game.item(str(r["hasil"])).get("jual", 0)))) if mix else "Where: Kitchen (cooking coming soon). Worth about %s coins." % fmt(int(r.get("nilai", 0))), r])
+			return out
+		"Journal":
+			return out
+	var cat: String = book_tab if GUIDE_CATS.has(book_tab) else "Crops"
+	for k: String in _ids_in(cat):
+		var it: Dictionary = Game.item(k)
+		var nm: String = str(it["nama"])
+		var get_t: String = ""
+		var where_t: String = ""
+		match cat:
+			"Crops":
+				var crop: String = k
+				get_t = "Get: grow %s Seeds on tilled soil and keep them watered (ready in %s)." % [nm, Game.fmt_secs(Game.crop_secs(crop))]
+				where_t = "Where: your Farm. Sells for %s coins." % fmt(int(it.get("jual", 0)))
+			"Seeds":
+				get_t = "Get: buy at the Shop (%s)." % _price_text(k)
+				where_t = "Where: sow on tilled soil on your Farm, then water it."
+			"Animals":
+				var jn: String = str(it.get("hewan", ""))
+				get_t = "Get: buy at the Shop (%s)." % _price_text(k)
+				where_t = ("Where: place on your Farm in Build mode. Feed Hay or Wheat daily - adult in %s." % Game.fmt_secs(Game.adult_secs(jn))) if jn != "" else "Where: hold it and tap an animal to feed it."
+			"Animal Products":
+				get_t = "Get: collect from adult animals that were fed today."
+				where_t = "Where: your Farm animals. Sells for %s coins." % fmt(int(it.get("jual", 0)))
+			"Tools":
+				get_t = "Get: starter tool, or buy at the Shop (%s)." % _price_text(k)
+				where_t = "Where: your Bag - hold it in the shortcut bar."
+			"Materials", "Bugs":
+				get_t = "Get: " + str(it.get("desk", "")).get_slice(".", 0) + "."
+				where_t = "Sells for %s %s." % [fmt(int(Game.sell_price(k)[0])), str(Game.sell_price(k)[1])]
+			_:
+				get_t = "Get: buy at the Shop (%s)." % _price_text(k)
+				where_t = "Where: place it on your Farm in Build mode."
+		out.append([Game.item_icon(k), nm, str(it.get("desk", "")), get_t, where_t])
+	return out
+
+
+func _popup_book() -> void:
+	var vs: Vector2 = root.get_viewport_rect().size
+	var fr: Array = UIKit.panel(Vector2(minf(vs.x - 40.0, 1120.0), minf(vs.y - 16.0, 690.0)))
+	var p: NinePatchRect = fr[0] as NinePatchRect
+	var inner: Control = fr[1] as Control
+	p.position = ((vs - p.size) / 2.0).round()
+	modal.add_child(p)
+	UIKit.frame_title(inner, "Guide", 28)
+	UIKit.close_button(p, inner, 44.0).pressed.connect(close_popup)
+	# tingkat 1
+	var tx: float = 6.0
+	for t: String in GUIDE_TABS:
+		var tb: Button = UIKit.kit_button(t, Vector2(118, 40), 19, t == guide_tab)
+		tb.position = Vector2(tx, 42)
+		tb.pressed.connect(func() -> void:
+			guide_tab = t
+			book_page = 0
+			_reopen("buku"))
+		inner.add_child(tb)
+		tx += 124.0
+	var top: float = 92.0
+	if guide_tab == "Items":
+		# tingkat 2: kategori barang (bisa digeser)
+		_tab_row(inner, GUIDE_CATS, book_tab if GUIDE_CATS.has(book_tab) else "Crops", Vector2(6, 90), inner.size.x - 12.0, 34.0, 16, func(c: String) -> void:
+			book_tab = c
+			book_page = 0
+			_reopen("buku"))
+		top = 136.0
+	if guide_tab == "Journal":
+		_journal(inner, top)
+		return
+	var ents: Array = _guide_entries()
+	var per: int = 4
+	var pages: int = maxi(1, int(ceil(ents.size() / float(per))))
+	book_page = clampi(book_page, 0, pages - 1)
+	var nav_w: float = 44.0
+	var lx: float = nav_w + 8.0
+	var lw: float = inner.size.x - lx * 2.0
+	var rh: float = (inner.size.y - top - 26.0) / per
+	for i: int in range(per):
+		var k: int = book_page * per + i
+		if k >= ents.size():
+			break
+		var e: Array = ents[k] as Array
+		var y: float = top + i * rh
+		var bg: Panel = Panel.new()
+		bg.add_theme_stylebox_override("panel", UIKit.slot_style())
+		bg.position = Vector2(lx, y)
+		bg.size = Vector2(lw, rh - 6.0)
+		bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		inner.add_child(bg)
+		var ic: TextureRect = _icon_rect(e[0] as Texture2D, Vector2(rh - 26.0, rh - 26.0))
+		ic.position = Vector2(lx + 12.0, y + 10.0)
+		inner.add_child(ic)
+		var x2: float = lx + rh
+		var tw: float = lw - rh - (120.0 if e.size() > 5 else 16.0)
+		var nl: Label = UIKit.pixel_label(str(e[1]), 19, UIKit.BROWN)
+		nl.position = Vector2(x2, y + 6.0)
+		nl.size = Vector2(tw, 22)
+		inner.add_child(nl)
+		var line_h: float = (rh - 38.0) / 3.0
+		for j: int in range(3):
+			var dl: Label = UIKit.pixel_label(str(e[2 + j]), 14, Color("#6B4A2E") if j == 0 else Color("#8A5A3C"))
+			dl.position = Vector2(x2, y + 29.0 + j * line_h)
+			dl.size = Vector2(tw, line_h)
+			dl.clip_text = true
+			inner.add_child(dl)
+		if e.size() > 5:
+			var r: Dictionary = e[5] as Dictionary
+			var cb: Button = UIKit.kit_button("Mix", Vector2(100, 40), 18, Game.can_cook(r))
+			cb.position = Vector2(lx + lw - 112.0, y + (rh - 46.0) / 2.0)
+			cb.pressed.connect(func() -> void:
+				if Game.cook(r):
+					show_toast("Made %s!" % str(r["nama"]))
+					_reopen("buku")
+				else:
+					show_toast("Not enough ingredients"))
+			inner.add_child(cb)
+	if ents.is_empty():
+		var el: Label = UIKit.pixel_label("Nothing here yet", 22, UIKit.BROWN)
+		el.position = Vector2(0, top + 60.0)
+		el.size = Vector2(inner.size.x, 30)
+		el.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		inner.add_child(el)
+	if pages > 1:
+		var ay: float = top + (inner.size.y - top - 26.0) / 2.0 - nav_w / 2.0
+		var lb: BaseButton = _nav_button("<", nav_w)
+		lb.position = Vector2(0, ay)
+		lb.pressed.connect(func() -> void:
+			book_page = (book_page - 1 + pages) % pages
+			_reopen("buku"))
+		inner.add_child(lb)
+		var rb: BaseButton = _nav_button(">", nav_w)
+		rb.position = Vector2(inner.size.x - nav_w, ay)
+		rb.pressed.connect(func() -> void:
+			book_page = (book_page + 1) % pages
+			_reopen("buku"))
+		inner.add_child(rb)
+	var pl: Label = UIKit.pixel_label("%d / %d" % [book_page + 1, pages], 15, Color("#7F442C"))
+	pl.position = Vector2(0, inner.size.y - 22.0)
+	pl.size = Vector2(inner.size.x, 20)
+	pl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	inner.add_child(pl)
+
+
+## Jurnal pemain: ringkasan perjalanan.
+func _journal(inner: Control, top: float) -> void:
+	var ripe: int = 0
+	for cv: Variant in Game.crops.values():
+		if Game.crop_ready(cv as Dictionary):
+			ripe += 1
+	var adults: int = 0
+	for av: Variant in Game.animals:
+		if Game.is_adult(av as Dictionary):
+			adults += 1
+	var lines: Array = [
+		["Farmer", "%s (%s)" % [Game.player_name, "Female" if Game.gender == "cewek" else "Male"]],
+		["Mode", "%s  (growing x%d, harvest /%d)" % [Game.mode, Game.mult(), Game.mult()]],
+		["Level", "Lv %d  -  %d / %d EXP" % [Game.level, Game.xp, Game.exp_need(Game.level)]],
+		["Date", "%s %d, Day %d  -  %s" % [Game.season_name(), Game.date_in_season(), Game.day, Game.clock_text()]],
+		["Season", "%d days each (speed %dx)" % [Game.season_days(), Game.season_speed]],
+		["Coins", "%s  /  Crystals %s" % [fmt(Game.coins), fmt(Game.crystals)]],
+		["Crops", "%d growing, %d ready to harvest" % [Game.crops.size(), ripe]],
+		["Animals", "%d on the farm, %d adults" % [Game.animals.size(), adults]],
+		["Buildings", "%d placed" % Game.placed.size()],
+	]
+	var rh: float = minf(44.0, (inner.size.y - top - 10.0) / lines.size())
+	var i: int = 0
+	for ln: Variant in lines:
+		var a: Array = ln as Array
+		var k: Label = UIKit.pixel_label(str(a[0]), 20, UIKit.BROWN)
+		k.position = Vector2(60, top + i * rh)
+		k.size = Vector2(200, rh)
+		k.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		inner.add_child(k)
+		var v: Label = UIKit.pixel_label(str(a[1]), 20, Color("#6B4A2E"))
+		v.position = Vector2(270, top + i * rh)
+		v.size = Vector2(inner.size.x - 300.0, rh)
+		v.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		inner.add_child(v)
+		i += 1
+
+
+# ================= Build mode: panel bawah, tab geser =================
+var build_swipe_x: float = -1.0
+
+
+func _build_build_ui() -> void:
+	build_panel = Control.new()
+	build_panel.size = Vector2(1000, 196)
+	build_panel.visible = false
+	root.add_child(build_panel)
+	var fr: Array = UIKit.panel(build_panel.size, true)
+	var bg: NinePatchRect = fr[0] as NinePatchRect
+	build_panel.add_child(bg)
+	# geser ke kiri/kanan di panel = pindah tab
+	bg.gui_input.connect(func(e: InputEvent) -> void:
+		if e is InputEventMouseButton and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+			var mb: InputEventMouseButton = e as InputEventMouseButton
+			if mb.pressed:
+				build_swipe_x = mb.position.x
+			elif build_swipe_x >= 0.0:
+				var dx: float = mb.position.x - build_swipe_x
+				build_swipe_x = -1.0
+				if absf(dx) > 70.0:
+					_build_tab_step(-1 if dx > 0.0 else 1))
+	build_hint = UIKit.pixel_label("Drag items onto your farm - drag placed items to move - tap one to store it", 22, UIKit.CREAM, 6, Color("#2B2730"))
+	build_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	build_hint.visible = false
+	root.add_child(build_hint)
+	build_done = UIKit.pill_button("Done", 150.0)
+	build_done.visible = false
+	build_done.pressed.connect(func() -> void:
+		world.get("farm").call("set_build_mode", false)
+		world.call("save_now", false))
+	root.add_child(build_done)
+	sel_panel = Control.new()
+	sel_panel.size = Vector2(480, 80)
+	sel_panel.visible = false
+	root.add_child(sel_panel)
+
+
+func _build_tab_step(d: int) -> void:
+	var k: int = BUILD_TABS.find(build_tab)
+	build_tab = BUILD_TABS[(k + d + BUILD_TABS.size()) % BUILD_TABS.size()]
+	build_page = 0
+	refresh_build_panel()
+	var area: Control = build_panel.get_node_or_null("Items") as Control
+	if area != null:
+		area.position.x = 60.0 * d
+		area.modulate.a = 0.0
+		var tw: Tween = area.create_tween().set_parallel(true)
+		tw.tween_property(area, "position:x", 0.0, 0.18).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		tw.tween_property(area, "modulate:a", 1.0, 0.15)
+
+
+func refresh_build_panel() -> void:
+	for c: Node in build_panel.get_children():
+		if c.get_index() > 0:
+			c.queue_free()
+	var W: float = build_panel.size.x
+	_tab_row(build_panel, BUILD_TABS, build_tab, Vector2(40, 22), W - 80.0, 34.0, 16, func(t: String) -> void:
+		build_tab = t
+		build_page = 0
+		refresh_build_panel())
+	var area: Control = Control.new()
+	area.name = "Items"
+	area.size = build_panel.size
+	area.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	build_panel.add_child(area)
+	var items: Array = _owned(build_tab)
+	var per: int = 8
+	var pages: int = maxi(1, int(ceil(items.size() / float(per))))
+	build_page = clampi(build_page, 0, pages - 1)
+	var y: float = 66.0
+	var cs: float = 92.0
+	var nav: float = 40.0
+	var x0: float = (W - (cs * per + 8.0 * (per - 1))) / 2.0
+	if items.is_empty():
+		var l: Label = UIKit.pixel_label("Nothing to place here - buy %s at the Shop  (swipe to change tabs)" % build_tab.to_lower(), 20, UIKit.BROWN)
+		l.position = Vector2(0, y + 30)
+		l.size = Vector2(W, 30)
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		area.add_child(l)
+	for i: int in range(per):
+		var k: int = build_page * per + i
+		if k >= items.size():
+			break
+		var id: String = str((items[k] as Array)[0])
+		var n: int = int((items[k] as Array)[1])
+		var b: Button = Button.new()
+		for st: String in ["normal", "hover", "pressed", "hover_pressed"]:
+			b.add_theme_stylebox_override(st, UIKit.slot_style(st.begins_with("pressed") or st == "hover_pressed"))
+		b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+		b.position = Vector2(x0 + i * (cs + 8.0), y)
+		b.size = Vector2(cs, cs + 8.0)
+		var ic: TextureRect = _icon_rect(Game.item_icon(id), Vector2(cs - 24.0, cs - 30.0))
+		ic.position = Vector2(12, 10)
+		b.add_child(ic)
+		var nl: Label = UIKit.pixel_label("x%d" % n, 16, UIKit.CREAM, 4, Color("#43251D"))
+		nl.position = Vector2(0, cs - 20.0)
+		nl.size = Vector2(cs - 10.0, 22)
+		nl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		b.add_child(nl)
+		b.button_down.connect(func() -> void:
+			UIKit.sfx("klik")
+			world.get("farm").call("begin_new", id))
+		area.add_child(b)
+	if pages > 1:
+		var lb: BaseButton = _nav_button("<", nav)
+		lb.position = Vector2(x0 - nav - 10.0, y + (cs - nav) / 2.0)
+		lb.pressed.connect(func() -> void:
+			build_page = (build_page - 1 + pages) % pages
+			refresh_build_panel())
+		area.add_child(lb)
+		var rb: BaseButton = _nav_button(">", nav)
+		rb.position = Vector2(x0 + per * (cs + 8.0) + 2.0, y + (cs - nav) / 2.0)
+		rb.pressed.connect(func() -> void:
+			build_page = (build_page + 1) % pages
+			refresh_build_panel())
+		area.add_child(rb)
+
+
+## Objek terpilih di Build mode: nama + Store (kembali ke tas).
+func show_selected(e: Dictionary) -> void:
+	for c: Node in sel_panel.get_children():
+		c.queue_free()
+	sel_panel.visible = not e.is_empty()
+	if e.is_empty():
+		return
+	var fr: Array = UIKit.panel(sel_panel.size, true)
+	sel_panel.add_child(fr[0] as Control)
+	var l: Label = UIKit.pixel_label(str(Game.item(str(e["id"]))["nama"]), 22, UIKit.BROWN)
+	l.position = Vector2(34, 12)
+	l.size = Vector2(230, 60)
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	l.clip_text = true
+	sel_panel.add_child(l)
+	var st: Button = UIKit.kit_button("Store", Vector2(120, 44), 19)
+	st.position = Vector2(272, 20)
+	st.pressed.connect(func() -> void:
+		world.get("farm").call("store", e)
+		show_selected({})
+		refresh_build_panel())
+	sel_panel.add_child(st)
+	var x: TextureButton = UIKit.kit_icon("ikon_tutup3", 44.0)
+	x.position = Vector2(404, 20)
+	x.pressed.connect(func() -> void: show_selected({}))
+	sel_panel.add_child(x)

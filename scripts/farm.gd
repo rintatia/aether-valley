@@ -412,9 +412,25 @@ func plant(seed_id: String, c: Vector2i) -> bool:
 		return false
 	Game.remove_item(seed_id, 1)
 	Game.add_exp(2)
-	Game.crops[c] = {"id": crop, "days": 0, "dry": 0, "dead": false}
+	Game.crops[c] = {"id": crop, "g": 0.0, "dry": 0, "dead": false}
 	_crop_node(c)
 	UIKit.sfx("gali", 1.5)
+	# pilihan Setting: tabur sekaligus -> semua petak olahan kosong lain ikut ditanami
+	if Game.sow_all:
+		var more: int = 0
+		for cv: Variant in Game.tilled_of(FARM).keys():
+			var c2: Vector2i = cv as Vector2i
+			if Game.count(seed_id) <= 0:
+				break
+			if Game.crops.has(c2):
+				continue
+			Game.remove_item(seed_id, 1)
+			Game.crops[c2] = {"id": crop, "g": 0.0, "dry": 0, "dead": false}
+			_crop_node(c2)
+			more += 1
+		if more > 0:
+			Game.add_exp(mini(more, 20))
+			world.call("show_toast", "Sowed %d plots" % (more + 1))
 	return true
 
 
@@ -443,12 +459,53 @@ func _crop_node(c: Vector2i) -> void:
 		tw.tween_property(sp, "modulate", Color(1.25, 1.25, 1.1), 0.7)
 		tw.tween_property(sp, "modulate", Color.WHITE, 0.7)
 	(world.get("ysort") as Node2D).add_child(holder)
+	holder.set_meta("key", _crop_key(cr))
 	crop_nodes[c] = holder
+
+
+func _crop_key(cr: Dictionary) -> String:
+	return "%d/%s/%s/%d" % [Game.crop_stage(cr), Game.crop_ready(cr), cr.get("dead", false), int(cr.get("dry", 0))]
+
+
+## Tanaman & ternak tumbuh menurut waktu nyata: perbarui gambarnya bila tahapnya berubah.
+var refresh_t: float = 0.0
+
+
+func _refresh_growth() -> void:
+	for cv: Variant in crop_nodes.keys():
+		if not Game.crops.has(cv):
+			continue
+		var n: Node2D = crop_nodes[cv] as Node2D
+		if str(n.get_meta("key", "")) != _crop_key(Game.crops[cv] as Dictionary):
+			_crop_node(cv as Vector2i)
+	for an: Dictionary in animal_nodes:
+		if float(an["wait"]) > 0.0:
+			_animal_look(an, Vector2.ZERO)
 
 
 func harvest(c: Vector2i) -> bool:
 	if not Game.crops.has(c) or not Game.crop_ready(Game.crops[c] as Dictionary):
 		return false
+	# pilihan Setting: panen sekaligus -> semua tanaman yang matang
+	if Game.harvest_all:
+		var got: Dictionary = {}
+		for cv: Variant in Game.crops.keys():
+			if Game.crop_ready(Game.crops[cv] as Dictionary):
+				var r: Dictionary = _harvest_one(cv as Vector2i)
+				got[r["id"]] = int(got.get(r["id"], 0)) + int(r["n"])
+		var parts: PackedStringArray = []
+		for k: Variant in got.keys():
+			parts.append("+%d %s" % [int(got[k]), str(Game.item(str(k))["nama"])])
+		UIKit.sfx("tangkap")
+		world.call("show_toast", "  ".join(parts))
+		return true
+	var r1: Dictionary = _harvest_one(c)
+	UIKit.sfx("tangkap")
+	world.call("show_toast", "+%d %s" % [int(r1["n"]), str(Game.item(str(r1["id"]))["nama"])])
+	return true
+
+
+func _harvest_one(c: Vector2i) -> Dictionary:
 	var cr: Dictionary = Game.crops[c] as Dictionary
 	var hasil: String = str((Game.tanaman[str(cr["id"])] as Dictionary)["hasil"])
 	var n: int = Game.yield_amount(4)
@@ -462,9 +519,7 @@ func harvest(c: Vector2i) -> bool:
 		tw.tween_property(node, "position:y", node.position.y - 20.0, 0.25)
 		tw.tween_property(node, "modulate:a", 0.0, 0.25)
 		tw.chain().tween_callback(node.queue_free)
-	UIKit.sfx("tangkap")
-	world.call("show_toast", "+%d %s" % [n, str(Game.item(hasil)["nama"])])
-	return true
+	return {"id": hasil, "n": n}
 
 
 func _on_new_day() -> void:
@@ -528,7 +583,13 @@ func _animal_look(an: Dictionary, vel: Vector2) -> void:
 
 
 func _process(delta: float) -> void:
-	if not active() or animal_nodes.is_empty():
+	if not active():
+		return
+	refresh_t -= delta
+	if refresh_t <= 0.0:
+		refresh_t = 0.3
+		_refresh_growth()
+	if animal_nodes.is_empty():
 		return
 	var astar: AStarGrid2D = world.get("astar") as AStarGrid2D
 	var night: bool = Game.is_night()
@@ -603,8 +664,7 @@ func collect(an: Dictionary) -> void:
 		elif Game.is_adult(a):
 			world.call("show_toast", "%s is happy! Come back tomorrow" % nm)
 		else:
-			var left: int = Game.adult_days(str(a["jenis"])) - int(a["age"])
-			world.call("show_toast", "Baby %s - grows up in %d day%s" % [nm, left, "" if left == 1 else "s"])
+			world.call("show_toast", "Baby %s - grows up in %s" % [nm, Game.fmt_secs(Game.adult_secs(str(a["jenis"])) - float(a.get("age", 0.0)))])
 		return
 	var pn: int = maxi(1, int(a.get("n", 1)))
 	Game.add_item(pr, pn)
@@ -668,7 +728,7 @@ func tap(wp: Vector2) -> bool:
 		if held == "" or held == "jaring" or held == "pedang":
 			var t: Dictionary = Game.tanaman[str(cr["id"])] as Dictionary
 			var wet: bool = bool((Game.tilled_of(FARM).get(c, {}) as Dictionary).get("wet", false))
-			world.call("show_toast", "%s  %d/%d days%s" % [str(t["nama"]), int(cr["days"]), Game.crop_days(str(cr["id"])), "" if wet else " - needs water"])
+			world.call("show_toast", "%s  ready in %s%s" % [str(t["nama"]), Game.fmt_secs(Game.crop_left(cr)), "" if wet else " - needs water"])
 			return true
 		return false
 	var item: String = Game.held_item()

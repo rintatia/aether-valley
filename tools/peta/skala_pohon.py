@@ -2,7 +2,7 @@
 Tapak batang (penghalang) tetap selebar batang asli. Aman dijalankan ulang (memakai 's0' / 'tapak0')."""
 import json, os
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..') + '/'
-FAKTOR = {**{'FL%02d' % i: 2.55 for i in range(1, 13)}, 'FL13': 2.4, 'FL14': 2.0, 'FL17': 2.4}
+FAKTOR = {**{'FL%02d' % i: 1.6 for i in range(1, 13)}, 'FL13': 1.5, 'FL14': 1.3, 'FL17': 1.5}
 for m in ['hutan', 'ladang', 'danau']:
     p = ROOT + 'data/maps/%s_pohon.json' % m
     d = json.load(open(p))

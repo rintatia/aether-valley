@@ -90,38 +90,9 @@ func _new_game(root: Control) -> void:
 		_mode_page())
 
 
-## Bingkai konfirmasi (gambar 1.5:1): pesan + tombol Yes/Cancel.
-func _confirm_box(root: Control, msg: String, yes_text: String, on_yes: Callable) -> void:
-	var vs: Vector2 = root.get_viewport_rect().size
-	var cover: ColorRect = ColorRect.new()
-	cover.color = Color(0.05, 0.08, 0.05, 0.6)
-	cover.position = Vector2.ZERO
-	cover.size = vs
-	cover.mouse_filter = Control.MOUSE_FILTER_STOP
-	root.add_child(cover)
-	var fr: Array = UIKit.art_panel("panel_konfirmasi", minf(vs.x * 0.5, 600.0), [0.06, 0.14, 0.94, 0.9])
-	var p: TextureRect = fr[0] as TextureRect
-	var inner: Control = fr[1] as Control
-	p.position = ((vs - p.size) / 2.0).round()
-	cover.add_child(p)
-	var bh: float = 150.0 * 246.0 / 597.0
-	var q: Label = UIKit.pixel_label(msg, 24, UIKit.BROWN)
-	q.position = Vector2(10, 0)
-	q.size = Vector2(inner.size.x - 20.0, inner.size.y - bh - 6.0)
-	q.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	q.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	q.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	inner.add_child(q)
-	var yes: TextureButton = UIKit.menu_button(yes_text, 150.0, false)
-	var no: TextureButton = UIKit.menu_button("Cancel", 150.0, false)
-	yes.position = Vector2(inner.size.x / 2.0 - yes.size.x - 16.0, inner.size.y - yes.size.y)
-	no.position = Vector2(inner.size.x / 2.0 + 16.0, yes.position.y)
-	yes.pressed.connect(func() -> void:
-		cover.queue_free()
-		on_yes.call())
-	no.pressed.connect(cover.queue_free)
-	inner.add_child(yes)
-	inner.add_child(no)
+## Kotak konfirmasi (kit baru): pesan + centang / silang.
+func _confirm_box(root: Control, msg: String, _yes_text: String, on_yes: Callable) -> void:
+	UIKit.confirm(root, msg, on_yes)
 
 
 ## Halaman slot (7): ketuk slot berisi untuk memuat, tombol tong sampah untuk menghapus.
@@ -137,7 +108,7 @@ func _slot_page() -> void:
 	var cols: int = 2
 	var gap: Vector2 = Vector2(28.0, 10.0)
 	var sw: float = minf((vs.x - 80.0 - gap.x) / 2.0, 560.0)
-	var sh: float = sw * 390.0 / 2077.0
+	var sh: float = sw * 0.2
 	var rows: int = int(ceil(Game.SLOTS / float(cols)))
 	var top: float = t.position.y + 64.0
 	var x0: float = (vs.x - sw * cols - gap.x) / 2.0
@@ -158,12 +129,19 @@ func _slot_page() -> void:
 func _slot_card(root: Control, sl: int, pos: Vector2, sz: Vector2) -> Control:
 	var info: Dictionary = Game.slot_info(sl)
 	var b: TextureButton = TextureButton.new()
-	b.texture_normal = UIKit.mip_tex("res://assets/ui/papan_slot.png")
 	b.ignore_texture_size = true
-	b.stretch_mode = TextureButton.STRETCH_SCALE
-	b.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	b.position = pos
 	b.size = sz
+	var bg: NinePatchRect = NinePatchRect.new()
+	bg.texture = UIKit.mip_tex("res://assets/ui/tombol_panjang3.png")
+	bg.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	bg.patch_margin_left = 40
+	bg.patch_margin_right = 40
+	bg.patch_margin_top = 30
+	bg.patch_margin_bottom = 30
+	bg.size = sz
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(bg)
 	var fs: int = int(sz.y * 0.24)
 	var l1: Label = UIKit.pixel_label("Slot %d" % sl, fs, UIKit.BROWN)
 	UIKit.place(l1, sz, [0.05, 0.2, 0.8, 0.52])
@@ -183,7 +161,7 @@ func _slot_card(root: Control, sl: int, pos: Vector2, sz: Vector2) -> Control:
 		l2.text = "Day %d  -  %s  -  Saved %02d/%02d/%d %02d:%02d" % [int(info["day"]), str(info["mode"]),
 			int(dt["day"]), int(dt["month"]), int(dt["year"]), int(dt["hour"]), int(dt["minute"])]
 		b.pressed.connect(func() -> void: _loading(func() -> bool: return Game.load_game(sl)))
-		var del: TextureButton = UIKit.round_button("tombol_sampah", sz.y * 0.46)
+		var del: TextureButton = UIKit.kit_icon("ikon_sampah3", sz.y * 0.5)
 		del.position = Vector2(sz.x * 0.955 - del.size.x, (sz.y - del.size.y) / 2.0 + sz.y * 0.05)
 		del.pressed.connect(func() -> void:
 			_confirm_box(root, "Delete Slot %d?\nThis save cannot be recovered." % sl, "Delete", func() -> void:
@@ -482,7 +460,7 @@ func _screenshots() -> void:
 			var sid: String = "bibit_" + str((crops_at[planted] as Array)[0])
 			Game.add_item(sid, 1)
 			if bool(fm.call("plant", sid, cc)):
-				(Game.crops[cc] as Dictionary)["days"] = int((crops_at[planted] as Array)[1])
+				(Game.crops[cc] as Dictionary)["g"] = Game.crop_secs(str((crops_at[planted] as Array)[0])) * minf(1.0, float((crops_at[planted] as Array)[1]) / 5.0)
 				fm.call("_crop_node", cc)
 				planted += 1
 	for an: Array in [["cow", 5], ["cow", 0], ["chicken", 3], ["chicken", 0], ["sheep", 4], ["duck", 3], ["goose", 4]]:
@@ -490,7 +468,7 @@ func _screenshots() -> void:
 		if not _place_near(fm, "ternak_" + str(an[0]), sp + Vector2i(randi_range(4, 12), randi_range(1, 6))):
 			continue
 		var last: Dictionary = Game.animals[Game.animals.size() - 1] as Dictionary
-		last["age"] = int(an[1])
+		last["age"] = float(an[1]) * 50.0
 		if Game.is_adult(last):
 			last["product"] = "egg" if str(an[0]) == "chicken" else ""
 	fm.call("rebuild")
@@ -527,14 +505,26 @@ func _screenshots() -> void:
 	hud.call("open_popup", "toko")
 	await get_tree().create_timer(0.3).timeout
 	await _shot(pre + "30_shop_seeds.png")
+	hud.set("guide_tab", "Items")
 	hud.set("book_tab", "Crops")
 	hud.call("open_popup", "buku")
 	await get_tree().create_timer(0.3).timeout
 	await _shot(pre + "31_buku.png")
-	hud.set("book_tab", "Recipes")
+	hud.set("guide_tab", "Alchemy")
 	hud.call("open_popup", "buku")
 	await get_tree().create_timer(0.3).timeout
 	await _shot(pre + "32_resep.png")
+	hud.set("guide_tab", "Journal")
+	hud.call("open_popup", "buku")
+	await get_tree().create_timer(0.3).timeout
+	await _shot(pre + "32b_jurnal.png")
+	hud.set("shop_mode", "Sell")
+	hud.set("shop_tab", "All")
+	hud.set("shop_sel", "")
+	hud.call("open_popup", "toko")
+	await get_tree().create_timer(0.3).timeout
+	await _shot(pre + "30b_shop_jual.png")
+	hud.set("shop_mode", "Buy")
 	hud.call("close_popup")
 	# interior: My Glass House & My Room (+ tanya tidur)
 	w.call("load_map", "glass_house", "ladang")
@@ -729,16 +719,16 @@ func _selftest() -> void:
 	Game.add_coins(Game.MAX_COINS + 500)
 	Game.add_crystals(Game.MAX_CRYSTALS + 500)
 	hud.call("_refresh_status", true)
-	_check(Game.coins == 9999999 and Game.crystals == 99999, "koin maks 9,999,999, kristal maks 99,999")
-	_check((hud.get("lb_coin") as Label).text == "9999999" and (hud.get("lb_crystal") as Label).text == "99999", "status bar: koin 7 digit, kristal 5 digit")
+	_check(Game.coins == 99999999 and Game.crystals == 999999, "koin maks 99,999,999, kristal maks 999,999")
+	_check((hud.get("lb_coin") as Label).text == "99999999" and (hud.get("lb_crystal") as Label).text == "999999", "status bar: koin 8 digit, kristal 6 digit")
 	Game.coins = 500
 	Game.crystals = 0
 	var coin_c: Array = hud.get("coin_cells") as Array
 	var kc: Array = hud.get("crystal_cells") as Array
-	_check(coin_c.size() == 7 and kc.size() == 5 and (coin_c[6] as Label).text == "9" and (kc[0] as Label).text == "9", "status: koin 7 kotak, kristal 5 kotak (satu digit per kotak)")
+	_check(coin_c.size() == 8 and kc.size() == 6 and (coin_c[7] as Label).text == "9" and (kc[0] as Label).text == "9", "status: koin 8 kotak, kristal 6 kotak (satu digit per kotak)")
 	Game.coins = 1234
 	hud.call("_refresh_status", true)
-	_check((coin_c[2] as Label).text == "" and (coin_c[3] as Label).text == "1" and (coin_c[6] as Label).text == "4", "angka rata kanan di kotak koin")
+	_check((coin_c[3] as Label).text == "" and (coin_c[4] as Label).text == "1" and (coin_c[7] as Label).text == "4", "angka rata kanan di kotak koin")
 	_check(UIKit.font.resource_path.ends_with("GomePixel.otf") and UIKit.font.fallbacks.size() == 1 and UIKit.font.has_char(65), "font Gome Pixel (angka dari font cadangan)")
 	# level & EXP
 	Game.level = 1
@@ -893,29 +883,39 @@ func _selftest() -> void:
 	# --- pengaturan ---
 	var sp0: float = Game.speed_mult()
 	Game.speed_name = "Fast"
-	_check(Game.speed_mult() > sp0, "Walk Speed: Fast lebih cepat")
+	_check(is_equal_approx(Game.speed_mult(), sp0 * 1.5), "Walk Speed: Fast = 1.5x")
+	Game.speed_name = "Super"
+	_check(is_equal_approx(Game.speed_mult(), sp0 * 2.0), "Walk Speed: Super = 2x")
+	Game.speed_name = "Slow"
+	_check(is_equal_approx(Game.speed_mult(), sp0 * 0.5), "Walk Speed: Slow = 0.5x")
 	Game.speed_name = "Normal"
 	Game.set_volume(0.5)
 	_check(absf(AudioServer.get_bus_volume_db(0) - linear_to_db(0.5)) < 0.1, "Volume 50%")
 	Game.set_volume(0.8)
-	Game.theme_name = "Mint"
 	hud.call("open_popup", "setting")
-	_check(bool(hud.get("modal_open")), "Settings dengan tema Mint terbuka")
+	_check(bool(hud.get("modal_open")), "Settings terbuka (bingkai 6:4)")
+	var spn: Control = (hud.get("modal") as Control).get_child(1) as Control
+	_check(absf(spn.size.x / spn.size.y - 1.5) < 0.02, "Settings: bingkai 6:4")
 	hud.call("close_popup")
-	Game.theme_name = "Peach"
 	Game.save_settings()
 	# --- katalog, Shop, Build, tanam, ternak, resep ---
 	Game.new_game()
 	Game.starter_house = true
-	_check(Game.coins == 1000000 and Game.crystals == 10000, "koin awal 1.000.000, kristal 10.000")
-	# mode: kelipatan kesulitan
+	_check(Game.coins == 10000000 and Game.crystals == 100000, "koin awal 10.000.000, kristal 100.000")
+	# mode: kelipatan kesulitan (waktu nyata, Easy = daftar waktu panen)
 	Game.mode = "Easy"
-	_check(Game.crop_days("carrot") == 2 and Game.yield_amount(4) == 4 and Game.adult_days("chicken") == 2, "Easy: Carrot 2 hari, panen 4, ayam dewasa 2 hari")
+	_check(is_equal_approx(Game.crop_secs("carrot"), 60.0) and is_equal_approx(Game.crop_secs("apple"), 90.0) and Game.yield_amount(4) == 4 and is_equal_approx(Game.adult_secs("cow"), 105.0), "Easy: Carrot 1:00, Apple 1:30, Cow dewasa 1:45, panen 4")
+	_check(Game.season_days() == 14, "Easy, musim 2x: 1 musim = 14 hari")
 	Game.mode = "Extreme"
-	_check(Game.crop_days("carrot") == 16 and Game.yield_amount(4) == 1 and Game.adult_days("chicken") == 16, "Extreme (8x): Carrot 16 hari, panen 1, ayam 16 hari")
+	_check(is_equal_approx(Game.crop_secs("carrot"), 480.0) and Game.yield_amount(4) == 1 and is_equal_approx(Game.adult_secs("chicken"), 720.0), "Extreme (8x): Carrot 8:00, ayam 12:00, panen 1")
 	Game.mode = "Hard"
-	_check(Game.crop_days("carrot") == 8, "Hard (4x): Carrot 8 hari")
+	_check(is_equal_approx(Game.crop_secs("tulip"), 300.0), "Hard (4x): Tulip 5:00")
+	Game.season_speed = 4
+	_check(Game.season_days() == 28, "Hard, musim 4x: 1 musim = 28 hari")
+	Game.season_speed = 2
 	Game.mode = "Normal"
+	_check(Game.sell_price("cottage")[1] == "coins" and int(Game.sell_price("cottage")[0]) == int(Game.item("cottage")["harga"]) / 2 and Game.sell_price("windmill")[1] == "crystals", "jual: 50% harga, koin -> koin, kristal -> kristal")
+	_check(not Game.buyable("carrot") and not Game.buyable("milk") and not Game.buyable("kupu") and Game.buyable("bibit_carrot") and Game.buyable("kayu") and Game.buyable("kapak"), "hasil panen/ternak/tangkapan tidak dijual di Shop")
 	_check(Game.ITEMS.size() > 250 and Game.tanaman.size() == 30 and Game.ternak.size() == 5, "katalog: %d barang, 30 tanaman, 5 ternak" % Game.ITEMS.size())
 	var miss: int = 0
 	for k: String in Game.ITEMS.keys():
@@ -952,11 +952,14 @@ func _selftest() -> void:
 	Game.buy("bibit_carrot", 3)
 	_check(fm.plant("bibit_carrot", tcell) and Game.crops.has(tcell) and Game.count("bibit_carrot") == 2, "tabur bibit Carrot")
 	var st0: int = Game.crop_stage(Game.crops[tcell] as Dictionary)
-	var cd: int = Game.crop_days("carrot")
-	for d: int in range(cd):
-		world.use_tool("penyiram", tc)
-		Game.new_day()
-	_check(Game.crop_ready(Game.crops[tcell] as Dictionary) and Game.crop_stage(Game.crops[tcell] as Dictionary) > st0, "Normal: disiram %d hari -> Carrot matang" % cd)
+	Game.raining = false
+	Game.grow(30.0, false)
+	_check(Game.crop_stage(Game.crops[tcell] as Dictionary) == st0 and is_zero_approx(float((Game.crops[tcell] as Dictionary)["g"])), "belum disiram: tidak tumbuh")
+	world.use_tool("penyiram", tc)
+	Game.grow(Game.crop_secs("carrot") * 0.5, false)
+	_check(not Game.crop_ready(Game.crops[tcell] as Dictionary) and Game.crop_stage(Game.crops[tcell] as Dictionary) > st0, "disiram: tumbuh (setengah)")
+	Game.grow(Game.crop_secs("carrot") * 0.5 + 0.1, false)
+	_check(Game.crop_ready(Game.crops[tcell] as Dictionary), "Normal: Carrot matang dalam %s" % Game.fmt_secs(Game.crop_secs("carrot")))
 	var c0: int = Game.count("carrot")
 	_check(fm.harvest(tcell) and Game.count("carrot") > c0 and not Game.crops.has(tcell), "panen Carrot")
 	var dry: Vector2i = tcell + Vector2i(1, 0)
@@ -965,7 +968,7 @@ func _selftest() -> void:
 	fm.plant("bibit_carrot", dry)
 	(Game.tilled_of("ladang")[dry] as Dictionary)["wet"] = false
 	Game.new_day()
-	_check(int((Game.crops[dry] as Dictionary)["days"]) == 0 or Game.raining, "tanpa disiram tidak tumbuh")
+	_check(is_zero_approx(float((Game.crops[dry] as Dictionary)["g"])) or Game.raining, "tanpa disiram tidak tumbuh")
 	Game.raining = false
 	(Game.crops[dry] as Dictionary)["dry"] = 1
 	(Game.tilled_of("ladang")[dry] as Dictionary)["wet"] = false
@@ -984,10 +987,11 @@ func _selftest() -> void:
 	_check(_place_near(fm, "ternak_chicken", farm_c + Vector2i(5, 2)) and Game.animals.size() == 1, "ayam diletakkan di Farm")
 	var ch: Dictionary = Game.animals[0] as Dictionary
 	_check(not Game.is_adult(ch), "anak ayam belum dewasa")
-	for d: int in range(Game.adult_days("chicken")):
-		ch["fed"] = true
-		Game.new_day()
-	_check(Game.is_adult(ch) and str(ch["product"]) != "", "diberi makan %d hari: ayam dewasa & bertelur (%s)" % [Game.adult_days("chicken"), str(ch["product"])])
+	Game.grow(Game.adult_secs("chicken"), false)
+	_check(not Game.is_adult(ch), "belum diberi makan: tidak tumbuh")
+	ch["fed"] = true
+	Game.grow(Game.adult_secs("chicken") + 0.1, false)
+	_check(Game.is_adult(ch) and str(ch["product"]) != "", "diberi makan: ayam dewasa dalam %s & bertelur (%s)" % [Game.fmt_secs(Game.adult_secs("chicken")), str(ch["product"])])
 	var pid: String = str(ch["product"])
 	var pc0: int = Game.count(pid)
 	var xp0: int = Game.xp + Game.level * 100000
@@ -1014,7 +1018,7 @@ func _selftest() -> void:
 	Game.add_item("bibit_carrot", 1)
 	fm.plant("bibit_carrot", tcell)
 	var dn: int = Game.day
-	_check(Game.advance_offline(Game.DAY_SECONDS * 3.0 + 10.0) == 3 and Game.day == dn + 3 and int((Game.crops[tcell] as Dictionary)["days"]) == 3 and not bool((Game.crops[tcell] as Dictionary)["dead"]), "offline 3 hari: tanaman tetap tumbuh, tidak mati")
+	_check(Game.advance_offline(Game.DAY_SECONDS * 3.0 + 10.0) == 3 and Game.day == dn + 3 and Game.crop_ready(Game.crops[tcell] as Dictionary) and not bool((Game.crops[tcell] as Dictionary)["dead"]), "offline 3 hari: tanaman tetap tumbuh, tidak mati")
 	# tidur & pingsan
 	Game.minute = 23.0 * 60.0
 	var d0: int = Game.day
@@ -1056,7 +1060,7 @@ func _selftest() -> void:
 	Game.add_item("silo", 1)
 	Game.placed = [{"id": "cottage", "cell": Vector2i(70, 50)}]
 	Game.tilled_of("ladang")[Vector2i(60, 60)] = {"wet": true}
-	Game.crops[Vector2i(60, 60)] = {"id": "tomato", "days": 3}
+	Game.crops[Vector2i(60, 60)] = {"id": "tomato", "g": 33.0}
 	Game.animals = [{"jenis": "cow", "age": 5, "pos": Vector2(2000, 1800), "product": "milk"}]
 	_check(Game.save_game("ladang", Vector2(1900, 1700)) and Game.has_save(), "simpan ke perangkat")
 	Game.new_game()
@@ -1066,7 +1070,7 @@ func _selftest() -> void:
 	_check(Game.mode == "Hard" and Game.level == 4 and Game.xp == 77, "mode, level & EXP tersimpan")
 	_check(Game.coins == 123456 and Game.day == 9 and Game.count("silo") == 1, "koin, hari, tas kembali")
 	_check(Game.placed.size() == 1 and (Game.placed[0] as Dictionary)["cell"] == Vector2i(70, 50), "bangunan Farm kembali di tempatnya")
-	_check(Game.crops.has(Vector2i(60, 60)) and int((Game.crops[Vector2i(60, 60)] as Dictionary)["days"]) == 3, "tanaman kembali (hari tumbuh)")
+	_check(Game.crops.has(Vector2i(60, 60)) and is_equal_approx(float((Game.crops[Vector2i(60, 60)] as Dictionary)["g"]), 33.0), "tanaman kembali (waktu tumbuh)")
 	_check(bool((Game.tilled_of("ladang")[Vector2i(60, 60)] as Dictionary)["wet"]), "tanah olahan & basah kembali")
 	_check(Game.animals.size() == 1 and str((Game.animals[0] as Dictionary)["product"]) == "milk", "ternak kembali")
 	_check(Game.resume_map == "ladang" and Game.resume_pos == Vector2(1900, 1700), "peta & posisi pemain kembali")

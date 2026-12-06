@@ -102,14 +102,86 @@ func frame(name: String, h: float, w_max: float = 99999.0) -> Array:
 	var ratio: float = tex.get_size().x / tex.get_size().y
 	if h * ratio > w_max:
 		h = w_max / ratio
-	var p: TextureRect = image("res://assets/ui/%s.png" % name, h * ratio, h)
+	return panel(Vector2(h * ratio, h))
+
+
+## Panel kertas (desain baru) ukuran bebas: 9-slice, pita di pojok tetap utuh. Hasil: [panel, area isi].
+const PANEL_MARGIN: Vector4 = Vector4(58, 50, 58, 40)   # kiri, atas, kanan, bawah (piksel gambar)
+
+
+func panel(sz: Vector2, small: bool = false) -> Array:
+	var p: NinePatchRect = NinePatchRect.new()
+	p.texture = mip_tex("res://assets/ui/%s.png" % ("panel_kecil3" if small else "panel_besar3"))
+	p.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	var m: Vector4 = PANEL_MARGIN
+	p.patch_margin_left = int(m.x)
+	p.patch_margin_top = int(m.y)
+	p.patch_margin_right = int(m.z)
+	p.patch_margin_bottom = int(m.w)
+	p.size = sz
 	p.mouse_filter = Control.MOUSE_FILTER_STOP
-	p.material = theme_material()
 	var inner: Control = Control.new()
 	inner.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	place(inner, p.size, (layout["bingkai"] as Dictionary)[name] as Array)
+	inner.position = Vector2(m.x * 0.75, m.y * 0.55)
+	inner.size = sz - Vector2(m.x * 0.75 + m.z * 0.75, m.y * 0.55 + m.w * 0.8)
 	p.add_child(inner)
 	return [p, inner]
+
+
+## Gaya tombol kertas (9-slice) untuk tab / pilihan / tombol kecil. selected = berwarna emas.
+func kit_style(selected: bool, pressed: bool = false) -> StyleBoxTexture:
+	var sb: StyleBoxTexture = StyleBoxTexture.new()
+	sb.texture = mip_tex("res://assets/ui/tombol_pendek3.png")
+	sb.texture_margin_left = 22
+	sb.texture_margin_right = 22
+	sb.texture_margin_top = 18
+	sb.texture_margin_bottom = 18
+	sb.content_margin_left = 8
+	sb.content_margin_right = 8
+	var c: Color = Color(1.0, 0.86, 0.45) if selected else Color.WHITE
+	sb.modulate_color = c.darkened(0.12) if pressed else c
+	return sb
+
+
+func kit_button(text: String, sz: Vector2, fs: int = 18, selected: bool = false) -> Button:
+	var b: Button = Button.new()
+	b.text = text
+	b.add_theme_font_override("font", font)
+	b.add_theme_font_size_override("font_size", fs)
+	for c: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color"]:
+		b.add_theme_color_override(c, BROWN)
+	b.add_theme_stylebox_override("normal", kit_style(selected))
+	b.add_theme_stylebox_override("hover", kit_style(selected))
+	b.add_theme_stylebox_override("pressed", kit_style(selected, true))
+	b.add_theme_stylebox_override("hover_pressed", kit_style(selected, true))
+	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	b.size = sz
+	b.custom_minimum_size = sz
+	b.clip_text = true
+	b.button_down.connect(func() -> void: sfx("klik"))
+	return b
+
+
+## Kotak barang (dari shortcut bar baru), 9-slice.
+func slot_style(selected: bool = false) -> StyleBoxTexture:
+	var sb: StyleBoxTexture = StyleBoxTexture.new()
+	sb.texture = mip_tex("res://assets/ui/kotak3.png")
+	sb.texture_margin_left = 16
+	sb.texture_margin_right = 16
+	sb.texture_margin_top = 16
+	sb.texture_margin_bottom = 16
+	if selected:
+		sb.modulate_color = Color(1.0, 0.88, 0.5)
+	return sb
+
+
+## Tombol ikon kit baru (panah kiri/kanan, X, tong sampah, centang) ukuran kotak d.
+func kit_icon(name: String, d: float) -> TextureButton:
+	var b: TextureButton = icon_button_hq("res://assets/ui/%s.png" % name, d)
+	b.custom_minimum_size = Vector2(d, d)
+	b.size = Vector2(d, d)
+	b.pivot_offset = b.size / 2.0
+	return b
 
 
 ## Judul bingkai, rata tengah di atas area isi.
@@ -124,8 +196,11 @@ func frame_title(inner: Control, text: String, fs: int = 32) -> Label:
 
 ## Tombol tutup (X) pixel art di pojok kanan atas area isi bingkai (agak ke dalam, tidak menutupi hiasan bingkai).
 func close_button(panel: Control, inner: Control, d: float = 46.0) -> TextureButton:
-	var b: TextureButton = round_button("tombol_x", d)
-	b.position = Vector2(inner.position.x + inner.size.x - d - corner_inset(panel), inner.position.y + 10.0)
+	var b: TextureButton = icon_button_hq("res://assets/ui/ikon_tutup3.png", d)
+	b.custom_minimum_size = Vector2(d, d)
+	b.size = Vector2(d, d)
+	b.pivot_offset = b.size / 2.0
+	b.position = Vector2(inner.position.x + inner.size.x - d - 4.0, inner.position.y + 2.0)
 	panel.add_child(b)
 	return b
 
@@ -197,7 +272,7 @@ func menu_bg(vs: Vector2) -> TextureRect:
 ## Tombol menu (desain kristal): panjang untuk menu, pendek untuk Confirm/Back.
 func menu_button(text: String, w: float, long: bool = true, fs: int = 0) -> TextureButton:
 	var b: TextureButton = TextureButton.new()
-	b.texture_normal = mip_tex("res://assets/ui/%s.png" % ("tombol_panjang" if long else "tombol_pendek"))
+	b.texture_normal = mip_tex("res://assets/ui/%s.png" % ("tombol_panjang3" if long else "tombol_pendek3"))
 	b.ignore_texture_size = true
 	b.stretch_mode = TextureButton.STRETCH_SCALE
 	b.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
@@ -207,7 +282,6 @@ func menu_button(text: String, w: float, long: bool = true, fs: int = 0) -> Text
 	b.pivot_offset = b.size / 2.0
 	var l: Label = pixel_label(text, fs if fs > 0 else int(b.size.y * 0.36), BROWN)
 	l.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	l.offset_top = b.size.y * 0.12   # hiasan kristal di atas: teks sedikit turun ke tengah papan
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	b.add_child(l)
@@ -270,14 +344,7 @@ func icon_button_hq(path: String, w: float) -> TextureButton:
 
 ## Tombol pil oranye dengan teks pixel.
 func pill_button(text: String, w: float = 240.0) -> TextureButton:
-	var b: TextureButton = icon_button("res://assets/ui/tombol_kosong.png", w)
-	var l: Label = pixel_label(text, int(b.size.y * 0.42), BROWN)
-	l.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	l.offset_top = -3
-	b.add_child(l)
-	return b
+	return menu_button(text, w, false)
 
 
 func pixel_label(text: String, size: int, color: Color = BROWN, outline: int = 0, outline_color: Color = Color(0, 0, 0, 0)) -> Label:
@@ -444,3 +511,45 @@ func art_panel(name: String, w: float, inner: Array) -> Array:
 	place(c, p.size, inner)
 	p.add_child(c)
 	return [p, c]
+
+
+## Kotak konfirmasi (kit baru): pesan + tombol centang / silang. Hasil: lapisan penutup (hapus = tutup).
+func confirm(parent: Control, msg: String, on_yes: Callable, on_no: Callable = Callable()) -> ColorRect:
+	var vs: Vector2 = parent.get_viewport_rect().size
+	var cover: ColorRect = ColorRect.new()
+	cover.color = Color(0.05, 0.05, 0.08, 0.5)
+	cover.position = Vector2.ZERO
+	cover.size = vs
+	cover.mouse_filter = Control.MOUSE_FILTER_STOP
+	parent.add_child(cover)
+	var w: float = minf(vs.x * 0.5, 560.0)
+	var fr: Array = panel(Vector2(w, w * 228.0 / 412.0), true)
+	var p: NinePatchRect = fr[0] as NinePatchRect
+	var inner: Control = fr[1] as Control
+	p.position = ((vs - p.size) / 2.0).round()
+	cover.add_child(p)
+	var bh: float = minf(64.0, inner.size.y * 0.34)
+	var bw: float = bh * 126.0 / 88.0
+	var q: Label = pixel_label(msg, 24, BROWN)
+	q.position = Vector2(16, 0)
+	q.size = Vector2(inner.size.x - 32.0, inner.size.y - bh - 6.0)
+	q.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	q.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	q.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	inner.add_child(q)
+	var yes: TextureButton = icon_button_hq("res://assets/ui/tombol_ya3.png", bw)
+	var no: TextureButton = icon_button_hq("res://assets/ui/tombol_tidak3.png", bw)
+	yes.position = Vector2(inner.size.x / 2.0 - bw - 18.0, inner.size.y - bh)
+	no.position = Vector2(inner.size.x / 2.0 + 18.0, inner.size.y - bh)
+	yes.name = "Yes"
+	no.name = "No"
+	yes.pressed.connect(func() -> void:
+		cover.queue_free()
+		on_yes.call())
+	no.pressed.connect(func() -> void:
+		cover.queue_free()
+		if on_no.is_valid():
+			on_no.call())
+	inner.add_child(yes)
+	inner.add_child(no)
+	return cover

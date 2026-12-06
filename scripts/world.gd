@@ -52,6 +52,7 @@ const ROCK_CODES: Array[String] = ["FL42", "FL43", "FL44"]           # sel -> da
 var kayu: int = 0
 var lbl_kayu: Label
 var pinch_zoom0: float = 2.0
+var zoom_target: float = 2.0
 var pinching: bool = false
 var snap_tw: Tween
 
@@ -761,7 +762,23 @@ func _fit_zoom() -> void:
 	zoom_min = maxf(ZOOM_OUT, maxf(vs.x / float(mw * T), vs.y / float(mh * T)))
 
 
+## Zoom langsung (target ikut). Pinch & roda mouse memakai zoom_target + penghalusan di _smooth_zoom.
 func _set_zoom(z: float) -> void:
+	zoom_target = clampf(z, zoom_min, ZOOM_MAX)
+	_zoom_raw(zoom_target)
+
+
+func _smooth_zoom(delta: float) -> void:
+	if snap_tw != null and snap_tw.is_running():
+		return
+	var a: float = log(zoom_now)
+	var b: float = log(clampf(zoom_target, zoom_min, ZOOM_MAX))
+	if absf(a - b) < 0.0005:
+		return
+	_zoom_raw(exp(lerpf(a, b, 1.0 - exp(-12.0 * delta))))
+
+
+func _zoom_raw(z: float) -> void:
 	zoom_now = clampf(z, zoom_min, ZOOM_MAX)
 	cam.zoom = Vector2(zoom_now, zoom_now)
 	# kamera jauh (< x1): beberapa piksel peta jadi satu piksel layar -> pakai mipmap agar tidak berkedip
@@ -780,7 +797,8 @@ func _tween_zoom(target: float) -> void:
 	if snap_tw != null:
 		snap_tw.kill()
 	snap_tw = create_tween()
-	snap_tw.tween_method(_set_zoom, cam.zoom.x, clampf(target, zoom_min, ZOOM_MAX), 0.15)
+	zoom_target = clampf(target, zoom_min, ZOOM_MAX)
+	snap_tw.tween_method(_zoom_raw, cam.zoom.x, zoom_target, 0.25).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
 
 func _levels() -> Array[float]:
@@ -790,15 +808,9 @@ func _levels() -> Array[float]:
 	return out
 
 
-## Jari dilepas: menempel ke tingkat zoom terdekat (Zoom Out / Normal / Zoom In).
+## Jari dilepas: zoom tetap di posisi terakhir (bebas antara Zoom Out dan Zoom In, tanpa melompat).
 func _pinch_end() -> void:
 	pinching = false
-	var lv: Array[float] = _levels()
-	var best: int = 0
-	for i: int in range(lv.size()):
-		if absf(log(lv[i]) - log(cam.zoom.x)) < absf(log(lv[best]) - log(cam.zoom.x)):
-			best = i
-	_tween_zoom(lv[best])
 
 
 ## Tombol zoom HUD: berputar Normal -> Zoom In -> Zoom Out -> Normal. Hasil: nama tingkat.
@@ -837,7 +849,7 @@ func _unhandled_input(e: InputEvent) -> void:
 			if touches.size() == 2:
 				var v: Array = touches.values()
 				pinch_ref = maxf((v[0] as Vector2).distance_to(v[1] as Vector2), 1.0)
-				pinch_zoom0 = cam.zoom.x
+				pinch_zoom0 = zoom_target
 				pinching = true
 				multi = true
 				if snap_tw != null:
@@ -852,7 +864,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		if touches.size() >= 2 and pinching:
 			# zoom halus mengikuti jari (seperti Stardew Valley)
 			var v2: Array = touches.values()
-			_set_zoom(pinch_zoom0 * (v2[0] as Vector2).distance_to(v2[1] as Vector2) / pinch_ref)
+			zoom_target = clampf(pinch_zoom0 * (v2[0] as Vector2).distance_to(v2[1] as Vector2) / pinch_ref, zoom_min, ZOOM_MAX)
 	elif e is InputEventMouseButton and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
 		var mb: InputEventMouseButton = e as InputEventMouseButton
 		var now: float = Time.get_ticks_msec() / 1000.0
@@ -866,7 +878,7 @@ func _unhandled_input(e: InputEvent) -> void:
 				tap_world(get_canvas_transform().affine_inverse() * mb.position)
 			pressing = false
 	elif e is InputEventMouseButton and (e as InputEventMouseButton).pressed and ((e as InputEventMouseButton).button_index == MOUSE_BUTTON_WHEEL_UP or (e as InputEventMouseButton).button_index == MOUSE_BUTTON_WHEEL_DOWN):
-		_set_zoom(zoom_now * (1.1 if (e as InputEventMouseButton).button_index == MOUSE_BUTTON_WHEEL_UP else 1.0 / 1.1))
+		zoom_target = clampf(zoom_target * (1.15 if (e as InputEventMouseButton).button_index == MOUSE_BUTTON_WHEEL_UP else 1.0 / 1.15), zoom_min, ZOOM_MAX)
 	elif e is InputEventKey and (e as InputEventKey).pressed and not (e as InputEventKey).echo:
 		var k: Key = (e as InputEventKey).keycode
 		if k == KEY_EQUAL or k == KEY_KP_ADD:
@@ -971,6 +983,7 @@ func _process(delta: float) -> void:
 		autosave_t = 0.0
 		save_now(false)
 	_anim_marker(delta)
+	_smooth_zoom(delta)
 	_fade_tall(delta)
 	if bool(hud.get("modal_open")):
 		return
@@ -1119,9 +1132,16 @@ func use_tool(tool: String, wp: Vector2) -> void:
 			UIKit.sfx("air")
 			_splash(_center(c))
 			if td.has(c):
-				if not bool((td[c] as Dictionary)["wet"]):
-					Game.add_exp(1)
-				(td[c] as Dictionary)["wet"] = true
+				var cells: Array = td.keys() if Game.water_all else [c]
+				var n: int = 0
+				for cv: Variant in cells:
+					var tc: Dictionary = td[cv] as Dictionary
+					if not bool(tc["wet"]):
+						n += 1
+					tc["wet"] = true
+				Game.add_exp(mini(n, 20))
+				if Game.water_all and n > 1:
+					show_toast("Watered %d plots" % n)
 				soil.queue_redraw()
 			else:
 				show_toast("Water the tilled soil")
