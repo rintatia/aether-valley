@@ -43,6 +43,9 @@ var tree_faktor: Dictionary = {}
 var chop_kinds: Array[String] = []   # jenis pohon tebang di peta ini (untuk tumbuh acak)
 var chop_spots: Array[Vector2i] = []
 var chop_atlas: Texture2D
+var flora_season: String = ""
+var flora_nodes: Array = []      # [holder, kode, skala, cermin] untuk ganti flora saat musim berganti
+var flora_map: String = ""
 var chop_regions: Dictionary = {}
 var cut_tex: Dictionary = {}   # jenis -> {stump, top, cut}
 var sway_items: Array[Dictionary] = []   # tanaman yang bergoyang saat diterobos
@@ -280,11 +283,18 @@ func _load_chunks(dir: String) -> void:
 ## (gambar asli besar diperkecil -> tetap tajam, tidak pecah). Urutan-Y: karakter bisa di depan/belakang.
 func _place_trees(id: String) -> void:
 	var d: Dictionary = Art.load_json("res://data/maps/%s.json" % id)
-	var src: Texture2D = load("res://assets/" + str(d["atlas"])) as Texture2D
+	# v8: musim panas memakai flora gelap bercahaya (atlas & region panas); tunggul/kayu/batu tetap
+	var summer: bool = Game.season_name() == "Summer" and d.has("atlas_panas")
+	flora_season = Game.season_name()
+	flora_map = id
+	flora_nodes.clear()
+	var src: Texture2D = load("res://assets/" + str(d["atlas_panas"] if summer else d["atlas"])) as Texture2D
 	var img: Image = src.get_image()
 	img.generate_mipmaps()
 	var atlas: ImageTexture = ImageTexture.create_from_image(img)
-	var regions: Dictionary = d["region"] as Dictionary
+	var regions: Dictionary = (d["region"] as Dictionary).duplicate()
+	if summer:
+		regions.merge(d["region_panas"] as Dictionary, true)
 	var blocks: Dictionary = d.get("menghalangi", {}) as Dictionary
 	var tapak: Dictionary = d.get("tapak", {}) as Dictionary
 	tree_faktor = d.get("faktor_skala", {}) as Dictionary
@@ -292,6 +302,7 @@ func _place_trees(id: String) -> void:
 		var t: Dictionary = tv as Dictionary
 		var holder: Node2D = _sprite_from(atlas, regions, t)
 		var code: String = str(t["obj"])
+		flora_nodes.append([holder, code, float(t["skala"]), bool(t["cermin"])])
 		if tree_faktor.has(code):
 			add_tall(holder, float((regions[code] as Array)[2]) * float(t["skala"]), float((regions[code] as Array)[3]) * float(t["skala"]))
 		if bool(t.get("goyang", false)):
@@ -452,6 +463,32 @@ func _find_chop_spots() -> void:
 						ok = false
 			if ok:
 				chop_spots.append(Vector2i(x, y))
+
+
+## Musim berganti saat berada di peta: flora diganti di tempat (posisi, tapak & penghalang tetap).
+func _check_flora_season() -> void:
+	if flora_map == "" or Game.season_name() == flora_season:
+		return
+	var d: Dictionary = Art.load_json("res://data/maps/%s.json" % flora_map)
+	var summer: bool = Game.season_name() == "Summer" and d.has("atlas_panas")
+	var was_summer: bool = flora_season == "Summer"
+	flora_season = Game.season_name()
+	if summer == was_summer:
+		return
+	var src: Texture2D = load("res://assets/" + str(d["atlas_panas"] if summer else d["atlas"])) as Texture2D
+	var img: Image = src.get_image()
+	img.generate_mipmaps()
+	var atlas: ImageTexture = ImageTexture.create_from_image(img)
+	var regions: Dictionary = (d["region"] as Dictionary).duplicate()
+	if summer:
+		regions.merge(d["region_panas"] as Dictionary, true)
+	for e: Variant in flora_nodes:
+		var a: Array = e as Array
+		if is_instance_valid(a[0]):
+			_set_tree_sprite(a[0] as Node2D, atlas, regions, str(a[1]), float(a[2]), bool(a[3]))
+	chop_atlas = atlas
+	chop_regions = regions
+	_build_cut_textures(img, regions)
 
 
 func _sprite_from(atlas: Texture2D, regions: Dictionary, t: Dictionary) -> Node2D:
@@ -998,6 +1035,7 @@ func _process(delta: float) -> void:
 	_anim_marker(delta)
 	_smooth_zoom(delta)
 	_fade_tall(delta)
+	_check_flora_season()
 	if bool(hud.get("modal_open")):
 		return
 	Game.tick(delta)

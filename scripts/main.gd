@@ -615,6 +615,8 @@ func _selftest() -> void:
 	add_child(world)
 	await get_tree().process_frame
 	_check(world.mw == 155 and world.mh == 116, "peta ladang 155x116 (15x lebih luas)")
+	var fd: Dictionary = Art.load_json("res://data/maps/ladang_pohon.json")
+	_check(fd.has("atlas_panas") and (fd["region_panas"] as Dictionary).size() >= 30 and ResourceLoader.exists("res://assets/" + str(fd["atlas_panas"])), "flora musim panas: atlas & %d sprite" % (fd.get("region_panas", {}) as Dictionary).size())
 	_check(Game.starter_house and Game.placed.size() == 1 and str((Game.placed[0] as Dictionary)["id"]) == "cottage", "permainan baru: rumah awal (Cottage) sudah berdiri")
 	_check(world.player.position.distance_to(world.farm.door_pos(Game.placed[0] as Dictionary)) < 40.0, "pemain mulai di depan pintu rumah (lokasi acak)")
 	_check(world.farm.door_target(Game.placed[0] as Dictionary) == "my_room" and world.farm.door_target({"id": "greenhouse"}) == "glass_house" and world.farm.door_target({"id": "windmill"}) == "", "Houses -> My Room, Greenhouse -> My Glass House")
