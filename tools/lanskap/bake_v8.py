@@ -275,7 +275,8 @@ VFLIP = {'tanah_bara', 'hutan_cahaya'}
 TILES, FULL = {}, {}
 VFLIP |= {'tanah_ungu', 'batu_gelap', 'batu_es', 'batu_lava', 'tanah_rumput', 'tanah_coklat', 'batu_biru'}
 for kind in dict.fromkeys(k for k, _ in STACK):
-    a = np.array(Image.open(f'sumber_v8/{kind}.png').convert('RGBA'))
+    src_ = 'air_b' if (kind == 'air' and MID == 'hutan') else kind   # kolam hutan: tepi batu gelap; danau: tepi tanah
+    a = np.array(Image.open(f'sumber_v8/{src_}.png').convert('RGBA'))
     if a.shape[0] // 4 > T: k_ = a.shape[0] // 4 // T; a = a[::k_, ::k_]
     var = {}
     for rr in range(4):
