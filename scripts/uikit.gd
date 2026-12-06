@@ -361,6 +361,21 @@ func pixel_label(text: String, size: int, color: Color = BROWN, outline: int = 0
 	return l
 
 
+## Teks tepat di tengah kotaknya (vertikal): kalau tinggi baris font melebihi kotak, label diperbesar
+## sama rata ke atas & bawah (bukan hanya ke bawah), lalu digeser sesuai metrik font agar huruf/angka pas di tengah.
+func center_v(l: Label, box_pos: Vector2, box_size: Vector2) -> void:
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var fs: int = l.get_theme_font_size("font_size")
+	var f: Font = l.get_theme_font("font")
+	var lh: float = f.get_ascent(fs) + f.get_descent(fs)
+	var h: float = maxf(box_size.y, lh + 2.0)
+	# pusat visual huruf kapital/angka (tinggi 0.66 em) vs pusat baris
+	var shift: float = (f.get_ascent(fs) - f.get_descent(fs) - 0.661 * fs) / 2.0
+	l.size = Vector2(box_size.x, h)
+	l.position = Vector2(box_pos.x, box_pos.y + (box_size.y - h) / 2.0 - shift)
+
+
 ## Kotak relatif (pecahan 0..1 dari ukuran induk) -> posisi & ukuran
 func place(c: Control, parent_size: Vector2, r: Array) -> void:
 	c.position = Vector2(float(r[0]) * parent_size.x, float(r[1]) * parent_size.y)

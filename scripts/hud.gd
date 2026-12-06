@@ -193,9 +193,11 @@ func _build_status() -> void:
 func _field_label(r: Array, sz: Vector2, fs: int, align: HorizontalAlignment) -> Label:
 	var l: Label = UIKit.pixel_label("", fs, UIKit.BROWN)
 	UIKit.place(l, sz, r)
-	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	l.set_meta("box", [l.position, l.size])
+	l.add_theme_font_size_override("font_size", int(l.size.y * 0.72))
+	UIKit.center_v(l, l.position, l.size)
 	l.horizontal_alignment = align
-	l.add_theme_font_size_override("font_size", int(l.size.y * 0.78))
+	l.clip_text = false
 	status.add_child(l)
 	return l
 
@@ -221,8 +223,12 @@ func _refresh_status(force: bool = false) -> void:
 	lb_date.text = Game.date_text()
 	lb_clock.text = Game.clock_text()
 	for fl: Label in [lb_date, lb_clock]:
-		fl.add_theme_font_size_override("font_size", int(fl.size.y * 0.78))
+		var bx: Array = fl.get_meta("box") as Array
+		fl.size = bx[1] as Vector2
+		fl.position = bx[0] as Vector2
+		fl.add_theme_font_size_override("font_size", int((bx[1] as Vector2).y * 0.72))
 		UIKit.fit(fl, 9)
+		UIKit.center_v(fl, bx[0] as Vector2, bx[1] as Vector2)
 	var c: int = clampi(Game.coins, 0, Game.MAX_COINS)
 	var k: int = clampi(Game.crystals, 0, Game.MAX_CRYSTALS)
 	lb_coin.text = str(c)
