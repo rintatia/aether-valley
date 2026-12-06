@@ -92,16 +92,18 @@ jobs:
           cp -r build/shots "$RUNNER_TEMP/shots" 2>/dev/null || true
           cp build/shots.log "$RUNNER_TEMP/shots.log" 2>/dev/null || true
           { cat build/selftest.log; echo ---EXPORT---; cat build/export.log; } > "$RUNNER_TEMP/selftest.log" 2>&1 || true
+          # repo log terpisah di folder sementara: folder kerja (build/, APK) tidak tersentuh
+          HDR=$(git config --get http.https://github.com/.extraheader || true)
+          URL=$(git remote get-url origin)
+          LG="$RUNNER_TEMP/logrepo"; rm -rf "$LG"; mkdir -p "$LG"; cd "$LG"
+          git init -q; git checkout -q -b ci-logs-v8
           git config user.name ci; git config user.email ci@example.com
-          git checkout --orphan ci-logs-v8
-          git rm -rf . >/dev/null 2>&1 || true
-          git clean -fdxq   # buang build/ (APK >100MB) & berkas impor dari cabang log
           cp "$RUNNER_TEMP/selftest.log" selftest.log
           cp -r "$RUNNER_TEMP/shots" shots 2>/dev/null || true
           cp "$RUNNER_TEMP/shots.log" shots.log 2>/dev/null || true
           git add -A
           git commit -qm "selftest log run $GITHUB_RUN_NUMBER"
-          git push -f origin ci-logs-v8
+          git -c http.https://github.com/.extraheader="$HDR" push -f "$URL" ci-logs-v8
       - name: Publish APK as GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
