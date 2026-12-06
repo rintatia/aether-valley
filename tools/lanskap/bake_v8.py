@@ -573,27 +573,24 @@ if SKF is not None and os.path.exists('sumber_v8/g47/peta47.json'):
         S_ = sheet47(n); full = S_['11111111'][..., :3].reshape(-1, 3).astype(float)
         mu = full.mean(0); l0 = full @ [.3, .59, .11]; lo, hi = np.percentile(l0, [1, 99])
         srcs = list(S_.values())
-        if os.path.exists(f'sumber_v8/g47/{n}_asli.png'):
+        if os.path.exists(f'sumber_v8/g47/{n}_kanvas.png'):   # lembar utuh tanpa sekat: seni bersambung -> banyak jendela 32px alami
+            srcs = [np.array(Image.open(f'sumber_v8/g47/{n}_kanvas.png').convert('RGBA'))]
+        elif os.path.exists(f'sumber_v8/g47/{n}_asli.png'):
             o = np.array(Image.open(f'sumber_v8/g47/{n}_asli.png').convert('RGBA'))
             srcs.append(o[6:80, 38:122])
         q = []
         for t in srcs:
-            for y in range(0, t.shape[0] - 15, 4):
-                for x in range(0, t.shape[1] - 15, 4):
-                    s_ = t[y:y + 16, x:x + 16]
+            for y in range(0, t.shape[0] - 31, 2):
+                for x in range(0, t.shape[1] - 31, 2):
+                    s_ = t[y:y + 32, x:x + 32]
                     if (s_[..., 3] < 255).any(): continue
                     px = s_[..., :3].reshape(-1, 3).astype(float); l = px @ [.3, .59, .11]
-                    if np.abs(px.mean(0) - mu).max() > 14 or ((l < lo - 8) | (l > hi + 8)).mean() > 0.01: continue
+                    if np.abs(px.mean(0) - mu).max() > (5 if n in ('rawa47', 'air47') else 10) or ((l < lo - 8) | (l > hi + 8)).mean() > 0.01: continue
                     q.append(s_)
         QP[n] = q; print('isi', n, len(q)); return q
     def fill_tile(n, rr):
-        q = qpool(n); out = np.empty((32, 32, 4), np.uint8)
-        for qy in (0, 16):
-            for qx in (0, 16):
-                t = q[int(rr.integers(len(q)))]
-                if rr.random() < 0.5: t = t[:, ::-1]
-                out[qy:qy + 16, qx:qx + 16] = t
-        return out
+        q = qpool(n); t = q[int(rr.integers(len(q)))]      # jendela 32x32 utuh (struktur tekstur tetap utuh)
+        return t[:, ::-1].copy() if rr.random() < 0.5 else t.copy()
     def blob(n, M, flip_full=True):
         S_ = sheet47(n); rr = np.random.default_rng(SEED + hash(n) % 1000)
         R_, C_ = M.shape; Mp = np.pad(M, 1)
@@ -604,7 +601,7 @@ if SKF is not None and os.path.exists('sumber_v8/g47/peta47.json'):
                                                      S2 and E_ and nb(1, 1), S2 and W_ and nb(1, -1)))
             t = S_.get(k_)
             if t is None: continue
-            if k_ == '11111111' and n != 'kolam47': t = fill_tile(n, rr)
+            if k_ == '11111111': t = fill_tile(n, rr)
             if W_ and E_ and flip_full and rr.random() < 0.5 and k_[4:] in ('0000', '1111'): t = t[:, ::-1]
             y0, x0 = y * TW, x * TW
             if y0 + 32 > AH or x0 + 32 > AW: continue
@@ -620,7 +617,7 @@ if SKF is not None and os.path.exists('sumber_v8/g47/peta47.json'):
     rr0 = np.random.default_rng(SEED + 1500)
     for y in range(0, AH, 32):
         for x in range(0, AW, 32):
-            t = fill_tile('rumput47', rr0)
+            t = fill_tile('rumput_gelap47', rr0)
             img[y:y + 32, x:x + 32] = t[:min(32, AH - y), :min(32, AW - x), :3]
     rq = np.random.default_rng(SEED + 1300)
     beltT = G == '#'; dbT = distance_transform_edt(~beltT)
@@ -632,16 +629,16 @@ if SKF is not None and os.path.exists('sumber_v8/g47/peta47.json'):
     sp_ = np.argwhere(G == 'P')[0]; away &= np.hypot(yyT - sp_[0], xxT - sp_[1]) > 10
     for gy_, gx_ in np.argwhere(np.isin(G, list('<>^v'))): away &= np.hypot(yyT - gy_, xxT - gx_) > 9
     # 2) bercak tanah gelap (dari sketsa) & 3) jalan tanah
-    blob('tanah47', clean(SKF['patch'] & ~binary_dilation(SKF['path'])))
-    blob('jalan47', SKF['path'] & ~SKF['water'])
+    blob('rawa47', clean(SKF['patch'] & ~binary_dilation(SKF['path'])))
+    blob('tanah_batu47', SKF['path'] & ~SKF['water'])
     # 4) kolam
-    blob('kolam47', SKF['water'])
+    blob('air47', SKF['water'])
     # 5) padang bunga terangkat (sedikit, bentuk bebas) & 6) semak rimbun (lebih rapat dekat hutan)
     mead = clean((nz2 + 0.6 * nz > 0.55) & away & ~binary_dilation(SKF['patch'], iterations=2), 6)
     bush = clean(((nz + 0.35 * nz2 + 0.55 * np.clip(1 - dbT / 7.0, 0, 1)) > 0.45) & away & ~binary_dilation(mead, iterations=1)
                  & ~binary_dilation(SKF['patch'], iterations=1), 5)
-    blob('rumput47', mead)
-    blob('semak47', bush)
+    blob('rumput_gelap47', mead)
+    blob('batu_ungu47', bush)
     # 7) dataran tebing di batas atas
     PL = SKF['plat']
     band = PL & ~np.roll(PL, -3, axis=0) | (PL & (np.arange(ROWS)[:, None] >= ROWS - 3))   # 3 baris terbawah dataran = muka tebing
@@ -650,7 +647,7 @@ if SKF is not None and os.path.exists('sumber_v8/g47/peta47.json'):
     for x in range(COLS):
         ys_ = np.where(PL[:, x])[0]
         if len(ys_): face[max(0, ys_.max() - 2):ys_.max() + 1, x] = True
-    blob('tebing47', face)
+    blob('batu_gelap47', face)
     print('godot47: padang', int(mead.sum()), 'semak', int(bush.sum()), 'tebing', int(SKF['plat'].sum()))
 
 # ---------------- tebing kecil di tepi danau/kolam: air lebih rendah dari daratan ----------------
