@@ -238,9 +238,21 @@ if OPSI == 'D':    # penataan final: tiap tileset di tempat yang masuk akal, tan
         clearing = tidy(clearing & ~beltc & ~water & ~talus, 8)
     # pilihan tile alami: lantai hutan hijau (utama), tanah berumput (jalan setapak, lahan terbuka, tepi air,
     # kaki tebing), batu bulat (dermaga), bata gelap (reruntuhan Woodland), air.
-    dirt = road | clearing | shore | talus
-    STACK = [('tanah_rumput', np.ones((RC, CC), bool)), ('hutan_cahaya', ~beltc & ~dirt & ~water & ~pier & ~ruins | beltc),
-             ('bata_gelap', ruins), ('air', water), ('jalan_batu', pier)]
+    big = tidy((cnoise(7, SEED + 61) + 0.3 * cnoise(2.5, SEED + 62) > 0.12) & ~beltc & ~water & ~road, 12)   # wilayah besar
+    out_ = tidy((cnoise(2.2, SEED + 63) > 0.55) & ~beltc & ~water & ~road & ~clearing & (d_belt > 3), 4)    # singkapan kecil, jarang
+    PIL_ = os.environ.get('GAYA', 'B')   # dipilih: B Tanah Hangat (paling menyatu & mulus)
+    if PIL_ == 'A':     # Hutan Ajaib: lantai hutan, jalan tanah pasir, lahan tanah berumput, batu biru berlumut
+        STACK = [('tanah_coklat', np.ones((RC, CC), bool)), ('hutan_cahaya', ~beltc & ~road & ~clearing & ~shore & ~talus & ~water | beltc),
+                 ('tanah_rumput', clearing & ~road), ('batu_biru', (talus | out_) & ~road), ('tanah_ungu', shore & ~road),
+                 ('bata_gelap', ruins), ('air', water)]
+    elif PIL_ == 'B':   # Tanah Hangat: tanah berumput luas + padang lantai hutan, jalan bata, kaki tebing batu bara
+        STACK = [('tanah_rumput', np.ones((RC, CC), bool)), ('hutan_cahaya', (big & ~clearing & ~shore & ~talus) | beltc),
+                 ('tanah_coklat', (talus | shore) & ~road), ('batu_gelap', out_ & big),
+                 ('bata_terang', road), ('bata_gelap', ruins), ('air', water)]
+    else:               # C Rawa Senja: lantai hutan, rawa tanah ungu, jalan kayu, batu biru & batu gelap
+        STACK = [('tanah_ungu', np.ones((RC, CC), bool)), ('hutan_cahaya', (~big | beltc) & ~road & ~shore & ~talus | beltc),
+                 ('batu_biru', talus & ~road), ('batu_gelap', out_ & ~road), ('tanah_coklat', shore & ~road),
+                 ('kayu', road), ('bata_gelap', ruins), ('air', water)]
 elif OPSI == 'A':     # Jalan Batu: lantai hutan utama, jalan batu, tanah ungu di bercak, batu gelap di tepi
     STACK = [('tanah_ungu', np.ones((RC, CC), bool)), ('batu_gelap', edge & ~road), ('hutan_cahaya', ground & ~edge),
              ('batu_gelap', stone & ~road), ('jalan_batu', road | pier), ('air', water)]
@@ -261,7 +273,7 @@ def hmask(m): return ((m & 1) << 1) | ((m & 2) >> 1) | ((m & 4) << 1) | ((m & 8)
 def vmask(m): return ((m & 1) << 2) | ((m & 4) >> 2) | ((m & 2) << 2) | ((m & 8) >> 2)
 VFLIP = {'tanah_bara', 'hutan_cahaya'}
 TILES, FULL = {}, {}
-VFLIP |= {'tanah_ungu', 'batu_gelap', 'batu_es', 'batu_lava', 'tanah_rumput'}
+VFLIP |= {'tanah_ungu', 'batu_gelap', 'batu_es', 'batu_lava', 'tanah_rumput', 'tanah_coklat', 'batu_biru'}
 for kind in dict.fromkeys(k for k, _ in STACK):
     a = np.array(Image.open(f'sumber_v8/{kind}.png').convert('RGBA'))
     if a.shape[0] // 4 > T: k_ = a.shape[0] // 4 // T; a = a[::k_, ::k_]
@@ -279,7 +291,7 @@ for kind in dict.fromkeys(k for k, _ in STACK):
 
 def interior(kind, rg):
     f = FULL[kind]; h = T // 2
-    if kind in ('batu_lumut', 'jalan_batu', 'bata_terang', 'bata_gelap'):
+    if kind in ('batu_lumut', 'jalan_batu', 'bata_terang', 'bata_gelap', 'kayu'):
         t = np.roll(np.roll(f, int(rg.integers(0, 2)) * h, 1), int(rg.integers(0, 2)) * h, 0)
         return t[:, ::-1] if rg.random() < 0.5 else t
     out = np.empty_like(f)
