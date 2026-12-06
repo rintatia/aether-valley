@@ -804,8 +804,9 @@ func _popup_settings() -> void:
 	var bottom_h: float = 52.0
 	var rows: int = 7
 	var y: float = 44.0
-	var rh: float = minf(40.0, (inner.size.y - y - bottom_h - 34.0) / rows - 6.0)
-	var step: float = rh + 6.0
+	# baris dibagi rata di ruang yang ada (tanpa sisa kosong di bawah)
+	var step: float = (inner.size.y - y - bottom_h - 30.0) / rows
+	var rh: float = minf(42.0, step - 8.0)
 	var fs: int = int(rh * 0.48)
 	# 1. Volume
 	_setting_label(inner, "Volume", lx, y, rh)
