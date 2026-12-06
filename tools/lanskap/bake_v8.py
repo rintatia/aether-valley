@@ -405,8 +405,12 @@ else:               # C Lembah Ungu Beku: tanah ungu dominan, lantai hutan berpe
 if SKF is not None:     # Farm sesuai sketsa: rumput dataran, kolam lebih rendah (muka tebing di tepi utara), jalan & bercak tanah
     wc = coarse(SKF['water'], 'any') & ~beltc
     dc = np.array(Image.fromarray(((SKF['path'] | SKF['patch']) * 255).astype(np.uint8)).resize((CC, RC), Image.BOX)) > 100
-    STACK = [('air', np.ones((RC, CC), bool)), ('dataran', ~wc), ('tanah_coklat', dc & ~wc)]
+    pc = np.array(Image.fromarray((SKF['patch'] * 255).astype(np.uint8)).resize((CC, RC), Image.BOX)) > 100
+    rc_ = np.array(Image.fromarray((SKF['path'] * 255).astype(np.uint8)).resize((CC, RC), Image.BOX)) > 100
+    STACK = [('rumput_zaitun', np.ones((RC, CC), bool)), ('air', wc), ('dataran_muka', ~wc),
+             ('batu_lumut_hijau', pc & ~wc & ~rc_), ('tanah_coklat', rc_ & ~wc)]
     water = wc
+    NEARW = np.kron(binary_dilation(wc), np.ones((CT, CT), bool)).astype(bool)
 
 # ---------------- tileset dual-grid ----------------
 LAYOUT = [['0010', '0101', '1011', '0011'], ['1001', '0111', '1111', '1110'],
@@ -418,7 +422,7 @@ VFLIP = {'tanah_bara', 'hutan_cahaya'}
 TILES, FULL = {}, {}
 VFLIP |= {'rumput_zaitun', 'tanah_kerikil', 'tanah_akar', 'batu_lumut_hijau', 'rumput_dasar', 'tanah_ungu', 'batu_gelap', 'batu_es', 'batu_lava', 'tanah_rumput', 'tanah_coklat', 'batu_biru'}
 for kind in dict.fromkeys(k for k, _ in STACK):
-    src_ = 'air_b' if (kind == 'air' and MID == 'hutan') else kind   # kolam hutan: tepi batu gelap; danau: tepi tanah
+    src_ = 'air_b' if (kind == 'air' and MID == 'hutan') else ('dataran' if kind == 'dataran_muka' else kind)   # kolam hutan: tepi batu gelap; danau: tepi tanah
     a = np.array(Image.open(f'sumber_v8/{src_}.png').convert('RGBA'))
     if kind == 'dataran' and MID == 'ladang':   # selaraskan rumput atas tebing dengan rumput zaitun gelap
         a[..., :3] = np.clip(a[..., :3].astype(np.float32) * [0.78, 0.74, 0.62], 0, 255).astype(np.uint8)
@@ -446,6 +450,7 @@ for kind in dict.fromkeys(k for k, _ in STACK):
         ref = np.concatenate(ref)
         mu_r, sd_r = ref.mean(0), ref.std(0) + 1e-3
         px_ = f_[..., :3].reshape(-1, 3); mu_f, sd_f = px_.mean(0), px_.std(0) + 1e-3
+        if kind == 'rumput_zaitun': sd_r = sd_f          # rumput: hanya geser warna, jangan tambah kontras
         f_[..., :3] = np.clip((f_[..., :3] - mu_f) / sd_f * sd_r + mu_r, 0, 255)
         FULL[kind] = f_.astype(np.uint8)
     if kind == 'rumput_dasar':   # isi tenang: bercak terang yang berulang dibuang
@@ -473,6 +478,9 @@ for kind in dict.fromkeys(k for k, _ in STACK):
 
 def interior(kind, rg):
     f = FULL[kind]; h = T // 2
+    if kind == 'rumput_zaitun':   # keping utuh + cermin saja (tanpa tambalan kotak)
+        t = f[:, ::-1] if rg.random() < 0.5 else f
+        return t[::-1] if rg.random() < 0.5 else t
     if kind in ('batu_lumut', 'jalan_batu', 'bata_terang', 'bata_gelap', 'kayu'):
         t = np.roll(np.roll(f, int(rg.integers(0, 2)) * h, 1), int(rg.integers(0, 2)) * h, 0)
         return t[:, ::-1] if rg.random() < 0.5 else t
@@ -510,7 +518,7 @@ for li, (kind, cells) in enumerate(STACK):
         lb, k = label(~fc)
         if k:
             sz = np.bincount(lb.ravel()); sz[0] = 0; fc |= ((sz < 3) & (sz > 0))[lb]
-    BIG = kind in ('air', 'dataran')      # kolam: keping 2x (1 keping = 2x2 petak) -> bibir tanah tebal & jelas seperti Stardew
+    BIG = kind in ('air', 'dataran', 'dataran_muka')      # kolam: keping 2x (1 keping = 2x2 petak) -> bibir tanah tebal & jelas seperti Stardew
     if BIG: fc = cells.copy()
     TT = T * 2 if BIG else T
     c = np.pad(fc, 1, mode='edge')
@@ -524,11 +532,52 @@ for li, (kind, cells) in enumerate(STACK):
         y0, x0 = max(py, 0), max(px, 0); y1, x1 = min(py + TT, AH), min(px + TT, AW)
         if y1 <= y0 or x1 <= x0: continue
         sub = t[y0 - py:y1 - py, x0 - px:x1 - px]; a_ = sub[..., 3] > 0
+        if kind == 'dataran_muka':   # hanya muka batu tebing (rumputnya diganti rumput dasar)
+            sg = sub[..., :3].astype(int); a_ &= (sg[..., 1] <= sg[..., 0] + 6) & ((sg.max(-1) - sg.min(-1)) < 28) & (np.abs(sg[..., 2] - sg[..., 1]) < 22) & NEARW[y0:y1, x0:x1]
         img[y0:y1, x0:x1][a_] = sub[..., :3][a_]; layer[y0:y1, x0:x1][a_] = li
     print('lapisan', kind, int(fc.sum()))
     if kind == 'air': WFC = np.repeat(np.repeat(fc, 2, 0), 2, 1)
     if kind == 'jalan_batu': PFC = fc.copy()
 
+
+# ---------------- rumpun rumput tinggi (lembar 160x128: blok 3x3, strip tegak/datar, tunggal) ----------------
+if SKF is not None and os.path.exists('sumber_v8/semak_tinggi.png'):
+    SH = np.array(Image.open('sumber_v8/semak_tinggi.png').convert('RGBA'))
+    def piece(px_, py_): return SH[py_:py_ + 32, px_:px_ + 32]
+    rq = np.random.default_rng(SEED + 1300)
+    # kelompok alami: noise frekuensi menengah + lebih rapat dekat pinggir hutan, menjauhi jalan/kolam/rumah/titik muncul
+    nz = gaussian_filter(rq.standard_normal((ROWS, COLS)), 2.2); nz /= nz.std() * 3.4
+    nz2 = gaussian_filter(rq.standard_normal((ROWS, COLS)), 0.9); nz2 /= nz2.std() * 3.4
+    beltT = G == '#'
+    dbT = distance_transform_edt(~beltT)
+    ok_ = (G == '.') & ~binary_dilation(SKF['path'], iterations=2) & ~binary_dilation(SKF['water'], iterations=3) \
+          & ~binary_dilation(SKF['patch'], iterations=1)
+    yyT, xxT = np.mgrid[0:ROWS, 0:COLS]
+    ok_ &= ~((xxT < COLS * 0.34) & (yyT < ROWS * 0.40) & (dbT > 3))          # lahan rumah (kiri atas)
+    sp_ = np.argwhere(G == 'P')[0]; ok_ &= np.hypot(yyT - sp_[0], xxT - sp_[1]) > 10
+    for gy_, gx_ in np.argwhere(np.isin(G, list('<>^v'))): ok_ &= np.hypot(yyT - gy_, xxT - gx_) > 9
+    score = nz + 0.35 * nz2 + 0.55 * np.clip(1 - dbT / 7.0, 0, 1)
+    M = (score > 0.40) & ok_
+    M = binary_closing(M, structure=np.ones((3, 3))) & ok_
+    M = binary_opening(M, structure=np.ones((2, 2)))
+    lbm, km = label(M)
+    if km:
+        szm = np.bincount(lbm.ravel()); szm[0] = 0; M &= ((szm >= 6) & (szm <= 70))[lbm]
+    cnt = 0
+    for y, x in np.argwhere(M):
+        N_ = y > 0 and M[y - 1, x]; S_ = y < ROWS - 1 and M[y + 1, x]; W_ = x > 0 and M[y, x - 1]; E_ = x < COLS - 1 and M[y, x + 1]
+        if not E_ and not W_:
+            pc_ = piece(128, 0) if not (N_ or S_) else piece(0, 0 if not N_ else (64 if not S_ else 32))
+        elif not N_ and not S_:
+            pc_ = piece(32 + (0 if not W_ else (64 if not E_ else 32)), 96)
+        else:
+            pc_ = piece(32 + (0 if not W_ else (64 if not E_ else 32)), 0 if not N_ else (64 if not S_ else 32))
+        if W_ and E_ and rq.random() < 0.5: pc_ = pc_[:, ::-1]
+        x0, y0 = x * TW, y * TW
+        if y0 + 32 > AH or x0 + 32 > AW: continue
+        a_ = pc_[..., 3] > 0
+        img[y0:y0 + 32, x0:x0 + 32][a_] = pc_[..., :3][a_]; cnt += 1
+    print('rumpun rumput tinggi', cnt, 'petak', km, 'kelompok')
 
 # ---------------- tebing kecil di tepi danau/kolam: air lebih rendah dari daratan ----------------
 if False:   # v8: tepi kolam kini dari tileset air (bibir tanah + buih)

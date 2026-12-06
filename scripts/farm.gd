@@ -72,7 +72,8 @@ func rebuild() -> void:
 		var mh: int = int(world.get("mh"))
 		var done: bool = false
 		for k: int in range(600):
-			var o: Vector2i = Vector2i(randi_range(6, mw - 12), randi_range(6, mh - 12))
+			# v8: rumah awal di kiri atas Farm (sesuai sketsa), posisi acak di area itu
+			var o: Vector2i = Vector2i(randi_range(8, int(mw * 0.30)), randi_range(8, int(mh * 0.34)))
 			var door_c: Vector2i = o + Vector2i(_tapak("cottage").x / 2, _tapak("cottage").y)
 			var astar: AStarGrid2D = world.get("astar") as AStarGrid2D
 			if not astar.region.has_point(door_c) or astar.is_point_solid(door_c):
