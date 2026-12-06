@@ -1,4 +1,7 @@
-"""Atlas flora musim panas: atlas musim semi + sprite panas (panas/*.png) ditambahkan di bawahnya.
+"""v8: SEMUA flora v7 diganti flora gelap bercahaya (panas/*.png). Atlas v8 = sprite baru + tunggul/kayu/batu
+(FL15/16/18/19/42/43/44, benda kayu & batu, bukan tanaman). Kode FL.. tetap (tapak/penghalang/tebang tetap jalan).
+---
+Atlas flora musim panas: atlas musim semi + sprite panas (panas/*.png) ditambahkan di bawahnya.
 Tiap kode FL.. musim semi dipetakan ke sprite panas yang perannya sama (pohon->pohon, semak->semak, bunga->bunga,
 rumput->rumput); tinggi disamakan dengan sprite semi agar skala & tapak di peta tetap benar.
 Tunggul/kayu/batu tetap sama. Hasil: assets/flora/atlas_flora_panas.png + 'atlas_panas'/'region_panas' di data/maps/*_pohon.json"""
@@ -16,26 +19,27 @@ MAP = {'FL01': '1_1_02', 'FL02': '2_1_01', 'FL03': '1_1_03', 'FL04': '1_1_01', '
        'FL40': '2_5_07', 'FL41': '1_5_09'}
 d0 = json.load(open('../../data/maps/hutan_pohon.json'))
 reg = d0['region']
-base = Image.open('../../assets/' + d0['atlas']).convert('RGBA')
+base = Image.open('atlas_flora_semi_v7.png').convert('RGBA')   # sumber tunggul/kayu/batu
 sprites = {}
 for code, nm in MAP.items():
     s = Image.open(f'panas/{nm}.png').convert('RGBA')
     h = reg[code][3]; w = max(1, round(s.width * h / s.height))
     sprites[code] = s.resize((w, h), Image.LANCZOS)
-# susun baris di bawah atlas semi
-W = base.width; x = y = 0; rowh = 0; pos = {}
-for code, s in sprites.items():
-    if x + s.width + 2 > W: x = 0; y += rowh + 2; rowh = 0
-    pos[code] = (x, y); x += s.width + 2; rowh = max(rowh, s.height)
-H = base.height + 2 + y + rowh
-at = Image.new('RGBA', (W, H)); at.paste(base, (0, 0))
+KEEP = ['FL15', 'FL16', 'FL18', 'FL19', 'FL42', 'FL43', 'FL44']
+for code in KEEP:
+    x, y, w, h = reg[code]; sprites[code] = base.crop((x, y, x + w, y + h))
+W = 1024; x = y = 0; rowh = 0; pos = {}
+for code, s_ in sorted(sprites.items(), key=lambda kv: -kv[1].height):
+    if x + s_.width + 2 > W: x = 0; y += rowh + 2; rowh = 0
+    pos[code] = (x, y); x += s_.width + 2; rowh = max(rowh, s_.height)
+at = Image.new('RGBA', (W, y + rowh))
 rp = {}
-for code, s in sprites.items():
-    px, py = pos[code][0], base.height + 2 + pos[code][1]
-    at.paste(s, (px, py)); rp[code] = [px, py, s.width, s.height]
-at.save('../../assets/flora/atlas_flora_panas.png', optimize=True)
+for code, s_ in sprites.items():
+    at.paste(s_, pos[code]); rp[code] = [pos[code][0], pos[code][1], s_.width, s_.height]
+at.save('../../assets/flora/atlas_flora_v8.png', optimize=True)
 for m in ('ladang', 'hutan', 'danau'):
     f = f'../../data/maps/{m}_pohon.json'; d = json.load(open(f))
-    d['atlas_panas'] = 'flora/atlas_flora_panas.png'; d['region_panas'] = rp
+    d.pop('atlas_panas', None); d.pop('region_panas', None)
+    d['atlas'] = 'flora/atlas_flora_v8.png'; d['region'] = rp
     json.dump(d, open(f, 'w'), ensure_ascii=False, separators=(',', ':'))
-print('atlas', at.size, len(rp))
+print('atlas v8', at.size, len(rp))

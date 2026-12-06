@@ -449,9 +449,9 @@ func _screenshots() -> void:
 	var fm: Node2D = w.get("farm") as Node2D
 	var sp: Vector2i = w.call("_cell", pm.position) as Vector2i
 	for it: Array in [["cottage", Vector2i(-8, -4)], ["big_barn", Vector2i(9, -4)], ["chicken_coop", Vector2i(16, 3)], ["well", Vector2i(-4, 3)],
-			["cherry_blossom_tree", Vector2i(-12, 4)], ["oak_tree", Vector2i(4, -6)], ["heart_picket_fence", Vector2i(-2, 10)], ["heart_picket_fence", Vector2i(2, 10)],
-			["scarecrow", Vector2i(7, 6)], ["beehive", Vector2i(-11, -1)], ["garden_bench", Vector2i(-6, 4)], ["pink_flower_patch", Vector2i(-3, 6)],
-			["yellow_tulip", Vector2i(1, 3)], ["hay_roll", Vector2i(13, 2)], ["twin_lantern_post", Vector2i(3, 3)]]:
+			["summer_wisteria_shade_tree", Vector2i(-12, 4)], ["summer_ember_maple_tree", Vector2i(4, -6)], ["heart_picket_fence", Vector2i(-2, 10)], ["heart_picket_fence", Vector2i(2, 10)],
+			["scarecrow", Vector2i(7, 6)], ["beehive", Vector2i(-11, -1)], ["garden_bench", Vector2i(-6, 4)], ["summer_violet_patch", Vector2i(-3, 6)],
+			["summer_moon_lily", Vector2i(1, 3)], ["hay_roll", Vector2i(13, 2)], ["twin_lantern_post", Vector2i(3, 3)]]:
 		Game.add_item(str(it[0]), 1)
 		_place_near(fm, str(it[0]), sp + (it[1] as Vector2i))
 	var crops_at: Array = [["carrot", 0], ["carrot", 1], ["carrot", 2], ["carrot", 4], ["tomato", 0], ["tomato", 2], ["tomato", 4], ["tomato", 6],
@@ -737,7 +737,7 @@ func _selftest() -> void:
 	Game.coins = 1234
 	hud.call("_refresh_status", true)
 	_check((coin_c[3] as Label).text == "" and (coin_c[4] as Label).text == "1" and (coin_c[7] as Label).text == "4", "angka rata kanan di kotak koin")
-	_check(UIKit.font.resource_path.ends_with("Pixelta.ttf") and UIKit.font.has_char(65) and UIKit.font.has_char(48) and UIKit.font.has_char(58), "semua teks memakai font Pixelta (huruf, angka, titik dua)")
+	_check(UIKit.font.resource_path.ends_with("PixelLife.ttf") and UIKit.font.has_char(65) and UIKit.font.has_char(48) and UIKit.font.has_char(58), "semua teks memakai font Pixel Life (huruf, angka, titik dua)")
 	# level & EXP
 	Game.level = 1
 	Game.xp = 0

@@ -1,50 +1,97 @@
-"""v8: panggang lanskap HANYA dari 4 tileset dual-grid SpriteCook (sumber_v8/, 4x4 keping 32 px, 15 keping):
-  hutan_cahaya (tanah utama: lantai hutan gelap berbunga cahaya), tanah_bara (jalan setapak & bercak),
-  batu_lumut (lantai batu berlumut: pelataran/dermaga batu/reruntuhan), air (danau & kolam).
-Susunan rapi ala Stardew: bentuk mengikuti grid petak (tepi dari keping tileset asli), jalan setapak lurus
-berbelok siku, bercak sedikit & besar. Pola tidak berulang: isi penuh (mask 15) disusun dari 4 seperempat
-petak yang diambil acak (geser melingkar + cermin), keping tepi dipilih acak dari versi cermin, plus
-gradasi nada lembut frekuensi rendah.
-Hasil: potongan 2048 px gambar (= 1024 px dunia, diperbesar 2x tanpa blur), info.json "skala": 2, .import VRAM.
-Pakai: python3 bake_v8.py <ladang|hutan|danau>"""
+"""v8: panggang lanskap dari 4 tileset dual-grid SpriteCook (sumber_v8/, 4x4 keping 32 px, 15 keping):
+  hutan_cahaya (lantai hutan bercahaya), tanah_bara (tanah/jalan), batu_lumut (batu berlumut), air.
+- Tileset TIDAK diperkecil: 1 piksel seni = 2 piksel dunia, 1 keping = 2x2 petak peta (detail terlihat).
+- Alami, tidak monoton: lantai hutan utama, bercak tanah organik, singkapan batu kecil, air; ditambah gradasi
+  nada & warna berlapis (hangat/sejuk, terang/teduh) supaya tidak seperti karpet. Sambungan antar-tileset memakai
+  keping tepi asli tileset (dual-grid) -> halus.
+- Isi penuh tidak berulang: tiap keping disusun dari 4 seperempat yang diambil acak (geser melingkar + cermin).
+- Farm: batas atas = tebing batu (sumber_v8/tebing.png) dengan celah jalan ke peta atas 'bukit' (kosong).
+Hasil: potongan 2048 px gambar = 1024 px dunia, info.json "skala": 2, .import VRAM.
+Pakai: python3 bake_v8.py <ladang|hutan|danau|bukit>"""
 from PIL import Image
 import numpy as np, sys, os, json
 from collections import deque
 from scipy.ndimage import gaussian_filter, zoom as nzoom, distance_transform_edt, label, binary_dilation, \
-    binary_erosion, binary_opening, binary_closing, binary_fill_holes
+    binary_opening, binary_closing, binary_fill_holes
 
 MID = sys.argv[1] if len(sys.argv) > 1 else 'ladang'
-MAP = json.load(open(f'../../data/maps/{MID}.json'))
+MP = f'../../data/maps/{MID}.json'
+SEED = {'ladang': 11, 'hutan': 23, 'danau': 31, 'bukit': 41}.get(MID, 5)
+TW = 32                                    # piksel dunia per petak peta
+APX = 2                                    # piksel dunia per piksel seni (tileset tidak diperkecil)
+T = 32                                     # piksel seni per keping tileset = 2 petak peta
+F = T * APX // TW                          # petak peta per sel logis (= 2)
+SK = 2; CHW = 1024                         # gambar disimpan 2x dunia
+
+# ---------------- peta 'bukit' (kosong, dibuat sekali) ----------------
+if MID == 'bukit' and not os.path.exists(MP):
+    R_, C_ = 44, 64; rows = []
+    for y in range(R_):
+        r = ''.join('#' if (y < 5 or y >= R_ - 4 or x < 5 or x >= C_ - 5) else '.' for x in range(C_)); rows.append(r)
+    rows = [list(r) for r in rows]
+    for x in range(C_ // 2 - 2, C_ // 2 + 2):
+        for y in range(R_ - 4, R_): rows[y][x] = '.'
+        rows[R_ - 1][x] = 'v'
+    rows[R_ - 7][C_ // 2] = 'P'
+    json.dump({"_note": "v8: peta atas Farm (kosong, dari celah tebing). '#' batas, 'v' gerbang ke Farm",
+               "nama": "Hill", "chunks": "bukit", "gerbang": {"bawah": "ladang"}, "rows": [''.join(r) for r in rows]},
+              open(MP, 'w'), ensure_ascii=False, indent=1)
+MAP = json.load(open(MP))
 if 'rows_v7' not in MAP: MAP['rows_v7'] = MAP['rows']
 G = np.array([list(r) for r in MAP['rows_v7']])
 ROWS, COLS = G.shape
-SEED = {'ladang': 11, 'hutan': 23, 'danau': 31}.get(MID, 5)
-T = 32; HT = 16; W, H = COLS * T, ROWS * T
-SK = 2; CHW = 1024; CH = CHW * SK
+PF = f'../../data/maps/{MID}_pohon.json'
+POHON = json.load(open(PF)) if os.path.exists(PF) else None
+
+# ---------------- Farm: tebing di batas atas + celah jalan ke 'bukit' ----------------
+CLIFF_H = 7                               # baris peta yang tertutup tebing (224 px dunia ~ tinggi tebing)
+GAP = None
+if MID == 'ladang':
+    gx = 77 if COLS > 80 else COLS // 2   # celah 4 petak (genap: pas 2 sel logis)
+    GAP = (gx - 2, gx + 2)
+    for y in range(CLIFF_H):
+        for x in range(COLS):
+            G[y, x] = '.' if GAP[0] <= x < GAP[1] else '#'
+    G[0, GAP[0]:GAP[1]] = '^'
+    MAP['gerbang'] = dict(MAP.get('gerbang', {}), atas='bukit')
+    if POHON:                              # pohon di sepanjang batas atas dihapus (diganti tebing)
+        lim = (CLIFF_H + 1) * TW
+        for k_ in ('pohon', 'tebang'):
+            POHON[k_] = [t for t in POHON[k_] if t['y'] > lim]
+
+# ---------------- grid logis kasar (1 sel = 2x2 petak) ----------------
+RC, CC = -(-ROWS // F), -(-COLS // F)
+def coarse(m, how='any'):
+    p = np.zeros((RC * F, CC * F), bool); p[:ROWS, :COLS] = m
+    b = p.reshape(RC, F, CC, F)
+    return b.any((1, 3)) if how == 'any' else b.all((1, 3))
+def fine(mc):
+    return np.repeat(np.repeat(mc, F, 0), F, 1)[:ROWS, :COLS]
+
+belt = G == '#'
+beltc = coarse(belt, 'all')
+d_belt = distance_transform_edt(~beltc)
+yy, xx = np.mgrid[0:RC, 0:CC]
+spawn = tuple(np.argwhere(G == 'P')[0])
+spc = (spawn[0] // F, spawn[1] // F)
+gates = np.isin(G, list('<>^v'))
 
 
 def cnoise(sig, seed):
-    n = gaussian_filter(np.random.default_rng(seed).standard_normal((ROWS, COLS)), sig, mode='wrap')
+    n = gaussian_filter(np.random.default_rng(seed).standard_normal((RC, CC)), sig, mode='wrap')
     return n / (n.std() * 3.4)
 
 
-def tidy(m, mn=6, smooth=True):
-    """rapikan: tanpa pulau/lubang kecil, tepi tanpa tonjolan 1 petak"""
-    if smooth: m = binary_closing(binary_opening(m), structure=np.ones((2, 2)))
-    lb, k = label(m)
-    if k:
-        sz = np.bincount(lb.ravel()); sm = sz < mn; sm[0] = False; m = m & ~sm[lb]
-    lb, k = label(~m)
-    if k:
-        sz = np.bincount(lb.ravel()); sm = sz < mn; sm[0] = False; m = m | sm[lb]
+def tidy(m, mn=4, smooth=True):
+    if smooth:   # bentuk membulat: tanpa tonjolan/lekukan selebar 1 sel (tidak ada pola tangga/plus)
+        m = binary_opening(m, structure=np.ones((2, 2))); m = binary_closing(m, structure=np.ones((2, 2)))
+        m = binary_opening(m, structure=np.ones((2, 2)))
+    for inv in (False, True):
+        lb, k = label(~m if inv else m)
+        if k:
+            sz = np.bincount(lb.ravel()); sm = sz < mn; sm[0] = False
+            m = (m | sm[lb]) if inv else (m & ~sm[lb])
     return m
-
-
-belt = G == '#'
-d_belt = distance_transform_edt(~belt)
-spawn = tuple(np.argwhere(G == 'P')[0])
-gates = np.isin(G, list('<>^v'))
-yy, xx = np.mgrid[0:ROWS, 0:COLS]
 
 
 def reach(g, start):
@@ -53,106 +100,98 @@ def reach(g, start):
         y, x = q.popleft()
         for dy, dx in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             a, b = y + dy, x + dx
-            if 0 <= a < ROWS and 0 <= b < COLS and not seen[a, b] and g[a, b] not in '#~':
+            if 0 <= a < g.shape[0] and 0 <= b < g.shape[1] and not seen[a, b] and g[a, b] not in '#~':
                 seen[a, b] = True; q.append((a, b))
     return seen
 
 
-# ---------------- air (danau besar di Lake, kolam di Woodland) + dermaga batu ----------------
-water = np.zeros(G.shape, bool); pier = np.zeros(G.shape, bool)
+# ---------------- air + dermaga batu ----------------
+water = np.zeros((RC, CC), bool); pier = np.zeros((RC, CC), bool)
 if MID in ('danau', 'hutan'):
     if MID == 'danau':
-        cx, cy, rx, ry, mg = COLS * 0.5, ROWS * 0.70, COLS * 0.27, ROWS * 0.15, 4
+        cx, cy, rx, ry, mg = CC * 0.5, RC * 0.70, CC * 0.27, RC * 0.16, 2
     else:
-        trees = json.load(open('../../data/maps/hutan_pohon.json'))['tebang']
-        tp = np.array([[t['x'] / T, t['y'] / T] for t in trees]); best = None
-        for y0 in range(12, ROWS - 12, 2):
-            for x0 in range(12, COLS - 12, 2):
-                if d_belt[y0, x0] < 10 or np.hypot(x0 - COLS / 2, y0 - ROWS / 2) < 18: continue
-                n = int((np.hypot((tp[:, 0] - x0) / 7, (tp[:, 1] - y0) / 5) < 1.2).sum())
+        tp = np.array([[t['x'] / TW / F, t['y'] / TW / F] for t in POHON['tebang']]); best = None
+        for y0 in range(6, RC - 6):
+            for x0 in range(6, CC - 6):
+                if d_belt[y0, x0] < 5 or np.hypot(x0 - CC / 2, y0 - RC / 2) < 9: continue
+                n = int((np.hypot((tp[:, 0] - x0) / 4, (tp[:, 1] - y0) / 3) < 1.2).sum())
                 if best is None or n < best[0]: best = (n, x0, y0)
-        _, cx, cy = best; rx, ry, mg = 6.5, 4.5, 6
-    f = np.hypot((xx - cx) / rx, (yy - cy) / ry) + 0.35 * cnoise(max(rx, ry) / 3.5, SEED + 1)
-    water = (f < 1.0) & (d_belt > mg) & (G == '.')
-    water[max(0, spawn[0] - 4):spawn[0] + 5, max(0, spawn[1] - 4):spawn[1] + 5] = False
-    water = tidy(water, 10)
+        _, cx, cy = best; rx, ry, mg = 4.0, 3.0, 3
+    f = np.hypot((xx - cx) / rx, (yy - cy) / ry) + 0.30 * cnoise(max(rx, ry) / 3.0, SEED + 1)
+    water = (f < 1.0) & (d_belt > mg)
+    water[max(0, spc[0] - 2):spc[0] + 3, max(0, spc[1] - 2):spc[1] + 3] = False
+    water = tidy(water, 6)
     lb, k = label(water)
     if k:
         sz = np.bincount(lb.ravel()); sz[0] = 0; water = binary_fill_holes(lb == sz.argmax())
-    if MID == 'danau':                      # dermaga batu: dari tepi utara lurus ke tengah danau, ujungnya melebar
+    if MID == 'danau':
         col = int(round(cx)); top = int(np.argmax(water[:, col]))
-        pier[top:top + 9, col:col + 2] = True
-        pier[top + 6:top + 9, col - 1:col + 3] = True
-        pier &= water
-        water &= ~pier
-    g = G.copy(); g[water] = '~'; g[pier] = '='
-    seen = reach(g, spawn)
-    for gy, gx in np.argwhere(gates): assert seen[gy, gx], 'gerbang tak terjangkau'
-    assert not pier.any() or seen[pier].all(), 'dermaga tak terjangkau'
-    MAP['rows'] = [''.join(r) for r in g]
-    # flora/pohon yang tertimpa air dibuang
-    pf = f'../../data/maps/{MID}_pohon.json'; P = json.load(open(pf))
-    near = binary_dilation(water | pier)
-    for k_ in ('pohon', 'tebang'):
-        P[k_] = [t for t in P[k_] if not near[min(ROWS - 1, int(max(0, t['y'] - 2)) // T), min(COLS - 1, int(t['x']) // T)]]
-    json.dump(P, open(pf, 'w'), ensure_ascii=False, separators=(',', ':'))
-else:
-    MAP['rows'] = MAP['rows_v7']
-MAP['_note'] = MAP['_note'].split(' | v8')[0] + (" | v8: '~' air (menghalangi), '=' dermaga batu" if water.any() else '')
-json.dump(MAP, open(f'../../data/maps/{MID}.json', 'w'), ensure_ascii=False, indent=1)
+        pier[top:top + 5, col] = True; pier[top + 3:top + 5, col - 1:col + 2] = True
+        pier &= water; water &= ~pier
 
-# ---------------- jalan setapak rapi: lurus, belok siku, lebar 2 petak ----------------
-def lpath(a, b, first='v'):
-    m = np.zeros(G.shape, bool); (y0, x0), (y1, x1) = a, b
-    if first == 'v':
-        m[min(y0, y1):max(y0, y1) + 1, x0:x0 + 2] = True; m[y1:y1 + 2, min(x0, x1):max(x0, x1) + 2] = True
-    else:
-        m[y0:y0 + 2, min(x0, x1):max(x0, x1) + 1] = True; m[min(y0, y1):max(y0, y1) + 2, x1:x1 + 2] = True
+# tulis baris peta (air menghalangi, dermaga bisa dilewati)
+g = G.copy()
+g[fine(water) & (g == '.')] = '~'
+g[fine(pier) & np.isin(g, ['.', '~'])] = '='
+seen = reach(g, spawn)
+for gy, gx_ in np.argwhere(gates): assert seen[gy, gx_], 'gerbang tak terjangkau'
+MAP['rows'] = [''.join(r) for r in g]
+MAP['_note'] = MAP['_note'].split(' | v8')[0] + {'ladang': " | v8: batas atas = tebing, celah '^' ke bukit",
+                                                 'danau': " | v8: '~' danau, '=' dermaga batu", 'hutan': " | v8: '~' kolam"}.get(MID, '')
+json.dump(MAP, open(MP, 'w'), ensure_ascii=False, indent=1)
+if POHON:
+    near = binary_dilation(fine(water | pier))
+    for k_ in ('pohon', 'tebang'):
+        POHON[k_] = [t for t in POHON[k_] if not near[min(ROWS - 1, int(max(0, t['y'] - 2)) // TW), min(COLS - 1, int(t['x']) // TW)]]
+    json.dump(POHON, open(PF, 'w'), ensure_ascii=False, separators=(',', ':'))
+
+# ---------------- jalan setapak berkelok lembut ----------------
+def trail(a, b, seed):
+    r = np.random.default_rng(seed); m = np.zeros((RC, CC), bool)
+    y, x = float(a[0]), float(a[1]); ang = np.arctan2(b[0] - y, b[1] - x)
+    for _ in range(600):
+        want = np.arctan2(b[0] - y, b[1] - x)
+        ang += ((want - ang + np.pi) % (2 * np.pi) - np.pi) * 0.25 + r.normal(0, 0.18)
+        y += np.sin(ang) * 0.5; x += np.cos(ang) * 0.5
+        iy, ix = int(round(y)), int(round(x))
+        if 0 <= iy < RC and 0 <= ix < CC: m[iy, ix] = True
+        if np.hypot(b[0] - y, b[1] - x) < 1.0: break
     return m
 
 
-path = np.zeros(G.shape, bool)
+path = np.zeros((RC, CC), bool)
 gp = {}
-for gy, gx in np.argwhere(gates):
-    key = ('h', gy) if gy in (0, ROWS - 1) else ('v', gx); gp.setdefault(key, []).append((gy, gx))
-target = spawn
+for gy, gx_ in np.argwhere(gates):
+    key = ('h', gy) if gy in (0, ROWS - 1) else ('v', gx_); gp.setdefault(key, []).append((gy // F, gx_ // F))
+target = spc
 if pier.any():
-    pt = np.argwhere(pier); target = (int(pt[:, 0].min()) - 2, int(pt[:, 1].min()))
-for (kind, _), pts in gp.items():
-    gy, gx = (int(v) for v in np.mean(pts, 0).round())
-    if kind == 'h':   # gerbang atas/bawah: turun/naik lurus dulu
-        path |= lpath((gy, gx), (target[0], target[1]), 'v')
-    else:
-        path |= lpath((gy, gx), (target[0], target[1]), 'h')
-if pier.any(): path |= lpath(spawn, target, 'v')
-path &= ~belt & ~water & ~pier
+    pt = np.argwhere(pier); target = (int(pt[:, 0].min()) - 1, int(pt[:, 1].min()))
+for i, pts in enumerate(gp.values()):
+    gy, gx_ = np.mean(pts, 0)
+    if GAP and gy == 0:   # lurus menembus celah tebing dulu
+        path[0:CLIFF_H // F + 2, int(gx_)] = True; gy = CLIFF_H // F + 1
+    path |= trail((gy, gx_), target, SEED + 13 * i)
+if pier.any(): path |= trail(spc, target, SEED + 99)
+path = binary_dilation(path, structure=np.array([[0, 0, 0], [0, 1, 1], [0, 0, 0]], bool))
+inside = ~beltc & ~water & ~pier
+path &= inside
 
-# ---------------- lapisan ----------------
-n1 = cnoise(5, SEED + 5) + 0.3 * cnoise(1.5, SEED + 6)
-inside = ~belt & ~water & ~pier
-bare_thr = {'ladang': 0.85, 'hutan': 0.55, 'danau': 0.70}[MID]
-patches = (n1 > bare_thr) & inside & (d_belt > 2)
-if MID == 'ladang': patches &= d_belt < 9                       # tengah Farm tetap lapang untuk bertani
-shore = binary_dilation(water | pier) & ~water & ~pier & ~belt
-bara = tidy(tidy(patches) | path | shore, smooth=False)
-ground = ~bara
-stone = pier.copy()
-r = np.random.default_rng(SEED + 80)
-if MID == 'hutan':                                               # 3 reruntuhan lantai batu persegi
-    cand = np.argwhere(inside & (d_belt > 7) & ~binary_dilation(path, iterations=3) & (distance_transform_edt(~water) > 5))
-    for _ in range(3):
-        y0, x0 = cand[r.integers(len(cand))]; stone[y0:y0 + r.integers(3, 6), x0:x0 + r.integers(4, 7)] = True
-if MID == 'danau' and pier.any():                                # pelataran batu di pangkal dermaga
+# ---------------- campuran alami ----------------
+n1 = cnoise(3, SEED + 5) + 0.45 * cnoise(1.2, SEED + 6)
+n2 = cnoise(3, SEED + 7) + 0.35 * cnoise(1.0, SEED + 8)
+thr = {'ladang': 0.42, 'hutan': 0.32, 'danau': 0.36, 'bukit': 0.36}[MID]
+clear = (n1 > thr) & inside & (d_belt > 1)
+shore = binary_dilation(water | pier) & ~water & ~pier & ~beltc
+bare = tidy(tidy(clear, 8) | path | shore, 4, smooth=False)
+stone = tidy((n2 > {'ladang': 0.72, 'hutan': 0.52, 'danau': 0.66, 'bukit': 0.55}[MID]) & inside & (d_belt > 2) & ~binary_dilation(path, iterations=2), 8) | pier
+if MID == 'danau' and pier.any():
     pt = np.argwhere(pier); y0, x0 = int(pt[:, 0].min()), int(pt[:, 1].min())
-    stone[y0 - 3:y0, x0 - 2:x0 + 4] = True
-if MID == 'ladang':                                              # pelataran batu kecil di tiap gerbang
-    for (kind, _), pts in gp.items():
-        gy, gx = (int(v) for v in np.mean(pts, 0).round())
-        if kind == 'h': stone[max(0, gy - 3):gy + 4, gx - 2:gx + 4] = True
-        else: stone[gy - 2:gy + 4, max(0, gx - 3):gx + 4] = True
+    stone[max(0, y0 - 2):y0, x0 - 1:x0 + 2] = True
 stone &= ~water
-STACK = [('tanah_bara', np.ones(G.shape, bool)), ('hutan_cahaya', ground & ~stone), ('batu_lumut', stone),
-         ('air', water)]
+ground = ~bare & ~stone
+# lantai hutan juga tumbuh di atas sebagian bercak batu -> batu tampak menyembul (lebih alami)
+STACK = [('tanah_bara', np.ones((RC, CC), bool)), ('batu_lumut', stone), ('hutan_cahaya', ground), ('air', water)]
 
 # ---------------- tileset dual-grid ----------------
 LAYOUT = [['0010', '0101', '1011', '0011'], ['1001', '0111', '1111', '1110'],
@@ -173,27 +212,27 @@ for kind, _ in STACK:
             var.setdefault(m, []).append(t); var.setdefault(hmask(m), []).append(t[:, ::-1])
             if kind in VFLIP:
                 var.setdefault(vmask(m), []).append(t[::-1]); var.setdefault(hmask(vmask(m)), []).append(t[::-1, ::-1])
-    TILES[kind] = var
-    FULL[kind] = a[T:2 * T, 2 * T:3 * T]
+    TILES[kind] = var; FULL[kind] = a[T:2 * T, 2 * T:3 * T]
 
 
 def interior(kind, rg):
-    f = FULL[kind]
-    if kind == 'batu_lumut':                # ubin batu: jaga pola ubin, geser per 16 px + cermin
-        t = np.roll(np.roll(f, int(rg.integers(0, 2)) * 16, 1), int(rg.integers(0, 2)) * 16, 0)
+    f = FULL[kind]; h = T // 2
+    if kind == 'batu_lumut':
+        t = np.roll(np.roll(f, int(rg.integers(0, 2)) * h, 1), int(rg.integers(0, 2)) * h, 0)
         return t[:, ::-1] if rg.random() < 0.5 else t
     out = np.empty_like(f)
-    for qy in (0, HT):
-        for qx in (0, HT):
+    for qy in (0, h):
+        for qx in (0, h):
             oy = int(rg.integers(0, 4)) * 8 if kind == 'air' else int(rg.integers(0, T))
-            q = np.roll(np.roll(f, -oy, 0), -int(rg.integers(0, T)), 1)[:HT, :HT]
+            q = np.roll(np.roll(f, -oy, 0), -int(rg.integers(0, T)), 1)[:h, :h]
             if rg.random() < 0.5: q = q[:, ::-1]
             if kind in VFLIP and rg.random() < 0.5: q = q[::-1]
-            out[qy:qy + HT, qx:qx + HT] = q
+            out[qy:qy + h, qx:qx + h] = q
     return out
 
 
-img = np.zeros((H, W, 3), np.uint8)
+AH, AW = RC * T, CC * T                    # gambar seni
+img = np.zeros((AH, AW, 3), np.uint8); layer = np.zeros((AH, AW), np.uint8)
 for li, (kind, cells) in enumerate(STACK):
     c = np.pad(cells, 1, mode='edge')
     mask = c[:-1, :-1] * 1 + c[:-1, 1:] * 2 + c[1:, :-1] * 4 + c[1:, 1:] * 8
@@ -201,51 +240,91 @@ for li, (kind, cells) in enumerate(STACK):
     for vy, vx in np.argwhere(mask > 0):
         m = int(mask[vy, vx])
         t = interior(kind, rg) if m == 15 else TILES[kind][m][int(rg.integers(len(TILES[kind][m])))]
-        py, px = vy * T - HT, vx * T - HT
-        y0, x0 = max(py, 0), max(px, 0); y1, x1 = min(py + T, H), min(px + T, W)
+        py, px = vy * T - T // 2, vx * T - T // 2
+        y0, x0 = max(py, 0), max(px, 0); y1, x1 = min(py + T, AH), min(px + T, AW)
         if y1 <= y0 or x1 <= x0: continue
         sub = t[y0 - py:y1 - py, x0 - px:x1 - px]; a = sub[..., 3] > 0
-        img[y0:y1, x0:x1][a] = sub[..., :3][a]
+        img[y0:y1, x0:x1][a] = sub[..., :3][a]; layer[y0:y1, x0:x1][a] = li
     print('lapisan', kind, int(cells.sum()))
 
 
-# ---------------- gradasi nada lembut (memecah kesan berulang), sedikit lebih gelap dekat hutan ----------------
+# ---------------- gradasi alami: terang/teduh + hangat/sejuk berlapis (tidak monoton) ----------------
 def pnoise(sig, seed):
-    f = 8; h, w = -(-H // f), -(-W // f)
+    f = 8; h, w = -(-AH // f), -(-AW // f)
     n = gaussian_filter(np.random.default_rng(seed).standard_normal((h, w)).astype(np.float32), sig / f, mode='wrap')
-    n = nzoom(n, f, order=1)[:H, :W]
+    n = nzoom(n, f, order=1)[:AH, :AW]
     return n / (n.std() * 3.4)
 
 
-nb = nzoom(np.clip(1 - d_belt / 6.0, 0, 1).astype(np.float32), T, order=1)[:H, :W]
-tone = 1.0 + 0.07 * pnoise(160, SEED + 7) - 0.18 * nb
-for r0 in range(0, H, 512):
-    img[r0:r0 + 512] = np.clip(img[r0:r0 + 512] * tone[r0:r0 + 512, :, None], 0, 255).astype(np.uint8)
+nb = nzoom(np.clip(1 - d_belt / 4.0, 0, 1).astype(np.float32), T, order=1)[:AH, :AW]
+bright = 1.0 + 0.20 * pnoise(110, SEED + 7) + 0.07 * pnoise(30, SEED + 17) - 0.22 * nb
+warm = 0.11 * pnoise(140, SEED + 27)               # >0 hangat (jingga), <0 sejuk (ungu-kebiruan)
+for r0 in range(0, AH, 512):
+    sl = slice(r0, r0 + 512)
+    f = img[sl].astype(np.float32) * bright[sl, :, None]
+    w = warm[sl, :, None]
+    f *= 1.0 + np.concatenate([w, w * 0.25, -w], 2)
+    img[sl] = np.clip(f, 0, 255).astype(np.uint8)
+
+# ---------------- tebing Farm ----------------
+if GAP:
+    sh = np.array(Image.open('sumber_v8/tebing.png').convert('RGBA'))
+    block = sh[0:100, 32:128]; colm = sh[0:100, 0:30]; ledge = sh[110:128, 32:140]; rock = sh[106:124, 0:28]
+    ch = CLIFF_H * TW // APX                          # tinggi tebing dalam piksel seni
+    gx0, gx1 = GAP[0] * TW // APX, GAP[1] * TW // APX
+    rg = np.random.default_rng(SEED + 500)
+    def put(s, x, y, flip=False):
+        if flip: s = s[:, ::-1]
+        h, w = s.shape[:2]; ya, xa = max(0, y), max(0, x); yb, xb = min(AH, y + h), min(AW, x + w)
+        if yb <= ya or xb <= xa: return
+        sub = s[ya - y:yb - y, xa - x:xb - x]; a = sub[..., 3] > 0
+        img[ya:yb, xa:xb][a] = sub[..., :3][a]
+    # bayangan di kaki tebing
+    for d in range(1, 14):
+        y = ch - 4 + d
+        if y < AH: img[y] = (img[y] * (0.55 + 0.45 * d / 14)).astype(np.uint8)
+    bh = block.shape[0]
+    for seg in ((0, gx0), (gx1, AW)):
+        x = seg[0] - (int(rg.integers(0, 40)) if seg[0] == 0 else 0)
+        while x < seg[1]:
+            w = block.shape[1]
+            s = block if x + w <= seg[1] else block[:, :seg[1] - x]
+            put(s, x, ch - bh + int(rg.integers(-3, 4)), bool(rg.random() < 0.5)); x += w - int(rg.integers(10, 22))
+        for _ in range(max(1, (seg[1] - seg[0]) // 90)):
+            xx_ = int(rg.integers(seg[0], max(seg[0] + 1, seg[1] - ledge.shape[1])))
+            put(ledge, xx_, ch - ledge.shape[0] + 4, bool(rg.random() < 0.5))
+    put(colm, gx0 - colm.shape[1] + 6, ch - colm.shape[0])            # tiang batu di kedua sisi celah
+    put(colm, gx1 - 6, ch - colm.shape[0], True)
+    for _ in range(14):
+        xx_ = int(rg.integers(0, AW)); put(rock, xx_, ch + int(rg.integers(-6, 4)), bool(rg.random() < 0.5))
 
 # ---------------- simpan ----------------
+W, H = COLS * TW, ROWS * TW
+out_img = np.repeat(np.repeat(img, APX * SK, 0), APX * SK, 1)[:H * SK, :W * SK]
 out = f'../../assets/lanskap/{MID}'
 os.makedirs(out, exist_ok=True)
 for f_ in os.listdir(out):
     if f_.startswith('c_'): os.remove(os.path.join(out, f_))
 IMPORT = open('import_vram.txt').read()
 nx, ny = -(-W // CHW), -(-H // CHW)
+CH = CHW * SK
 for cy in range(ny):
     for cx in range(nx):
         name = f'c_{cx}_{cy}.png'
-        blk = img[cy * CHW:(cy + 1) * CHW, cx * CHW:(cx + 1) * CHW]
-        Image.fromarray(np.repeat(np.repeat(blk, SK, 0), SK, 1)).save(f'{out}/{name}', optimize=True)
+        Image.fromarray(out_img[cy * CH:(cy + 1) * CH, cx * CH:(cx + 1) * CH]).save(f'{out}/{name}', optimize=True)
         open(f'{out}/{name}.import', 'w').write(IMPORT.format(mid=MID, name=name))
-json.dump({"cols": COLS, "rows": ROWS, "tile": T, "chunk": CHW, "nx": nx, "ny": ny, "skala": SK}, open(f'{out}/info.json', 'w'))
-im = Image.fromarray(img).convert('RGBA')
-d = json.load(open(f'../../data/maps/{MID}_pohon.json')); at = Image.open('../../assets/' + d['atlas']).convert('RGBA')
-for t in sorted(d['pohon'] + d['tebang'], key=lambda t: t['y']):
-    x0, y0, w, h = d['region'][t['obj']]; sw, sh = max(1, round(w * t['skala'])), max(1, round(h * t['skala']))
-    s = at.crop((x0, y0, x0 + w, y0 + h)).resize((sw, sh), Image.LANCZOS)
-    if t.get('cermin'): s = s.transpose(Image.FLIP_LEFT_RIGHT)
-    im.alpha_composite(s, (int(t['x']) - sw // 2, int(t['y']) - sh))
+json.dump({"cols": COLS, "rows": ROWS, "tile": TW, "chunk": CHW, "nx": nx, "ny": ny, "skala": SK}, open(f'{out}/info.json', 'w'))
+im = Image.fromarray(out_img).resize((W, H), Image.BOX).convert('RGBA')
+if POHON:
+    at = Image.open('../../assets/' + POHON['atlas']).convert('RGBA')
+    for t in sorted(POHON['pohon'] + POHON['tebang'], key=lambda t: t['y']):
+        x0, y0, w, h = POHON['region'][t['obj']]; sw, sh_ = max(1, round(w * t['skala'])), max(1, round(h * t['skala']))
+        s = at.crop((x0, y0, x0 + w, y0 + h)).resize((sw, sh_), Image.LANCZOS)
+        if t.get('cermin'): s = s.transpose(Image.FLIP_LEFT_RIGHT)
+        im.alpha_composite(s, (int(t['x']) - sw // 2, int(t['y']) - sh_))
 im.resize((W // 6, H // 6), Image.BOX).save(f'{out}/peta_kecil.png', optimize=True)
 im.resize((W // 6, H // 6), Image.BOX).save(f'pratinjau_v8_{MID}.png')
-cyc, cxc = spawn[0] * T, spawn[1] * T
-if pier.any(): cyc, cxc = int(np.argwhere(pier)[:, 0].min()) * T, int(np.argwhere(pier)[:, 1].min()) * T
-Image.fromarray(np.repeat(np.repeat(img[max(0, cyc - 360):cyc + 360, max(0, cxc - 640):cxc + 640], 2, 0), 2, 1)).save(f'pratinjau_v8_{MID}_dekat.png')
+cy_, cx_ = spawn[0] * TW, spawn[1] * TW
+if GAP: cy_, cx_ = 7 * TW, GAP[0] * TW
+im.crop((max(0, cx_ - 640), max(0, cy_ - 300), max(0, cx_ - 640) + 1280, max(0, cy_ - 300) + 720)).save(f'pratinjau_v8_{MID}_dekat.png')
 print('selesai', W, H, 'potongan', nx, ny)

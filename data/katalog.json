@@ -2100,3282 +2100,6 @@
     1
    ]
   },
-  "cherry_blossom_tree": {
-   "nama": "Cherry Blossom Tree",
-   "kategori": "Nature",
-   "musim": "Spring",
-   "gambar": "res://assets/katalog/cherry_blossom_tree.png",
-   "ukuran": [
-    243.0,
-    281.2
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": false,
-   "harga": 1040,
-   "kristal": 0,
-   "desk": "A decorative tree. Best in Spring.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/cherry_blossom_tree.png",
-   "ukuran_asli": [
-    84.0,
-    97.2
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "white_blossom_tree": {
-   "nama": "White Blossom Tree",
-   "kategori": "Nature",
-   "musim": "Spring",
-   "gambar": "res://assets/katalog/white_blossom_tree.png",
-   "ukuran": [
-    270.8,
-    310.7
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": false,
-   "harga": 1160,
-   "kristal": 0,
-   "desk": "A decorative tree. Best in Spring.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/white_blossom_tree.png",
-   "ukuran_asli": [
-    93.6,
-    107.4
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "oak_tree": {
-   "nama": "Oak Tree",
-   "kategori": "Nature",
-   "musim": "Spring",
-   "gambar": "res://assets/katalog/oak_tree.png",
-   "ukuran": [
-    272.5,
-    324.6
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": false,
-   "harga": 1190,
-   "kristal": 0,
-   "desk": "A decorative tree. Best in Spring.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/oak_tree.png",
-   "ukuran_asli": [
-    94.2,
-    112.2
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "pine_tree": {
-   "nama": "Pine Tree",
-   "kategori": "Nature",
-   "musim": "Spring",
-   "gambar": "res://assets/katalog/pine_tree.png",
-   "ukuran": [
-    210.0,
-    331.5
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": false,
-   "harga": 1060,
-   "kristal": 0,
-   "desk": "A decorative tree. Best in Spring.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/pine_tree.png",
-   "ukuran_asli": [
-    72.6,
-    114.6
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "birch_tree": {
-   "nama": "Birch Tree",
-   "kategori": "Nature",
-   "musim": "Spring",
-   "gambar": "res://assets/katalog/birch_tree.png",
-   "ukuran": [
-    206.6,
-    331.5
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": false,
-   "harga": 1040,
-   "kristal": 0,
-   "desk": "A decorative tree. Best in Spring.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/birch_tree.png",
-   "ukuran_asli": [
-    71.4,
-    114.6
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "willow_tree": {
-   "nama": "Willow Tree",
-   "kategori": "Nature",
-   "musim": "Spring",
-   "gambar": "res://assets/katalog/willow_tree.png",
-   "ukuran": [
-    279.5,
-    321.1
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": false,
-   "harga": 1200,
-   "kristal": 0,
-   "desk": "A decorative tree. Best in Spring.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/willow_tree.png",
-   "ukuran_asli": [
-    96.6,
-    111.0
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "young_tree": {
-   "nama": "Young Tree",
-   "kategori": "Nature",
-   "musim": "Spring",
-   "gambar": "res://assets/katalog/young_tree.png",
-   "ukuran": [
-    136.1,
-    178.2
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": false,
-   "harga": 620,
-   "kristal": 0,
-   "desk": "A decorative tree. Best in Spring.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/young_tree.png",
-   "ukuran_asli": [
-    66.0,
-    86.4
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "sapling": {
-   "nama": "Sapling",
-   "kategori": "Nature",
-   "musim": "Spring",
-   "gambar": "res://assets/katalog/sapling.png",
-   "ukuran": [
-    71.7,
-    121.5
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 320,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Spring.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/sapling.png",
-   "ukuran_asli": [
-    35.4,
-    60.0
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "tree_stump": {
-   "nama": "Tree Stump",
-   "kategori": "Nature",
-   "musim": "Spring",
-   "gambar": "res://assets/katalog/tree_stump.png",
-   "ukuran": [
-    59.4,
-    49.8
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": false,
-   "harga": 190,
-   "kristal": 0,
-   "desk": "A natural decoration. Best in Spring.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/tree_stump.png",
-   "ukuran_asli": [
-    59.4,
-    49.8
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "mossy_flower_log": {
-   "nama": "Mossy Flower Log",
-   "kategori": "Nature",
-   "musim": "Spring",
-   "gambar": "res://assets/katalog/mossy_flower_log.png",
-   "ukuran": [
-    98.4,
-    57.0
-   ],
-   "tapak": [
-    2,
-    1
-   ],
-   "lewat": false,
-   "harga": 260,
-   "kristal": 0,
-   "desk": "A natural decoration. Best in Spring.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/mossy_flower_log.png",
-   "ukuran_asli": [
-    98.4,
-    57.0
-   ],
-   "tapak_asli": [
-    2,
-    1
-   ]
-  },
-  "small_pine": {
-   "nama": "Small Pine",
-   "kategori": "Nature",
-   "musim": "Spring",
-   "gambar": "res://assets/katalog/small_pine.png",
-   "ukuran": [
-    124.0,
-    178.2
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": false,
-   "harga": 600,
-   "kristal": 0,
-   "desk": "A decorative tree. Best in Spring.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/small_pine.png",
-   "ukuran_asli": [
-    61.8,
-    88.8
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "sprouting_stump": {
-   "nama": "Sprouting Stump",
-   "kategori": "Nature",
-   "musim": "Spring",
-   "gambar": "res://assets/katalog/sprouting_stump.png",
-   "ukuran": [
-    72.6,
-    66.0
-   ],
-   "tapak": [
-    2,
-    1
-   ],
-   "lewat": false,
-   "harga": 240,
-   "kristal": 0,
-   "desk": "A natural decoration. Best in Spring.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/sprouting_stump.png",
-   "ukuran_asli": [
-    72.6,
-    66.0
-   ],
-   "tapak_asli": [
-    2,
-    1
-   ]
-  },
-  "blossom_log": {
-   "nama": "Blossom Log",
-   "kategori": "Nature",
-   "musim": "Spring",
-   "gambar": "res://assets/katalog/blossom_log.png",
-   "ukuran": [
-    98.4,
-    59.4
-   ],
-   "tapak": [
-    2,
-    1
-   ],
-   "lewat": false,
-   "harga": 270,
-   "kristal": 0,
-   "desk": "A natural decoration. Best in Spring.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/blossom_log.png",
-   "ukuran_asli": [
-    98.4,
-    59.4
-   ],
-   "tapak_asli": [
-    2,
-    1
-   ]
-  },
-  "green_bush": {
-   "nama": "Green Bush",
-   "kategori": "Nature",
-   "musim": "Spring",
-   "gambar": "res://assets/katalog/green_bush.png",
-   "ukuran": [
-    55.2,
-    50.4
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": false,
-   "harga": 180,
-   "kristal": 0,
-   "desk": "A natural decoration. Best in Spring.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/green_bush.png",
-   "ukuran_asli": [
-    55.2,
-    50.4
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "pink_flower_bush": {
-   "nama": "Pink Flower Bush",
-   "kategori": "Nature",
-   "musim": "Spring",
-   "gambar": "res://assets/katalog/pink_flower_bush.png",
-   "ukuran": [
-    60.6,
-    51.6
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": false,
-   "harga": 200,
-   "kristal": 0,
-   "desk": "A natural decoration. Best in Spring.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/pink_flower_bush.png",
-   "ukuran_asli": [
-    60.6,
-    51.6
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "white_flower_bush": {
-   "nama": "White Flower Bush",
-   "kategori": "Nature",
-   "musim": "Spring",
-   "gambar": "res://assets/katalog/white_flower_bush.png",
-   "ukuran": [
-    58.2,
-    53.4
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": false,
-   "harga": 200,
-   "kristal": 0,
-   "desk": "A natural decoration. Best in Spring.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/white_flower_bush.png",
-   "ukuran_asli": [
-    58.2,
-    53.4
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "round_bush": {
-   "nama": "Round Bush",
-   "kategori": "Nature",
-   "musim": "Spring",
-   "gambar": "res://assets/katalog/round_bush.png",
-   "ukuran": [
-    74.4,
-    66.0
-   ],
-   "tapak": [
-    2,
-    1
-   ],
-   "lewat": false,
-   "harga": 240,
-   "kristal": 0,
-   "desk": "A natural decoration. Best in Spring.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/round_bush.png",
-   "ukuran_asli": [
-    74.4,
-    66.0
-   ],
-   "tapak_asli": [
-    2,
-    1
-   ]
-  },
-  "azalea_bush": {
-   "nama": "Azalea Bush",
-   "kategori": "Nature",
-   "musim": "Spring",
-   "gambar": "res://assets/katalog/azalea_bush.png",
-   "ukuran": [
-    83.4,
-    67.8
-   ],
-   "tapak": [
-    2,
-    1
-   ],
-   "lewat": false,
-   "harga": 260,
-   "kristal": 0,
-   "desk": "A natural decoration. Best in Spring.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/azalea_bush.png",
-   "ukuran_asli": [
-    83.4,
-    67.8
-   ],
-   "tapak_asli": [
-    2,
-    1
-   ]
-  },
-  "hydrangea_bush": {
-   "nama": "Hydrangea Bush",
-   "kategori": "Nature",
-   "musim": "Spring",
-   "gambar": "res://assets/katalog/hydrangea_bush.png",
-   "ukuran": [
-    68.4,
-    70.2
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": false,
-   "harga": 240,
-   "kristal": 0,
-   "desk": "A natural decoration. Best in Spring.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/hydrangea_bush.png",
-   "ukuran_asli": [
-    68.4,
-    70.2
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "blossom_shrub": {
-   "nama": "Blossom Shrub",
-   "kategori": "Nature",
-   "musim": "Spring",
-   "gambar": "res://assets/katalog/blossom_shrub.png",
-   "ukuran": [
-    53.4,
-    72.6
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": false,
-   "harga": 220,
-   "kristal": 0,
-   "desk": "A natural decoration. Best in Spring.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/blossom_shrub.png",
-   "ukuran_asli": [
-    53.4,
-    72.6
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "tall_blossom_shrub": {
-   "nama": "Tall Blossom Shrub",
-   "kategori": "Nature",
-   "musim": "Spring",
-   "gambar": "res://assets/katalog/tall_blossom_shrub.png",
-   "ukuran": [
-    55.2,
-    83.4
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": false,
-   "harga": 240,
-   "kristal": 0,
-   "desk": "A natural decoration. Best in Spring.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/tall_blossom_shrub.png",
-   "ukuran_asli": [
-    55.2,
-    83.4
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "yellow_tulip": {
-   "nama": "Yellow Tulip",
-   "kategori": "Nature",
-   "musim": "Spring",
-   "gambar": "res://assets/katalog/yellow_tulip.png",
-   "ukuran": [
-    17.2,
-    25.1
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 80,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Spring.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/yellow_tulip.png",
-   "ukuran_asli": [
-    31.2,
-    45.6
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "red_tulip": {
-   "nama": "Red Tulip",
-   "kategori": "Nature",
-   "musim": "Spring",
-   "gambar": "res://assets/katalog/red_tulip.png",
-   "ukuran": [
-    16.2,
-    25.7
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 70,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Spring.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/red_tulip.png",
-   "ukuran_asli": [
-    29.4,
-    46.8
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "daisies": {
-   "nama": "Daisies",
-   "kategori": "Nature",
-   "musim": "Spring",
-   "gambar": "res://assets/katalog/daisies.png",
-   "ukuran": [
-    22.8,
-    25.7
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 80,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Spring.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/daisies.png",
-   "ukuran_asli": [
-    41.4,
-    46.8
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "dandelions": {
-   "nama": "Dandelions",
-   "kategori": "Nature",
-   "musim": "Spring",
-   "gambar": "res://assets/katalog/dandelions.png",
-   "ukuran": [
-    22.8,
-    22.1
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 80,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Spring.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/dandelions.png",
-   "ukuran_asli": [
-    41.4,
-    40.2
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "crocus": {
-   "nama": "Crocus",
-   "kategori": "Nature",
-   "musim": "Spring",
-   "gambar": "res://assets/katalog/crocus.png",
-   "ukuran": [
-    14.5,
-    22.1
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 60,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Spring.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/crocus.png",
-   "ukuran_asli": [
-    26.4,
-    40.2
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "bluebells": {
-   "nama": "Bluebells",
-   "kategori": "Nature",
-   "musim": "Spring",
-   "gambar": "res://assets/katalog/bluebells.png",
-   "ukuran": [
-    18.8,
-    23.4
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 80,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Spring.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/bluebells.png",
-   "ukuran_asli": [
-    34.2,
-    42.6
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "lily_of_the_valley": {
-   "nama": "Lily of the Valley",
-   "kategori": "Nature",
-   "musim": "Spring",
-   "gambar": "res://assets/katalog/lily_of_the_valley.png",
-   "ukuran": [
-    21.5,
-    26.4
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 80,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Spring.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/lily_of_the_valley.png",
-   "ukuran_asli": [
-    39.0,
-    48.0
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "clover": {
-   "nama": "Clover",
-   "kategori": "Nature",
-   "musim": "Spring",
-   "gambar": "res://assets/katalog/clover.png",
-   "ukuran": [
-    19.8,
-    19.8
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 70,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Spring.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/clover.png",
-   "ukuran_asli": [
-    36.0,
-    36.0
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "fern_sprout": {
-   "nama": "Fern Sprout",
-   "kategori": "Nature",
-   "musim": "Spring",
-   "gambar": "res://assets/katalog/fern_sprout.png",
-   "ukuran": [
-    19.5,
-    27.1
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 80,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Spring.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/fern_sprout.png",
-   "ukuran_asli": [
-    35.4,
-    49.2
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "tall_grass": {
-   "nama": "Tall Grass",
-   "kategori": "Nature",
-   "musim": "Spring",
-   "gambar": "res://assets/katalog/tall_grass.png",
-   "ukuran": [
-    26.4,
-    30.7
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 100,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Spring.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/tall_grass.png",
-   "ukuran_asli": [
-    48.0,
-    55.8
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "short_grass": {
-   "nama": "Short Grass",
-   "kategori": "Nature",
-   "musim": "Spring",
-   "gambar": "res://assets/katalog/short_grass.png",
-   "ukuran": [
-    24.4,
-    20.8
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 80,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Spring.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/short_grass.png",
-   "ukuran_asli": [
-    44.4,
-    37.8
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "cattails": {
-   "nama": "Cattails",
-   "kategori": "Nature",
-   "musim": "Spring",
-   "gambar": "res://assets/katalog/cattails.png",
-   "ukuran": [
-    38.4,
-    60.0
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 170,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Spring.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/cattails.png",
-   "ukuran_asli": [
-    38.4,
-    60.0
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "pink_flower_patch": {
-   "nama": "Pink Flower Patch",
-   "kategori": "Nature",
-   "musim": "Spring",
-   "gambar": "res://assets/katalog/pink_flower_patch.png",
-   "ukuran": [
-    87.0,
-    69.6
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 270,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Spring.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/pink_flower_patch.png",
-   "ukuran_asli": [
-    87.0,
-    69.6
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "yellow_flower_patch": {
-   "nama": "Yellow Flower Patch",
-   "kategori": "Nature",
-   "musim": "Spring",
-   "gambar": "res://assets/katalog/yellow_flower_patch.png",
-   "ukuran": [
-    87.0,
-    69.6
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 270,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Spring.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/yellow_flower_patch.png",
-   "ukuran_asli": [
-    87.0,
-    69.6
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "mossy_boulder": {
-   "nama": "Mossy Boulder",
-   "kategori": "Nature",
-   "musim": "Spring",
-   "gambar": "res://assets/katalog/mossy_boulder.png",
-   "ukuran": [
-    87.0,
-    63.6
-   ],
-   "tapak": [
-    2,
-    1
-   ],
-   "lewat": false,
-   "harga": 260,
-   "kristal": 0,
-   "desk": "A natural decoration. Best in Spring.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/mossy_boulder.png",
-   "ukuran_asli": [
-    87.0,
-    63.6
-   ],
-   "tapak_asli": [
-    2,
-    1
-   ]
-  },
-  "mossy_rock": {
-   "nama": "Mossy Rock",
-   "kategori": "Nature",
-   "musim": "Spring",
-   "gambar": "res://assets/katalog/mossy_rock.png",
-   "ukuran": [
-    46.8,
-    43.8
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": false,
-   "harga": 160,
-   "kristal": 0,
-   "desk": "A natural decoration. Best in Spring.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/mossy_rock.png",
-   "ukuran_asli": [
-    46.8,
-    43.8
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "pebbles": {
-   "nama": "Pebbles",
-   "kategori": "Nature",
-   "musim": "Spring",
-   "gambar": "res://assets/katalog/pebbles.png",
-   "ukuran": [
-    28.2,
-    23.4
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 90,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Spring.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/pebbles.png",
-   "ukuran_asli": [
-    28.2,
-    23.4
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "red_maple": {
-   "nama": "Red Maple",
-   "kategori": "Nature",
-   "musim": "Autumn",
-   "gambar": "res://assets/katalog/red_maple.png",
-   "ukuran": [
-    225.6,
-    256.9
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": false,
-   "harga": 960,
-   "kristal": 0,
-   "desk": "A decorative tree. Best in Autumn.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/red_maple.png",
-   "ukuran_asli": [
-    78.0,
-    88.8
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "orange_tree": {
-   "nama": "Orange Tree",
-   "kategori": "Nature",
-   "musim": "Autumn",
-   "gambar": "res://assets/katalog/orange_tree.png",
-   "ukuran": [
-    227.4,
-    272.5
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": false,
-   "harga": 1000,
-   "kristal": 0,
-   "desk": "A decorative tree. Best in Autumn.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/orange_tree.png",
-   "ukuran_asli": [
-    78.6,
-    94.2
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "golden_tree": {
-   "nama": "Golden Tree",
-   "kategori": "Nature",
-   "musim": "Autumn",
-   "gambar": "res://assets/katalog/golden_tree.png",
-   "ukuran": [
-    210.0,
-    293.3
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": false,
-   "harga": 1000,
-   "kristal": 0,
-   "desk": "A decorative tree. Best in Autumn.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/golden_tree.png",
-   "ukuran_asli": [
-    72.6,
-    101.4
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "turning_oak": {
-   "nama": "Turning Oak",
-   "kategori": "Nature",
-   "musim": "Autumn",
-   "gambar": "res://assets/katalog/turning_oak.png",
-   "ukuran": [
-    255.2,
-    321.1
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": false,
-   "harga": 1140,
-   "kristal": 0,
-   "desk": "A decorative tree. Best in Autumn.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/turning_oak.png",
-   "ukuran_asli": [
-    88.2,
-    111.0
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "golden_birch": {
-   "nama": "Golden Birch",
-   "kategori": "Nature",
-   "musim": "Autumn",
-   "gambar": "res://assets/katalog/golden_birch.png",
-   "ukuran": [
-    185.7,
-    328.1
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": false,
-   "harga": 980,
-   "kristal": 0,
-   "desk": "A decorative tree. Best in Autumn.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/golden_birch.png",
-   "ukuran_asli": [
-    64.2,
-    113.4
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "autumn_pine": {
-   "nama": "Autumn Pine",
-   "kategori": "Nature",
-   "musim": "Autumn",
-   "gambar": "res://assets/katalog/autumn_pine.png",
-   "ukuran": [
-    175.3,
-    331.5
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": false,
-   "harga": 960,
-   "kristal": 0,
-   "desk": "A decorative tree. Best in Autumn.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/autumn_pine.png",
-   "ukuran_asli": [
-    60.6,
-    114.6
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "bare_tree": {
-   "nama": "Bare Tree",
-   "kategori": "Nature",
-   "musim": "Autumn",
-   "gambar": "res://assets/katalog/bare_tree.png",
-   "ukuran": [
-    211.8,
-    309.0
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": false,
-   "harga": 1020,
-   "kristal": 0,
-   "desk": "A decorative tree. Best in Autumn.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/bare_tree.png",
-   "ukuran_asli": [
-    73.2,
-    106.8
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "small_maple": {
-   "nama": "Small Maple",
-   "kategori": "Nature",
-   "musim": "Autumn",
-   "gambar": "res://assets/katalog/small_maple.png",
-   "ukuran": [
-    106.8,
-    121.5
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": false,
-   "harga": 400,
-   "kristal": 0,
-   "desk": "A decorative tree. Best in Autumn.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/small_maple.png",
-   "ukuran_asli": [
-    52.2,
-    59.4
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "maple_sapling": {
-   "nama": "Maple Sapling",
-   "kategori": "Nature",
-   "musim": "Autumn",
-   "gambar": "res://assets/katalog/maple_sapling.png",
-   "ukuran": [
-    97.4,
-    121.5
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 380,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Autumn.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/maple_sapling.png",
-   "ukuran_asli": [
-    48.6,
-    60.6
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "red_sapling": {
-   "nama": "Red Sapling",
-   "kategori": "Nature",
-   "musim": "Autumn",
-   "gambar": "res://assets/katalog/red_sapling.png",
-   "ukuran": [
-    85.4,
-    121.5
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 360,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Autumn.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/red_sapling.png",
-   "ukuran_asli": [
-    42.6,
-    60.6
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "leafy_stump": {
-   "nama": "Leafy Stump",
-   "kategori": "Nature",
-   "musim": "Autumn",
-   "gambar": "res://assets/katalog/leafy_stump.png",
-   "ukuran": [
-    55.8,
-    45.6
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": false,
-   "harga": 180,
-   "kristal": 0,
-   "desk": "A natural decoration. Best in Autumn.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/leafy_stump.png",
-   "ukuran_asli": [
-    55.8,
-    45.6
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "mushroom_log": {
-   "nama": "Mushroom Log",
-   "kategori": "Nature",
-   "musim": "Autumn",
-   "gambar": "res://assets/katalog/mushroom_log.png",
-   "ukuran": [
-    105.0,
-    49.8
-   ],
-   "tapak": [
-    3,
-    1
-   ],
-   "lewat": false,
-   "harga": 260,
-   "kristal": 0,
-   "desk": "A natural decoration. Best in Autumn.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/mushroom_log.png",
-   "ukuran_asli": [
-    105.0,
-    49.8
-   ],
-   "tapak_asli": [
-    3,
-    1
-   ]
-  },
-  "little_stump": {
-   "nama": "Little Stump",
-   "kategori": "Nature",
-   "musim": "Autumn",
-   "gambar": "res://assets/katalog/little_stump.png",
-   "ukuran": [
-    38.4,
-    31.2
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": false,
-   "harga": 120,
-   "kristal": 0,
-   "desk": "A natural decoration. Best in Autumn.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/little_stump.png",
-   "ukuran_asli": [
-    38.4,
-    31.2
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "old_stump": {
-   "nama": "Old Stump",
-   "kategori": "Nature",
-   "musim": "Autumn",
-   "gambar": "res://assets/katalog/old_stump.png",
-   "ukuran": [
-    50.4,
-    40.8
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": false,
-   "harga": 160,
-   "kristal": 0,
-   "desk": "A natural decoration. Best in Autumn.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/old_stump.png",
-   "ukuran_asli": [
-    50.4,
-    40.8
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "mossy_log": {
-   "nama": "Mossy Log",
-   "kategori": "Nature",
-   "musim": "Autumn",
-   "gambar": "res://assets/katalog/mossy_log.png",
-   "ukuran": [
-    99.6,
-    43.8
-   ],
-   "tapak": [
-    2,
-    1
-   ],
-   "lewat": false,
-   "harga": 230,
-   "kristal": 0,
-   "desk": "A natural decoration. Best in Autumn.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/mossy_log.png",
-   "ukuran_asli": [
-    99.6,
-    43.8
-   ],
-   "tapak_asli": [
-    2,
-    1
-   ]
-  },
-  "orange_bush": {
-   "nama": "Orange Bush",
-   "kategori": "Nature",
-   "musim": "Autumn",
-   "gambar": "res://assets/katalog/orange_bush.png",
-   "ukuran": [
-    60.6,
-    54.0
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": false,
-   "harga": 200,
-   "kristal": 0,
-   "desk": "A natural decoration. Best in Autumn.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/orange_bush.png",
-   "ukuran_asli": [
-    60.6,
-    54.0
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "crimson_bush": {
-   "nama": "Crimson Bush",
-   "kategori": "Nature",
-   "musim": "Autumn",
-   "gambar": "res://assets/katalog/crimson_bush.png",
-   "ukuran": [
-    59.4,
-    52.2
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": false,
-   "harga": 200,
-   "kristal": 0,
-   "desk": "A natural decoration. Best in Autumn.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/crimson_bush.png",
-   "ukuran_asli": [
-    59.4,
-    52.2
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "yellow_bush": {
-   "nama": "Yellow Bush",
-   "kategori": "Nature",
-   "musim": "Autumn",
-   "gambar": "res://assets/katalog/yellow_bush.png",
-   "ukuran": [
-    59.4,
-    52.2
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": false,
-   "harga": 200,
-   "kristal": 0,
-   "desk": "A natural decoration. Best in Autumn.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/yellow_bush.png",
-   "ukuran_asli": [
-    59.4,
-    52.2
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "berry_bush": {
-   "nama": "Berry Bush",
-   "kategori": "Nature",
-   "musim": "Autumn",
-   "gambar": "res://assets/katalog/berry_bush.png",
-   "ukuran": [
-    57.6,
-    48.6
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": false,
-   "harga": 180,
-   "kristal": 0,
-   "desk": "A natural decoration. Best in Autumn.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/berry_bush.png",
-   "ukuran_asli": [
-    57.6,
-    48.6
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "marigolds": {
-   "nama": "Marigolds",
-   "kategori": "Nature",
-   "musim": "Autumn",
-   "gambar": "res://assets/katalog/marigolds.png",
-   "ukuran": [
-    26.4,
-    25.7
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 90,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Autumn.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/marigolds.png",
-   "ukuran_asli": [
-    48.0,
-    46.8
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "asters": {
-   "nama": "Asters",
-   "kategori": "Nature",
-   "musim": "Autumn",
-   "gambar": "res://assets/katalog/asters.png",
-   "ukuran": [
-    24.1,
-    26.1
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 90,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Autumn.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/asters.png",
-   "ukuran_asli": [
-    43.8,
-    47.4
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "yellow_marigolds": {
-   "nama": "Yellow Marigolds",
-   "kategori": "Nature",
-   "musim": "Autumn",
-   "gambar": "res://assets/katalog/yellow_marigolds.png",
-   "ukuran": [
-    24.4,
-    25.7
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 90,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Autumn.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/yellow_marigolds.png",
-   "ukuran_asli": [
-    44.4,
-    46.8
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "spider_lily": {
-   "nama": "Spider Lily",
-   "kategori": "Nature",
-   "musim": "Autumn",
-   "gambar": "res://assets/katalog/spider_lily.png",
-   "ukuran": [
-    24.8,
-    26.4
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 90,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Autumn.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/spider_lily.png",
-   "ukuran_asli": [
-    45.0,
-    48.0
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "autumn_cattails": {
-   "nama": "Autumn Cattails",
-   "kategori": "Nature",
-   "musim": "Autumn",
-   "gambar": "res://assets/katalog/autumn_cattails.png",
-   "ukuran": [
-    42.6,
-    57.0
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 170,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Autumn.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/autumn_cattails.png",
-   "ukuran_asli": [
-    42.6,
-    57.0
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "golden_grass": {
-   "nama": "Golden Grass",
-   "kategori": "Nature",
-   "musim": "Autumn",
-   "gambar": "res://assets/katalog/golden_grass.png",
-   "ukuran": [
-    24.8,
-    25.4
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 90,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Autumn.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/golden_grass.png",
-   "ukuran_asli": [
-    45.0,
-    46.2
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "dry_grass": {
-   "nama": "Dry Grass",
-   "kategori": "Nature",
-   "musim": "Autumn",
-   "gambar": "res://assets/katalog/dry_grass.png",
-   "ukuran": [
-    23.4,
-    25.4
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 80,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Autumn.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/dry_grass.png",
-   "ukuran_asli": [
-    42.6,
-    46.2
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "red_daisies": {
-   "nama": "Red Daisies",
-   "kategori": "Nature",
-   "musim": "Autumn",
-   "gambar": "res://assets/katalog/red_daisies.png",
-   "ukuran": [
-    22.4,
-    25.1
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 80,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Autumn.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/red_daisies.png",
-   "ukuran_asli": [
-    40.8,
-    45.6
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "brown_grass": {
-   "nama": "Brown Grass",
-   "kategori": "Nature",
-   "musim": "Autumn",
-   "gambar": "res://assets/katalog/brown_grass.png",
-   "ukuran": [
-    21.8,
-    21.8
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 80,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Autumn.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/brown_grass.png",
-   "ukuran_asli": [
-    39.6,
-    39.6
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "dry_tuft": {
-   "nama": "Dry Tuft",
-   "kategori": "Nature",
-   "musim": "Autumn",
-   "gambar": "res://assets/katalog/dry_tuft.png",
-   "ukuran": [
-    22.4,
-    15.5
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 60,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Autumn.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/dry_tuft.png",
-   "ukuran_asli": [
-    40.8,
-    28.2
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "autumn_fern": {
-   "nama": "Autumn Fern",
-   "kategori": "Nature",
-   "musim": "Autumn",
-   "gambar": "res://assets/katalog/autumn_fern.png",
-   "ukuran": [
-    27.1,
-    28.4
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 100,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Autumn.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/autumn_fern.png",
-   "ukuran_asli": [
-    49.2,
-    51.6
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "toadstools": {
-   "nama": "Toadstools",
-   "kategori": "Nature",
-   "musim": "Autumn",
-   "gambar": "res://assets/katalog/toadstools.png",
-   "ukuran": [
-    21.5,
-    20.1
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 80,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Autumn.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/toadstools.png",
-   "ukuran_asli": [
-    39.0,
-    36.6
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "brown_mushrooms": {
-   "nama": "Brown Mushrooms",
-   "kategori": "Nature",
-   "musim": "Autumn",
-   "gambar": "res://assets/katalog/brown_mushrooms.png",
-   "ukuran": [
-    24.1,
-    22.8
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 80,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Autumn.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/brown_mushrooms.png",
-   "ukuran_asli": [
-    43.8,
-    41.4
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "acorns_and_leaves": {
-   "nama": "Acorns and Leaves",
-   "kategori": "Nature",
-   "musim": "Autumn",
-   "gambar": "res://assets/katalog/acorns_and_leaves.png",
-   "ukuran": [
-    26.1,
-    20.5
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 80,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Autumn.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/acorns_and_leaves.png",
-   "ukuran_asli": [
-    47.4,
-    37.2
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "big_toadstool": {
-   "nama": "Big Toadstool",
-   "kategori": "Nature",
-   "musim": "Autumn",
-   "gambar": "res://assets/katalog/big_toadstool.png",
-   "ukuran": [
-    18.5,
-    20.1
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 60,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Autumn.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/big_toadstool.png",
-   "ukuran_asli": [
-    33.6,
-    36.6
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "mushroom_cluster": {
-   "nama": "Mushroom Cluster",
-   "kategori": "Nature",
-   "musim": "Autumn",
-   "gambar": "res://assets/katalog/mushroom_cluster.png",
-   "ukuran": [
-    23.1,
-    21.1
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 80,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Autumn.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/mushroom_cluster.png",
-   "ukuran_asli": [
-    42.0,
-    38.4
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "acorns": {
-   "nama": "Acorns",
-   "kategori": "Nature",
-   "musim": "Autumn",
-   "gambar": "res://assets/katalog/acorns.png",
-   "ukuran": [
-    23.4,
-    16.2
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 70,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Autumn.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/acorns.png",
-   "ukuran_asli": [
-    42.6,
-    29.4
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "leaf_pile": {
-   "nama": "Leaf Pile",
-   "kategori": "Nature",
-   "musim": "Autumn",
-   "gambar": "res://assets/katalog/leaf_pile.png",
-   "ukuran": [
-    73.2,
-    51.6
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 220,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Autumn.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/leaf_pile.png",
-   "ukuran_asli": [
-    73.2,
-    51.6
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "golden_leaf_pile": {
-   "nama": "Golden Leaf Pile",
-   "kategori": "Nature",
-   "musim": "Autumn",
-   "gambar": "res://assets/katalog/golden_leaf_pile.png",
-   "ukuran": [
-    45.0,
-    31.2
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 130,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Autumn.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/golden_leaf_pile.png",
-   "ukuran_asli": [
-    45.0,
-    31.2
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "leafy_boulder": {
-   "nama": "Leafy Boulder",
-   "kategori": "Nature",
-   "musim": "Autumn",
-   "gambar": "res://assets/katalog/leafy_boulder.png",
-   "ukuran": [
-    75.6,
-    49.8
-   ],
-   "tapak": [
-    2,
-    1
-   ],
-   "lewat": false,
-   "harga": 220,
-   "kristal": 0,
-   "desk": "A natural decoration. Best in Autumn.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/leafy_boulder.png",
-   "ukuran_asli": [
-    75.6,
-    49.8
-   ],
-   "tapak_asli": [
-    2,
-    1
-   ]
-  },
-  "autumn_pebbles": {
-   "nama": "Autumn Pebbles",
-   "kategori": "Nature",
-   "musim": "Autumn",
-   "gambar": "res://assets/katalog/autumn_pebbles.png",
-   "ukuran": [
-    37.8,
-    25.2
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 110,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Autumn.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/autumn_pebbles.png",
-   "ukuran_asli": [
-    37.8,
-    25.2
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "snowy_pine": {
-   "nama": "Snowy Pine",
-   "kategori": "Nature",
-   "musim": "Winter",
-   "gambar": "res://assets/katalog/snowy_pine.png",
-   "ukuran": [
-    173.6,
-    248.2
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": false,
-   "harga": 830,
-   "kristal": 0,
-   "desk": "A decorative tree. Best in Winter.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/snowy_pine.png",
-   "ukuran_asli": [
-    60.0,
-    85.8
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "frosted_pine": {
-   "nama": "Frosted Pine",
-   "kategori": "Nature",
-   "musim": "Winter",
-   "gambar": "res://assets/katalog/frosted_pine.png",
-   "ukuran": [
-    190.9,
-    293.3
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": false,
-   "harga": 940,
-   "kristal": 0,
-   "desk": "A decorative tree. Best in Winter.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/frosted_pine.png",
-   "ukuran_asli": [
-    66.0,
-    101.4
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "dark_snowy_pine": {
-   "nama": "Dark Snowy Pine",
-   "kategori": "Nature",
-   "musim": "Winter",
-   "gambar": "res://assets/katalog/dark_snowy_pine.png",
-   "ukuran": [
-    185.7,
-    338.5
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": false,
-   "harga": 1000,
-   "kristal": 0,
-   "desk": "A decorative tree. Best in Winter.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/dark_snowy_pine.png",
-   "ukuran_asli": [
-    64.2,
-    117.0
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "snowy_oak": {
-   "nama": "Snowy Oak",
-   "kategori": "Nature",
-   "musim": "Winter",
-   "gambar": "res://assets/katalog/snowy_oak.png",
-   "ukuran": [
-    256.9,
-    312.4
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": false,
-   "harga": 1140,
-   "kristal": 0,
-   "desk": "A decorative tree. Best in Winter.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/snowy_oak.png",
-   "ukuran_asli": [
-    88.8,
-    108.0
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "snowy_birch": {
-   "nama": "Snowy Birch",
-   "kategori": "Nature",
-   "musim": "Winter",
-   "gambar": "res://assets/katalog/snowy_birch.png",
-   "ukuran": [
-    208.3,
-    322.8
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": false,
-   "harga": 1040,
-   "kristal": 0,
-   "desk": "A decorative tree. Best in Winter.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/snowy_birch.png",
-   "ukuran_asli": [
-    72.0,
-    111.6
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "holly_tree": {
-   "nama": "Holly Tree",
-   "kategori": "Nature",
-   "musim": "Winter",
-   "gambar": "res://assets/katalog/holly_tree.png",
-   "ukuran": [
-    267.3,
-    321.1
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": false,
-   "harga": 1170,
-   "kristal": 0,
-   "desk": "A decorative tree. Best in Winter.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/holly_tree.png",
-   "ukuran_asli": [
-    92.4,
-    111.0
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "frost_tree": {
-   "nama": "Frost Tree",
-   "kategori": "Nature",
-   "musim": "Winter",
-   "gambar": "res://assets/katalog/frost_tree.png",
-   "ukuran": [
-    244.7,
-    321.1
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": false,
-   "harga": 1120,
-   "kristal": 0,
-   "desk": "A decorative tree. Best in Winter.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/frost_tree.png",
-   "ukuran_asli": [
-    84.6,
-    111.0
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "small_snowy_pine": {
-   "nama": "Small Snowy Pine",
-   "kategori": "Nature",
-   "musim": "Winter",
-   "gambar": "res://assets/katalog/small_snowy_pine.png",
-   "ukuran": [
-    83.3,
-    121.5
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": false,
-   "harga": 350,
-   "kristal": 0,
-   "desk": "A decorative tree. Best in Winter.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/small_snowy_pine.png",
-   "ukuran_asli": [
-    43.2,
-    63.0
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "young_snowy_pine": {
-   "nama": "Young Snowy Pine",
-   "kategori": "Nature",
-   "musim": "Winter",
-   "gambar": "res://assets/katalog/young_snowy_pine.png",
-   "ukuran": [
-    104.8,
-    178.2
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": false,
-   "harga": 540,
-   "kristal": 0,
-   "desk": "A decorative tree. Best in Winter.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/young_snowy_pine.png",
-   "ukuran_asli": [
-    52.2,
-    88.8
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "snowy_stump": {
-   "nama": "Snowy Stump",
-   "kategori": "Nature",
-   "musim": "Winter",
-   "gambar": "res://assets/katalog/snowy_stump.png",
-   "ukuran": [
-    52.8,
-    48.0
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": false,
-   "harga": 180,
-   "kristal": 0,
-   "desk": "A natural decoration. Best in Winter.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/snowy_stump.png",
-   "ukuran_asli": [
-    52.8,
-    48.0
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "snow_capped_stump": {
-   "nama": "Snow Capped Stump",
-   "kategori": "Nature",
-   "musim": "Winter",
-   "gambar": "res://assets/katalog/snow_capped_stump.png",
-   "ukuran": [
-    59.4,
-    54.6
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": false,
-   "harga": 200,
-   "kristal": 0,
-   "desk": "A natural decoration. Best in Winter.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/snow_capped_stump.png",
-   "ukuran_asli": [
-    59.4,
-    54.6
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "big_snowy_stump": {
-   "nama": "Big Snowy Stump",
-   "kategori": "Nature",
-   "musim": "Winter",
-   "gambar": "res://assets/katalog/big_snowy_stump.png",
-   "ukuran": [
-    64.8,
-    57.0
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": false,
-   "harga": 220,
-   "kristal": 0,
-   "desk": "A natural decoration. Best in Winter.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/big_snowy_stump.png",
-   "ukuran_asli": [
-    64.8,
-    57.0
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "snowy_log": {
-   "nama": "Snowy Log",
-   "kategori": "Nature",
-   "musim": "Winter",
-   "gambar": "res://assets/katalog/snowy_log.png",
-   "ukuran": [
-    72.0,
-    58.2
-   ],
-   "tapak": [
-    2,
-    1
-   ],
-   "lewat": false,
-   "harga": 220,
-   "kristal": 0,
-   "desk": "A natural decoration. Best in Winter.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/snowy_log.png",
-   "ukuran_asli": [
-    72.0,
-    58.2
-   ],
-   "tapak_asli": [
-    2,
-    1
-   ]
-  },
-  "long_snowy_log": {
-   "nama": "Long Snowy Log",
-   "kategori": "Nature",
-   "musim": "Winter",
-   "gambar": "res://assets/katalog/long_snowy_log.png",
-   "ukuran": [
-    92.4,
-    60.0
-   ],
-   "tapak": [
-    2,
-    1
-   ],
-   "lewat": false,
-   "harga": 260,
-   "kristal": 0,
-   "desk": "A natural decoration. Best in Winter.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/long_snowy_log.png",
-   "ukuran_asli": [
-    92.4,
-    60.0
-   ],
-   "tapak_asli": [
-    2,
-    1
-   ]
-  },
-  "snowy_bush": {
-   "nama": "Snowy Bush",
-   "kategori": "Nature",
-   "musim": "Winter",
-   "gambar": "res://assets/katalog/snowy_bush.png",
-   "ukuran": [
-    64.2,
-    66.0
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": false,
-   "harga": 230,
-   "kristal": 0,
-   "desk": "A natural decoration. Best in Winter.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/snowy_bush.png",
-   "ukuran_asli": [
-    64.2,
-    66.0
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "holly_bush": {
-   "nama": "Holly Bush",
-   "kategori": "Nature",
-   "musim": "Winter",
-   "gambar": "res://assets/katalog/holly_bush.png",
-   "ukuran": [
-    67.8,
-    66.0
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": false,
-   "harga": 240,
-   "kristal": 0,
-   "desk": "A natural decoration. Best in Winter.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/holly_bush.png",
-   "ukuran_asli": [
-    67.8,
-    66.0
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "frosty_twigs": {
-   "nama": "Frosty Twigs",
-   "kategori": "Nature",
-   "musim": "Winter",
-   "gambar": "res://assets/katalog/frosty_twigs.png",
-   "ukuran": [
-    66.0,
-    66.0
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 230,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Winter.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/frosty_twigs.png",
-   "ukuran_asli": [
-    66.0,
-    66.0
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "winterberry_twigs": {
-   "nama": "Winterberry Twigs",
-   "kategori": "Nature",
-   "musim": "Winter",
-   "gambar": "res://assets/katalog/winterberry_twigs.png",
-   "ukuran": [
-    66.6,
-    73.2
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 240,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Winter.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/winterberry_twigs.png",
-   "ukuran_asli": [
-    66.6,
-    73.2
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "snow_bush": {
-   "nama": "Snow Bush",
-   "kategori": "Nature",
-   "musim": "Winter",
-   "gambar": "res://assets/katalog/snow_bush.png",
-   "ukuran": [
-    69.6,
-    76.8
-   ],
-   "tapak": [
-    2,
-    1
-   ],
-   "lewat": false,
-   "harga": 260,
-   "kristal": 0,
-   "desk": "A natural decoration. Best in Winter.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/snow_bush.png",
-   "ukuran_asli": [
-    69.6,
-    76.8
-   ],
-   "tapak_asli": [
-    2,
-    1
-   ]
-  },
-  "berry_holly_bush": {
-   "nama": "Berry Holly Bush",
-   "kategori": "Nature",
-   "musim": "Winter",
-   "gambar": "res://assets/katalog/berry_holly_bush.png",
-   "ukuran": [
-    69.0,
-    77.4
-   ],
-   "tapak": [
-    2,
-    1
-   ],
-   "lewat": false,
-   "harga": 260,
-   "kristal": 0,
-   "desk": "A natural decoration. Best in Winter.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/berry_holly_bush.png",
-   "ukuran_asli": [
-    69.0,
-    77.4
-   ],
-   "tapak_asli": [
-    2,
-    1
-   ]
-  },
-  "bare_twigs": {
-   "nama": "Bare Twigs",
-   "kategori": "Nature",
-   "musim": "Winter",
-   "gambar": "res://assets/katalog/bare_twigs.png",
-   "ukuran": [
-    66.0,
-    69.6
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 240,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Winter.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/bare_twigs.png",
-   "ukuran_asli": [
-    66.0,
-    69.6
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "red_berry_bush": {
-   "nama": "Red Berry Bush",
-   "kategori": "Nature",
-   "musim": "Winter",
-   "gambar": "res://assets/katalog/red_berry_bush.png",
-   "ukuran": [
-    70.8,
-    74.4
-   ],
-   "tapak": [
-    2,
-    1
-   ],
-   "lewat": false,
-   "harga": 260,
-   "kristal": 0,
-   "desk": "A natural decoration. Best in Winter.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/red_berry_bush.png",
-   "ukuran_asli": [
-    70.8,
-    74.4
-   ],
-   "tapak_asli": [
-    2,
-    1
-   ]
-  },
-  "snowdrops": {
-   "nama": "Snowdrops",
-   "kategori": "Nature",
-   "musim": "Winter",
-   "gambar": "res://assets/katalog/snowdrops.png",
-   "ukuran": [
-    23.4,
-    27.1
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 90,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Winter.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/snowdrops.png",
-   "ukuran_asli": [
-    42.6,
-    49.2
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "camellias": {
-   "nama": "Camellias",
-   "kategori": "Nature",
-   "musim": "Winter",
-   "gambar": "res://assets/katalog/camellias.png",
-   "ukuran": [
-    53.4,
-    54.6
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 190,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Winter.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/camellias.png",
-   "ukuran_asli": [
-    53.4,
-    54.6
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "hellebores": {
-   "nama": "Hellebores",
-   "kategori": "Nature",
-   "musim": "Winter",
-   "gambar": "res://assets/katalog/hellebores.png",
-   "ukuran": [
-    24.8,
-    29.7
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 100,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Winter.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/hellebores.png",
-   "ukuran_asli": [
-    45.0,
-    54.0
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "frost_grass": {
-   "nama": "Frost Grass",
-   "kategori": "Nature",
-   "musim": "Winter",
-   "gambar": "res://assets/katalog/frost_grass.png",
-   "ukuran": [
-    27.4,
-    26.7
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 100,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Winter.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/frost_grass.png",
-   "ukuran_asli": [
-    49.8,
-    48.6
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "winter_grass": {
-   "nama": "Winter Grass",
-   "kategori": "Nature",
-   "musim": "Winter",
-   "gambar": "res://assets/katalog/winter_grass.png",
-   "ukuran": [
-    28.4,
-    19.1
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 80,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Winter.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/winter_grass.png",
-   "ukuran_asli": [
-    51.6,
-    34.8
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "snowy_cattails": {
-   "nama": "Snowy Cattails",
-   "kategori": "Nature",
-   "musim": "Winter",
-   "gambar": "res://assets/katalog/snowy_cattails.png",
-   "ukuran": [
-    46.2,
-    61.8
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 180,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Winter.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/snowy_cattails.png",
-   "ukuran_asli": [
-    46.2,
-    61.8
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "holly_sprig": {
-   "nama": "Holly Sprig",
-   "kategori": "Nature",
-   "musim": "Winter",
-   "gambar": "res://assets/katalog/holly_sprig.png",
-   "ukuran": [
-    19.8,
-    23.4
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 80,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Winter.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/holly_sprig.png",
-   "ukuran_asli": [
-    36.0,
-    42.6
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "frost_fern": {
-   "nama": "Frost Fern",
-   "kategori": "Nature",
-   "musim": "Winter",
-   "gambar": "res://assets/katalog/frost_fern.png",
-   "ukuran": [
-    28.4,
-    28.7
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 100,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Winter.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/frost_fern.png",
-   "ukuran_asli": [
-    51.6,
-    52.2
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "snow_mushrooms": {
-   "nama": "Snow Mushrooms",
-   "kategori": "Nature",
-   "musim": "Winter",
-   "gambar": "res://assets/katalog/snow_mushrooms.png",
-   "ukuran": [
-    18.5,
-    18.8
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 60,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Winter.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/snow_mushrooms.png",
-   "ukuran_asli": [
-    33.6,
-    34.2
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "snow_pile": {
-   "nama": "Snow Pile",
-   "kategori": "Nature",
-   "musim": "Winter",
-   "gambar": "res://assets/katalog/snow_pile.png",
-   "ukuran": [
-    58.8,
-    24.0
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 130,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Winter.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/snow_pile.png",
-   "ukuran_asli": [
-    58.8,
-    24.0
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "snowdrift": {
-   "nama": "Snowdrift",
-   "kategori": "Nature",
-   "musim": "Winter",
-   "gambar": "res://assets/katalog/snowdrift.png",
-   "ukuran": [
-    67.8,
-    48.0
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 200,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Winter.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/snowdrift.png",
-   "ukuran_asli": [
-    67.8,
-    48.0
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "icicle_branch": {
-   "nama": "Icicle Branch",
-   "kategori": "Nature",
-   "musim": "Winter",
-   "gambar": "res://assets/katalog/icicle_branch.png",
-   "ukuran": [
-    62.4,
-    55.8
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 200,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Winter.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/icicle_branch.png",
-   "ukuran_asli": [
-    62.4,
-    55.8
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "frozen_branch": {
-   "nama": "Frozen Branch",
-   "kategori": "Nature",
-   "musim": "Winter",
-   "gambar": "res://assets/katalog/frozen_branch.png",
-   "ukuran": [
-    60.6,
-    58.8
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 210,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Winter.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/frozen_branch.png",
-   "ukuran_asli": [
-    60.6,
-    58.8
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "snowy_boulder": {
-   "nama": "Snowy Boulder",
-   "kategori": "Nature",
-   "musim": "Winter",
-   "gambar": "res://assets/katalog/snowy_boulder.png",
-   "ukuran": [
-    60.0,
-    53.4
-   ],
-   "tapak": [
-    2,
-    1
-   ],
-   "lewat": false,
-   "harga": 200,
-   "kristal": 0,
-   "desk": "A natural decoration. Best in Winter.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/snowy_boulder.png",
-   "ukuran_asli": [
-    60.0,
-    53.4
-   ],
-   "tapak_asli": [
-    2,
-    1
-   ]
-  },
-  "snowy_rocks": {
-   "nama": "Snowy Rocks",
-   "kategori": "Nature",
-   "musim": "Winter",
-   "gambar": "res://assets/katalog/snowy_rocks.png",
-   "ukuran": [
-    60.6,
-    43.2
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": false,
-   "harga": 180,
-   "kristal": 0,
-   "desk": "A natural decoration. Best in Winter.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/snowy_rocks.png",
-   "ukuran_asli": [
-    60.6,
-    43.2
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "snowy_rock": {
-   "nama": "Snowy Rock",
-   "kategori": "Nature",
-   "musim": "Winter",
-   "gambar": "res://assets/katalog/snowy_rock.png",
-   "ukuran": [
-    59.4,
-    51.6
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": false,
-   "harga": 200,
-   "kristal": 0,
-   "desk": "A natural decoration. Best in Winter.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/snowy_rock.png",
-   "ukuran_asli": [
-    59.4,
-    51.6
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
-  "frosty_pebbles": {
-   "nama": "Frosty Pebbles",
-   "kategori": "Nature",
-   "musim": "Winter",
-   "gambar": "res://assets/katalog/frosty_pebbles.png",
-   "ukuran": [
-    52.2,
-    36.6
-   ],
-   "tapak": [
-    1,
-    1
-   ],
-   "lewat": true,
-   "harga": 160,
-   "kristal": 0,
-   "desk": "A small plant you can walk through. Best in Winter.",
-   "tumpuk": 99,
-   "ikon": "res://assets/katalog/frosty_pebbles.png",
-   "ukuran_asli": [
-    52.2,
-    36.6
-   ],
-   "tapak_asli": [
-    1,
-    1
-   ]
-  },
   "bibit_wheat": {
    "nama": "Wheat Seeds",
    "kategori": "Seeds",
@@ -7404,6 +4128,2848 @@
    "tumpuk": 99,
    "desk": "From your farm animals (meat & leather: butcher coming soon).",
    "tetap": true
+  },
+  "summer_crystal_lantern_tree": {
+   "nama": "Crystal Lantern Tree",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_crystal_lantern_tree.png",
+   "ukuran": [
+    277.2,
+    290.0
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": false,
+   "harga": 1150,
+   "kristal": 0,
+   "desk": "A glowing summer tree. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_crystal_lantern_tree.png",
+   "ukuran_asli": [
+    277.2,
+    290.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_wisteria_shade_tree": {
+   "nama": "Wisteria Shade Tree",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_wisteria_shade_tree.png",
+   "ukuran": [
+    230.9,
+    290.0
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": false,
+   "harga": 1150,
+   "kristal": 0,
+   "desk": "A glowing summer tree. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_wisteria_shade_tree.png",
+   "ukuran_asli": [
+    230.9,
+    290.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_ember_maple_tree": {
+   "nama": "Ember Maple Tree",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_ember_maple_tree.png",
+   "ukuran": [
+    211.7,
+    290.0
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": false,
+   "harga": 1150,
+   "kristal": 0,
+   "desk": "A glowing summer tree. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_ember_maple_tree.png",
+   "ukuran_asli": [
+    211.7,
+    290.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_giant_glow_mushroom": {
+   "nama": "Giant Glow Mushroom",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_giant_glow_mushroom.png",
+   "ukuran": [
+    209.3,
+    290.0
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": false,
+   "harga": 1150,
+   "kristal": 0,
+   "desk": "A glowing summer tree. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_giant_glow_mushroom.png",
+   "ukuran_asli": [
+    209.3,
+    290.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_violet_weeping_willow": {
+   "nama": "Violet Weeping Willow",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_violet_weeping_willow.png",
+   "ukuran": [
+    241.2,
+    290.0
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": false,
+   "harga": 1150,
+   "kristal": 0,
+   "desk": "A glowing summer tree. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_violet_weeping_willow.png",
+   "ukuran_asli": [
+    241.2,
+    290.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_ember_palm": {
+   "nama": "Ember Palm",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_ember_palm.png",
+   "ukuran": [
+    225.4,
+    290.0
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": false,
+   "harga": 1150,
+   "kristal": 0,
+   "desk": "A glowing summer tree. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_ember_palm.png",
+   "ukuran_asli": [
+    225.4,
+    290.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_heartflame_plant": {
+   "nama": "Heartflame Plant",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_heartflame_plant.png",
+   "ukuran": [
+    94.1,
+    88.6
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": false,
+   "harga": 250,
+   "kristal": 0,
+   "desk": "A glowing summer plant. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_heartflame_plant.png",
+   "ukuran_asli": [
+    94.1,
+    88.6
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_amethyst_crystal_plant": {
+   "nama": "Amethyst Crystal Plant",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_amethyst_crystal_plant.png",
+   "ukuran": [
+    74.3,
+    86.9
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": false,
+   "harga": 250,
+   "kristal": 0,
+   "desk": "A glowing summer plant. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_amethyst_crystal_plant.png",
+   "ukuran_asli": [
+    74.3,
+    86.9
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_shadow_calla": {
+   "nama": "Shadow Calla",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_shadow_calla.png",
+   "ukuran": [
+    67.6,
+    84.8
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": false,
+   "harga": 240,
+   "kristal": 0,
+   "desk": "A glowing summer plant. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_shadow_calla.png",
+   "ukuran_asli": [
+    67.6,
+    84.8
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_glowbell": {
+   "nama": "Glowbell",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_glowbell.png",
+   "ukuran": [
+    68.9,
+    87.4
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": false,
+   "harga": 250,
+   "kristal": 0,
+   "desk": "A glowing summer plant. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_glowbell.png",
+   "ukuran_asli": [
+    68.9,
+    87.4
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_ember_leaf_bush": {
+   "nama": "Ember Leaf Bush",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_ember_leaf_bush.png",
+   "ukuran": [
+    79.8,
+    84.4
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": false,
+   "harga": 240,
+   "kristal": 0,
+   "desk": "A glowing summer plant. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_ember_leaf_bush.png",
+   "ukuran_asli": [
+    79.8,
+    84.4
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_ember_lotus": {
+   "nama": "Ember Lotus",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_ember_lotus.png",
+   "ukuran": [
+    82.4,
+    68.5
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 210,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_ember_lotus.png",
+   "ukuran_asli": [
+    82.4,
+    68.5
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_sunorb_plant": {
+   "nama": "Sunorb Plant",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_sunorb_plant.png",
+   "ukuran": [
+    56.7,
+    86.5
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": false,
+   "harga": 250,
+   "kristal": 0,
+   "desk": "A glowing summer plant. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_sunorb_plant.png",
+   "ukuran_asli": [
+    56.7,
+    86.5
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_violet_bush": {
+   "nama": "Violet Bush",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_violet_bush.png",
+   "ukuran": [
+    76.0,
+    73.5
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": false,
+   "harga": 220,
+   "kristal": 0,
+   "desk": "A glowing summer plant. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_violet_bush.png",
+   "ukuran_asli": [
+    76.0,
+    73.5
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_night_roses": {
+   "nama": "Night Roses",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_night_roses.png",
+   "ukuran": [
+    70.5,
+    71.8
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": false,
+   "harga": 210,
+   "kristal": 0,
+   "desk": "A glowing summer plant. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_night_roses.png",
+   "ukuran_asli": [
+    70.5,
+    71.8
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_ember_cactus": {
+   "nama": "Ember Cactus",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_ember_cactus.png",
+   "ukuran": [
+    61.3,
+    71.0
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": false,
+   "harga": 210,
+   "kristal": 0,
+   "desk": "A glowing summer plant. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_ember_cactus.png",
+   "ukuran_asli": [
+    61.3,
+    71.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_orange_lilies": {
+   "nama": "Orange Lilies",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_orange_lilies.png",
+   "ukuran": [
+    64.7,
+    64.3
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 200,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_orange_lilies.png",
+   "ukuran_asli": [
+    64.7,
+    64.3
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_crystal_agave": {
+   "nama": "Crystal Agave",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_crystal_agave.png",
+   "ukuran": [
+    67.2,
+    71.8
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": false,
+   "harga": 210,
+   "kristal": 0,
+   "desk": "A glowing summer plant. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_crystal_agave.png",
+   "ukuran_asli": [
+    67.2,
+    71.8
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_violet_patch": {
+   "nama": "Violet Patch",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_violet_patch.png",
+   "ukuran": [
+    57.9,
+    55.0
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 180,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_violet_patch.png",
+   "ukuran_asli": [
+    57.9,
+    55.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_glowcap_cluster": {
+   "nama": "Glowcap Cluster",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_glowcap_cluster.png",
+   "ukuran": [
+    65.5,
+    64.7
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 200,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_glowcap_cluster.png",
+   "ukuran_asli": [
+    65.5,
+    64.7
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_rose_bellflower": {
+   "nama": "Rose Bellflower",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_rose_bellflower.png",
+   "ukuran": [
+    46.6,
+    71.4
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": false,
+   "harga": 210,
+   "kristal": 0,
+   "desk": "A glowing summer plant. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_rose_bellflower.png",
+   "ukuran_asli": [
+    46.6,
+    71.4
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_yellow_starflowers": {
+   "nama": "Yellow Starflowers",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_yellow_starflowers.png",
+   "ukuran": [
+    46.6,
+    68.5
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 210,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_yellow_starflowers.png",
+   "ukuran_asli": [
+    46.6,
+    68.5
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_bloodbell_bush": {
+   "nama": "Bloodbell Bush",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_bloodbell_bush.png",
+   "ukuran": [
+    60.5,
+    65.5
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 200,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_bloodbell_bush.png",
+   "ukuran_asli": [
+    60.5,
+    65.5
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_spirit_orb_vine": {
+   "nama": "Spirit Orb Vine",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_spirit_orb_vine.png",
+   "ukuran": [
+    44.5,
+    66.8
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 200,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_spirit_orb_vine.png",
+   "ukuran_asli": [
+    44.5,
+    66.8
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_dusk_sunflower": {
+   "nama": "Dusk Sunflower",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_dusk_sunflower.png",
+   "ukuran": [
+    40.3,
+    60.1
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 190,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_dusk_sunflower.png",
+   "ukuran_asli": [
+    40.3,
+    60.1
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_red_hibiscus": {
+   "nama": "Red Hibiscus",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_red_hibiscus.png",
+   "ukuran": [
+    39.5,
+    59.2
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 190,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_red_hibiscus.png",
+   "ukuran_asli": [
+    39.5,
+    59.2
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_moon_lily": {
+   "nama": "Moon Lily",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_moon_lily.png",
+   "ukuran": [
+    47.9,
+    55.0
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 180,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_moon_lily.png",
+   "ukuran_asli": [
+    47.9,
+    55.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_ember_tulip": {
+   "nama": "Ember Tulip",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_ember_tulip.png",
+   "ukuran": [
+    29.4,
+    55.4
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 180,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_ember_tulip.png",
+   "ukuran_asli": [
+    29.4,
+    55.4
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_tiger_lilies": {
+   "nama": "Tiger Lilies",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_tiger_lilies.png",
+   "ukuran": [
+    39.5,
+    56.3
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 180,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_tiger_lilies.png",
+   "ukuran_asli": [
+    39.5,
+    56.3
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_morning_glory": {
+   "nama": "Morning Glory",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_morning_glory.png",
+   "ukuran": [
+    47.0,
+    52.5
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 170,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_morning_glory.png",
+   "ukuran_asli": [
+    47.0,
+    52.5
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_wild_lavender": {
+   "nama": "Wild Lavender",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_wild_lavender.png",
+   "ukuran": [
+    52.5,
+    58.0
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 180,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_wild_lavender.png",
+   "ukuran_asli": [
+    52.5,
+    58.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_lavender_bush": {
+   "nama": "Lavender Bush",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_lavender_bush.png",
+   "ukuran": [
+    43.2,
+    55.4
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 180,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_lavender_bush.png",
+   "ukuran_asli": [
+    43.2,
+    55.4
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_golden_calla": {
+   "nama": "Golden Calla",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_golden_calla.png",
+   "ukuran": [
+    45.0,
+    56.3
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 180,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_golden_calla.png",
+   "ukuran_asli": [
+    45.0,
+    56.3
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_crimson_bromeliad": {
+   "nama": "Crimson Bromeliad",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_crimson_bromeliad.png",
+   "ukuran": [
+    46.2,
+    53.3
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 170,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_crimson_bromeliad.png",
+   "ukuran_asli": [
+    46.2,
+    53.3
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_white_star_lily": {
+   "nama": "White Star Lily",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_white_star_lily.png",
+   "ukuran": [
+    47.0,
+    54.6
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 180,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_white_star_lily.png",
+   "ukuran_asli": [
+    47.0,
+    54.6
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_violet_orb_flower": {
+   "nama": "Violet Orb Flower",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_violet_orb_flower.png",
+   "ukuran": [
+    48.3,
+    57.5
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 180,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_violet_orb_flower.png",
+   "ukuran_asli": [
+    48.3,
+    57.5
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_purple_lupine": {
+   "nama": "Purple Lupine",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_purple_lupine.png",
+   "ukuran": [
+    40.3,
+    58.4
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 180,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_purple_lupine.png",
+   "ukuran_asli": [
+    40.3,
+    58.4
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_dusk_grass": {
+   "nama": "Dusk Grass",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_dusk_grass.png",
+   "ukuran": [
+    45.4,
+    37.0
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 140,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_dusk_grass.png",
+   "ukuran_asli": [
+    45.4,
+    37.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_red_fern": {
+   "nama": "Red Fern",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_red_fern.png",
+   "ukuran": [
+    41.2,
+    42.0
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 150,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_red_fern.png",
+   "ukuran_asli": [
+    41.2,
+    42.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_dark_hosta": {
+   "nama": "Dark Hosta",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_dark_hosta.png",
+   "ukuran": [
+    48.7,
+    40.7
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 140,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_dark_hosta.png",
+   "ukuran_asli": [
+    48.7,
+    40.7
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_plum_mushrooms": {
+   "nama": "Plum Mushrooms",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_plum_mushrooms.png",
+   "ukuran": [
+    38.7,
+    43.3
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 150,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_plum_mushrooms.png",
+   "ukuran_asli": [
+    38.7,
+    43.3
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_ember_berry_sprout": {
+   "nama": "Ember Berry Sprout",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_ember_berry_sprout.png",
+   "ukuran": [
+    36.5,
+    48.3
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 160,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_ember_berry_sprout.png",
+   "ukuran_asli": [
+    36.5,
+    48.3
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_night_berries": {
+   "nama": "Night Berries",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_night_berries.png",
+   "ukuran": [
+    30.6,
+    40.3
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 140,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_night_berries.png",
+   "ukuran_asli": [
+    30.6,
+    40.3
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_shadow_grass": {
+   "nama": "Shadow Grass",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_shadow_grass.png",
+   "ukuran": [
+    39.9,
+    42.8
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 150,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_shadow_grass.png",
+   "ukuran_asli": [
+    39.9,
+    42.8
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_violet_clover": {
+   "nama": "Violet Clover",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_violet_clover.png",
+   "ukuran": [
+    55.0,
+    47.0
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 160,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_violet_clover.png",
+   "ukuran_asli": [
+    55.0,
+    47.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_ember_blossom": {
+   "nama": "Ember Blossom",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_ember_blossom.png",
+   "ukuran": [
+    38.6,
+    40.7
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 140,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_ember_blossom.png",
+   "ukuran_asli": [
+    38.6,
+    40.7
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_crimson_grass": {
+   "nama": "Crimson Grass",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_crimson_grass.png",
+   "ukuran": [
+    43.3,
+    43.3
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 150,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_crimson_grass.png",
+   "ukuran_asli": [
+    43.3,
+    43.3
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_ember_sprigs": {
+   "nama": "Ember Sprigs",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_ember_sprigs.png",
+   "ukuran": [
+    37.4,
+    39.9
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 140,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_ember_sprigs.png",
+   "ukuran_asli": [
+    37.4,
+    39.9
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_violets": {
+   "nama": "Violets",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_violets.png",
+   "ukuran": [
+    31.5,
+    36.5
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 140,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_violets.png",
+   "ukuran_asli": [
+    31.5,
+    36.5
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_green_shrub": {
+   "nama": "Green Shrub",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_green_shrub.png",
+   "ukuran": [
+    39.0,
+    38.6
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 140,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_green_shrub.png",
+   "ukuran_asli": [
+    39.0,
+    38.6
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_candle_reed": {
+   "nama": "Candle Reed",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_candle_reed.png",
+   "ukuran": [
+    33.6,
+    44.5
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 150,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_candle_reed.png",
+   "ukuran_asli": [
+    33.6,
+    44.5
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_starfire_tree": {
+   "nama": "Starfire Tree",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_starfire_tree.png",
+   "ukuran": [
+    252.4,
+    290.0
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": false,
+   "harga": 1150,
+   "kristal": 0,
+   "desk": "A glowing summer tree. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_starfire_tree.png",
+   "ukuran_asli": [
+    252.4,
+    290.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_flame_maple_tree": {
+   "nama": "Flame Maple Tree",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_flame_maple_tree.png",
+   "ukuran": [
+    225.1,
+    290.0
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": false,
+   "harga": 1150,
+   "kristal": 0,
+   "desk": "A glowing summer tree. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_flame_maple_tree.png",
+   "ukuran_asli": [
+    225.1,
+    290.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_wisteria_willow": {
+   "nama": "Wisteria Willow",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_wisteria_willow.png",
+   "ukuran": [
+    247.2,
+    290.0
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": false,
+   "harga": 1150,
+   "kristal": 0,
+   "desk": "A glowing summer tree. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_wisteria_willow.png",
+   "ukuran_asli": [
+    247.2,
+    290.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_fire_vine": {
+   "nama": "Fire Vine",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_fire_vine.png",
+   "ukuran": [
+    89.1,
+    116.8
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": false,
+   "harga": 310,
+   "kristal": 0,
+   "desk": "A glowing summer plant. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_fire_vine.png",
+   "ukuran_asli": [
+    89.1,
+    116.8
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_flame_bush": {
+   "nama": "Flame Bush",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_flame_bush.png",
+   "ukuran": [
+    87.4,
+    108.4
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": false,
+   "harga": 290,
+   "kristal": 0,
+   "desk": "A glowing summer plant. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_flame_bush.png",
+   "ukuran_asli": [
+    87.4,
+    108.4
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_blue_bellflower": {
+   "nama": "Blue Bellflower",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_blue_bellflower.png",
+   "ukuran": [
+    57.1,
+    92.8
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": false,
+   "harga": 260,
+   "kristal": 0,
+   "desk": "A glowing summer plant. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_blue_bellflower.png",
+   "ukuran_asli": [
+    57.1,
+    92.8
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_blue_glow_mushrooms": {
+   "nama": "Blue Glow Mushrooms",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_blue_glow_mushrooms.png",
+   "ukuran": [
+    60.9,
+    80.2
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": false,
+   "harga": 230,
+   "kristal": 0,
+   "desk": "A glowing summer plant. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_blue_glow_mushrooms.png",
+   "ukuran_asli": [
+    60.9,
+    80.2
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_ember_shrub": {
+   "nama": "Ember Shrub",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_ember_shrub.png",
+   "ukuran": [
+    60.5,
+    61.3
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 190,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_ember_shrub.png",
+   "ukuran_asli": [
+    60.5,
+    61.3
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_ruby_leaf_plant": {
+   "nama": "Ruby Leaf Plant",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_ruby_leaf_plant.png",
+   "ukuran": [
+    65.9,
+    65.9
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 200,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_ruby_leaf_plant.png",
+   "ukuran_asli": [
+    65.9,
+    65.9
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_violet_bloom": {
+   "nama": "Violet Bloom",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_violet_bloom.png",
+   "ukuran": [
+    62.2,
+    64.7
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 200,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_violet_bloom.png",
+   "ukuran_asli": [
+    62.2,
+    64.7
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_amber_flowers": {
+   "nama": "Amber Flowers",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_amber_flowers.png",
+   "ukuran": [
+    46.6,
+    63.0
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 190,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_amber_flowers.png",
+   "ukuran_asli": [
+    46.6,
+    63.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_eye_blossoms": {
+   "nama": "Eye Blossoms",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_eye_blossoms.png",
+   "ukuran": [
+    52.5,
+    63.4
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 190,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_eye_blossoms.png",
+   "ukuran_asli": [
+    52.5,
+    63.4
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_fire_lily": {
+   "nama": "Fire Lily",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_fire_lily.png",
+   "ukuran": [
+    55.0,
+    59.2
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 190,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_fire_lily.png",
+   "ukuran_asli": [
+    55.0,
+    59.2
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_shadow_bells": {
+   "nama": "Shadow Bells",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_shadow_bells.png",
+   "ukuran": [
+    40.8,
+    68.9
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 210,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_shadow_bells.png",
+   "ukuran_asli": [
+    40.8,
+    68.9
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_amber_bush": {
+   "nama": "Amber Bush",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_amber_bush.png",
+   "ukuran": [
+    73.1,
+    62.6
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 190,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_amber_bush.png",
+   "ukuran_asli": [
+    73.1,
+    62.6
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_violet_crystal_lotus": {
+   "nama": "Violet Crystal Lotus",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_violet_crystal_lotus.png",
+   "ukuran": [
+    60.5,
+    64.7
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 200,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_violet_crystal_lotus.png",
+   "ukuran_asli": [
+    60.5,
+    64.7
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_spotted_mushroom": {
+   "nama": "Spotted Mushroom",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_spotted_mushroom.png",
+   "ukuran": [
+    39.0,
+    51.2
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 170,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_spotted_mushroom.png",
+   "ukuran_asli": [
+    39.0,
+    51.2
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_red_cap_mushrooms": {
+   "nama": "Red Cap Mushrooms",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_red_cap_mushrooms.png",
+   "ukuran": [
+    85.2,
+    72.2
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": false,
+   "harga": 210,
+   "kristal": 0,
+   "desk": "A glowing summer plant. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_red_cap_mushrooms.png",
+   "ukuran_asli": [
+    85.2,
+    72.2
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_toadstool_cluster": {
+   "nama": "Toadstool Cluster",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_toadstool_cluster.png",
+   "ukuran": [
+    56.7,
+    63.4
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 190,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_toadstool_cluster.png",
+   "ukuran_asli": [
+    56.7,
+    63.4
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_glowing_mushroom": {
+   "nama": "Glowing Mushroom",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_glowing_mushroom.png",
+   "ukuran": [
+    52.1,
+    72.2
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": false,
+   "harga": 210,
+   "kristal": 0,
+   "desk": "A glowing summer plant. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_glowing_mushroom.png",
+   "ukuran_asli": [
+    52.1,
+    72.2
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_purple_mushrooms": {
+   "nama": "Purple Mushrooms",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_purple_mushrooms.png",
+   "ukuran": [
+    39.5,
+    50.8
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 170,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_purple_mushrooms.png",
+   "ukuran_asli": [
+    39.5,
+    50.8
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_blue_mushrooms": {
+   "nama": "Blue Mushrooms",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_blue_mushrooms.png",
+   "ukuran": [
+    53.8,
+    62.2
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 190,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_blue_mushrooms.png",
+   "ukuran_asli": [
+    53.8,
+    62.2
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_amber_mushrooms": {
+   "nama": "Amber Mushrooms",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_amber_mushrooms.png",
+   "ukuran": [
+    32.8,
+    44.1
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 150,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_amber_mushrooms.png",
+   "ukuran_asli": [
+    32.8,
+    44.1
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_dark_eye_blossoms": {
+   "nama": "Dark Eye Blossoms",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_dark_eye_blossoms.png",
+   "ukuran": [
+    63.0,
+    60.9
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 190,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_dark_eye_blossoms.png",
+   "ukuran_asli": [
+    63.0,
+    60.9
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_crimson_crystal_plant": {
+   "nama": "Crimson Crystal Plant",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_crimson_crystal_plant.png",
+   "ukuran": [
+    55.0,
+    63.4
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 190,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_crimson_crystal_plant.png",
+   "ukuran_asli": [
+    55.0,
+    63.4
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_violet_flowers": {
+   "nama": "Violet Flowers",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_violet_flowers.png",
+   "ukuran": [
+    52.5,
+    61.3
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 190,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_violet_flowers.png",
+   "ukuran_asli": [
+    52.5,
+    61.3
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_fire_leaf_plant": {
+   "nama": "Fire Leaf Plant",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_fire_leaf_plant.png",
+   "ukuran": [
+    50.8,
+    59.2
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 190,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_fire_leaf_plant.png",
+   "ukuran_asli": [
+    50.8,
+    59.2
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_orange_flower_bush": {
+   "nama": "Orange Flower Bush",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_orange_flower_bush.png",
+   "ukuran": [
+    72.7,
+    47.5
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 160,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_orange_flower_bush.png",
+   "ukuran_asli": [
+    72.7,
+    47.5
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_violet_lotus": {
+   "nama": "Violet Lotus",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_violet_lotus.png",
+   "ukuran": [
+    69.2,
+    55.4
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 180,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_violet_lotus.png",
+   "ukuran_asli": [
+    69.2,
+    55.4
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_red_eye_flower": {
+   "nama": "Red Eye Flower",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_red_eye_flower.png",
+   "ukuran": [
+    52.0,
+    57.5
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 180,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_red_eye_flower.png",
+   "ukuran_asli": [
+    52.0,
+    57.5
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_rose_buds": {
+   "nama": "Rose Buds",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_rose_buds.png",
+   "ukuran": [
+    42.9,
+    62.6
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 190,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_rose_buds.png",
+   "ukuran_asli": [
+    42.9,
+    62.6
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_summer_sunflower": {
+   "nama": "Summer Sunflower",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_summer_sunflower.png",
+   "ukuran": [
+    48.7,
+    66.4
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 200,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_summer_sunflower.png",
+   "ukuran_asli": [
+    48.7,
+    66.4
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_blue_glowbells": {
+   "nama": "Blue Glowbells",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_blue_glowbells.png",
+   "ukuran": [
+    53.7,
+    63.8
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 200,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_blue_glowbells.png",
+   "ukuran_asli": [
+    53.7,
+    63.8
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_lavender_sprigs": {
+   "nama": "Lavender Sprigs",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_lavender_sprigs.png",
+   "ukuran": [
+    57.6,
+    60.5
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 190,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_lavender_sprigs.png",
+   "ukuran_asli": [
+    57.6,
+    60.5
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_red_berry_stems": {
+   "nama": "Red Berry Stems",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_red_berry_stems.png",
+   "ukuran": [
+    42.0,
+    68.5
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 210,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_red_berry_stems.png",
+   "ukuran_asli": [
+    42.0,
+    68.5
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_forget_me_nots": {
+   "nama": "Forget-me-nots",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_forget_me_nots.png",
+   "ukuran": [
+    50.4,
+    64.3
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 200,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_forget_me_nots.png",
+   "ukuran_asli": [
+    50.4,
+    64.3
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_crimson_star_flower": {
+   "nama": "Crimson Star Flower",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_crimson_star_flower.png",
+   "ukuran": [
+    47.9,
+    61.3
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 190,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_crimson_star_flower.png",
+   "ukuran_asli": [
+    47.9,
+    61.3
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_pink_blossoms": {
+   "nama": "Pink Blossoms",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_pink_blossoms.png",
+   "ukuran": [
+    45.4,
+    66.4
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 200,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_pink_blossoms.png",
+   "ukuran_asli": [
+    45.4,
+    66.4
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_shadow_bellvine": {
+   "nama": "Shadow Bellvine",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_shadow_bellvine.png",
+   "ukuran": [
+    64.6,
+    68.0
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 200,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_shadow_bellvine.png",
+   "ukuran_asli": [
+    64.6,
+    68.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_red_cactus": {
+   "nama": "Red Cactus",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_red_cactus.png",
+   "ukuran": [
+    50.0,
+    60.9
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 190,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_red_cactus.png",
+   "ukuran_asli": [
+    50.0,
+    60.9
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_pumpkin_cactus": {
+   "nama": "Pumpkin Cactus",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_pumpkin_cactus.png",
+   "ukuran": [
+    49.2,
+    50.0
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 170,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_pumpkin_cactus.png",
+   "ukuran_asli": [
+    49.2,
+    50.0
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_violet_crystal_leaf": {
+   "nama": "Violet Crystal Leaf",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_violet_crystal_leaf.png",
+   "ukuran": [
+    57.2,
+    62.2
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 190,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_violet_crystal_leaf.png",
+   "ukuran_asli": [
+    57.2,
+    62.2
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_fire_blossoms": {
+   "nama": "Fire Blossoms",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_fire_blossoms.png",
+   "ukuran": [
+    55.0,
+    60.9
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 190,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_fire_blossoms.png",
+   "ukuran_asli": [
+    55.0,
+    60.9
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_moon_blossom": {
+   "nama": "Moon Blossom",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_moon_blossom.png",
+   "ukuran": [
+    57.1,
+    58.4
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 180,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_moon_blossom.png",
+   "ukuran_asli": [
+    57.1,
+    58.4
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_red_poppy": {
+   "nama": "Red Poppy",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_red_poppy.png",
+   "ukuran": [
+    42.0,
+    60.9
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 190,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_red_poppy.png",
+   "ukuran_asli": [
+    42.0,
+    60.9
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_blue_blossoms": {
+   "nama": "Blue Blossoms",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_blue_blossoms.png",
+   "ukuran": [
+    46.6,
+    56.3
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 180,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_blue_blossoms.png",
+   "ukuran_asli": [
+    46.6,
+    56.3
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
+  },
+  "summer_flame_reeds": {
+   "nama": "Flame Reeds",
+   "kategori": "Nature",
+   "musim": "Summer",
+   "gambar": "res://assets/katalog/summer_flame_reeds.png",
+   "ukuran": [
+    50.0,
+    58.4
+   ],
+   "tapak": [
+    1,
+    1
+   ],
+   "lewat": true,
+   "harga": 180,
+   "kristal": 0,
+   "desk": "A small plant you can walk through. Best in Summer.",
+   "tumpuk": 99,
+   "ikon": "res://assets/katalog/summer_flame_reeds.png",
+   "ukuran_asli": [
+    50.0,
+    58.4
+   ],
+   "tapak_asli": [
+    1,
+    1
+   ],
+   "sumber": "flora_panas"
   }
  },
  "tanaman": {

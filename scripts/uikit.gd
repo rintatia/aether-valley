@@ -1,5 +1,5 @@
 extends Node
-## Autoload "UIKit": tema, font pixel (Pixelta), kotak/tombol bergaya piksel, tata letak aset UI.
+## Autoload "UIKit": tema, font pixel (Pixel Life), kotak/tombol bergaya piksel, tata letak aset UI.
 ## Semua gambar UI = pixel art asli (grid kecil) yang ditampilkan NEAREST -> tajam.
 
 var font: FontFile
@@ -15,8 +15,8 @@ const CREAM: Color = Color("#F8F1EA")
 
 
 func _ready() -> void:
-	# huruf: Pixelta (Blankids Studio, lisensi pribadi) untuk semua teks, huruf & angka
-	font = load("res://assets/font/Pixelta.ttf") as FontFile
+	# huruf: Pixel Life (v8) untuk semua teks, huruf & angka
+	font = load("res://assets/font/PixelLife.ttf") as FontFile
 	font.antialiasing = TextServer.FONT_ANTIALIASING_NONE
 	font.hinting = TextServer.HINTING_NONE
 	font.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
@@ -371,7 +371,7 @@ func center_v(l: Label, box_pos: Vector2, box_size: Vector2) -> void:
 	var lh: float = f.get_ascent(fs) + f.get_descent(fs)
 	var h: float = maxf(box_size.y, lh + 2.0)
 	# pusat visual huruf kapital/angka (tinggi 0.66 em) vs pusat baris
-	var shift: float = (f.get_ascent(fs) - f.get_descent(fs) - 0.661 * fs) / 2.0
+	var shift: float = (f.get_ascent(fs) - f.get_descent(fs) - 0.6875 * fs) / 2.0
 	l.size = Vector2(box_size.x, h)
 	l.position = Vector2(box_pos.x, box_pos.y + (box_size.y - h) / 2.0 - shift)
 

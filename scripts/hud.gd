@@ -2,7 +2,7 @@ extends CanvasLayer
 ## HUD permainan: status bar (siang/malam), setting + buku (kiri atas), shortcut bar + peta + tas (bawah),
 ## popup tas (5x5, 10 halaman), peta, buku, setting. Semua tombol bisa ditekan.
 
-const STATUS_W: float = 540.0
+const STATUS_W: float = 760.0
 const BAR_W: float = 780.0     # shortcut 15 slot (+ tas & tong sampah)
 const ICON_SET: float = 64.0   # semua ikon HUD muat dalam kotak yang sama
 const ICON_BIG: float = 64.0
@@ -20,6 +20,8 @@ var lb_coin: Label
 var lb_crystal: Label
 var badge: TextureRect          # roda musim (diputar ke musim sekarang)
 var badge_now: String = ""
+var badge_q: Array[TextureRect] = []
+var badge_tw: Tween
 var coin_cells: Array[Label] = []
 var crystal_cells: Array[Label] = []
 var btn_short: TextureButton
@@ -161,15 +163,14 @@ func _build_status() -> void:
 	UIKit.place(badge, sz, L["roda"] as Array)
 	badge.pivot_offset = badge.size / 2.0
 	status.add_child(badge)
-	# penunjuk musim (segitiga emas di atas roda): musim yang berada di bawahnya = musim sekarang
-	var ptr: Control = Control.new()
-	ptr.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	ptr.position = badge.position + Vector2(badge.size.x / 2.0, -2.0)
-	ptr.draw.connect(func() -> void:
-		var k: float = badge.size.x * 0.09
-		ptr.draw_colored_polygon(PackedVector2Array([Vector2(-k - 2, -2), Vector2(k + 2, -2), Vector2(0, k * 1.3 + 2)]), Color("#43251D"))
-		ptr.draw_colored_polygon(PackedVector2Array([Vector2(-k, 0), Vector2(k, 0), Vector2(0, k * 1.3)]), Color("#FFC43D")))
-	status.add_child(ptr)
+	# roda tidak berputar: kuadran musim sekarang menyala (berdenyut lembut), kuadran lain redup
+	for i: int in range(4):
+		var q: TextureRect = UIKit.image_hq("res://assets/ui/roda3_q%d.png" % i, 10.0)
+		q.custom_minimum_size = Vector2.ZERO
+		UIKit.place(q, sz, L["roda"] as Array)
+		q.visible = false
+		status.add_child(q)
+		badge_q.append(q)
 	var fl: TextureRect = UIKit.image_hq("res://assets/ui/status3_bunga.png", 10.0)
 	fl.custom_minimum_size = Vector2.ZERO
 	UIKit.place(fl, sz, L["bunga"] as Array)
@@ -211,8 +212,7 @@ func _fill_cells(cells: Array[Label], v: int) -> void:
 		cells[i].text = t[k] if k >= 0 and k < t.length() else ""
 
 
-## Musim sekarang diputar ke bawah penunjuk (atas).
-const SEASON_ANGLE: Dictionary = {"spring": 45.0, "summer": -45.0, "autumn": 135.0, "winter": -135.0}
+## Roda musim: kuadran musim sekarang menyala.
 
 
 func _refresh_status(force: bool = false) -> void:
@@ -239,12 +239,21 @@ func _refresh_status(force: bool = false) -> void:
 	if sn != badge_now:
 		var first: bool = badge_now == ""
 		badge_now = sn
-		var to: float = deg_to_rad(float(SEASON_ANGLE.get(sn, 0.0)))
-		if first or force:
-			badge.rotation = to
-		else:
-			var tw: Tween = badge.create_tween()
-			tw.tween_property(badge, "rotation", badge.rotation + wrapf(to - badge.rotation, -PI, PI), 1.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		var idx: int = Game.season_index()
+		for i: int in range(badge_q.size()):
+			badge_q[i].visible = i == idx
+		if badge_tw != null and badge_tw.is_valid():
+			badge_tw.kill()
+		var q: TextureRect = badge_q[idx]
+		q.modulate.a = 0.0 if not first else 1.0
+		badge_tw = q.create_tween()
+		if not first:
+			badge_tw.tween_property(q, "modulate:a", 1.0, 0.6)
+		badge_tw.tween_callback(func() -> void:
+			var lp: Tween = q.create_tween().set_loops()
+			lp.tween_property(q, "modulate:a", 0.7, 0.9).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+			lp.tween_property(q, "modulate:a", 1.0, 0.9).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+			badge_tw = lp)
 
 
 # ---------------- level pemain: bar merah tipis di bawah layar ----------------
@@ -679,9 +688,9 @@ func _ids_in(cat: String) -> Array[String]:
 		if str((Game.ITEMS[k] as Dictionary).get("kategori", "")) == cat:
 			out.append(k)
 	if cat == "Nature":
-		var order: Dictionary = {"Spring": 0, "Autumn": 1, "Winter": 2}
+		var order: Dictionary = {"Spring": 0, "Summer": 1, "Autumn": 2, "Winter": 3}
 		out.sort_custom(func(a: String, b: String) -> bool:
-			return int(order.get(str(Game.item(a).get("musim", "")), 3)) < int(order.get(str(Game.item(b).get("musim", "")), 3)))
+			return int(order.get(str(Game.item(a).get("musim", "")), 4)) < int(order.get(str(Game.item(b).get("musim", "")), 4)))
 	return out
 
 
