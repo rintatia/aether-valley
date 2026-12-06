@@ -116,7 +116,26 @@ if MID == 'ladang':
     cy, cx = cand[np.argmin(np.hypot(cand[:, 0] - ROWS * 0.45, cand[:, 1] - COLS * 0.35))]
     G[cy, cx] = 'P'
     MAP['rows_v7'] = MAP['rows_v7']
-    SKF = {'water': wat_g, 'path': path_g & ~wat_g, 'patch': patch_g & ~wat_g & ~belt0}
+    # dataran tebing di batas atas (godot47 'tebing'): tepi bawah bergelombang lembut, celah di gerbang atas
+    rqp = np.random.default_rng(SEED + 1400)
+    wavp = gaussian_filter(rqp.standard_normal(COLS), 4.0); wavp = wavp / (np.abs(wavp).max() + 1e-6)
+    PLAT = np.zeros(G.shape, bool)
+    for x in range(COLS):
+        d0 = int(np.argmax(~belt0[:, x])) if (~belt0[:, x]).any() else 0
+        if d0 > 9: d0 = 6
+        PLAT[:d0 + 3 + int(round(1.5 + 1.5 * wavp[x])), x] = True
+    PLAT[:, gxt - 3:gxt + 4] = False
+    PLAT &= ~binary_dilation(path_g, iterations=1)
+    G[PLAT & (G != '^')] = '#'
+    SKF = {'water': wat_g, 'path': path_g & ~wat_g, 'patch': patch_g & ~wat_g & ~belt0, 'plat': PLAT}
+    FACEZ = np.zeros(G.shape, bool)
+    for x in range(COLS):
+        ys_ = np.where(PLAT[:, x])[0]
+        if len(ys_): FACEZ[max(0, ys_.max() - 4):ys_.max() + 3, max(0, x - 1):x + 2] = True
+    FACEZ[:, gxt - 4:gxt + 5] = True
+    if POHON:
+        for k3 in ('pohon', 'tebang'):
+            POHON[k3] = [t for t in POHON[k3] if not FACEZ[min(ROWS - 1, int(max(0, t['y'] - 2)) // TW), min(COLS - 1, int(t['x']) // TW)]]
     if POHON:   # pohon dibuang dari lorong gerbang & air; celah gerbang lama ditutup pohon
         open_ = (G != '#')
         def ok(t):
@@ -541,43 +560,70 @@ for li, (kind, cells) in enumerate(STACK):
 
 
 # ---------------- rumpun rumput tinggi (lembar 160x128: blok 3x3, strip tegak/datar, tunggal) ----------------
-if SKF is not None and os.path.exists('sumber_v8/semak_tinggi.png'):
-    SH = np.array(Image.open('sumber_v8/semak_tinggi.png').convert('RGBA'))
-    def piece(px_, py_): return SH[py_:py_ + 32, px_:px_ + 32]
+if SKF is not None and os.path.exists('sumber_v8/g47/peta47.json'):
+    # ---- Farm dari 6 lembar Godot-47 (blob 47 keping, 8 tetangga): rumput, tanah, jalan, kolam, semak, tebing ----
+    P47 = {k: tuple(v[0]) for k, v in json.load(open('sumber_v8/g47/peta47.json')).items()}
+    def sheet47(n):
+        a = np.array(Image.open(f'sumber_v8/g47/{n}.png').convert('RGBA'))
+        return {key: a[4 + 132 * r:4 + 132 * r + 128:4, 4 + 132 * c:4 + 132 * c + 128:4] for key, (c, r) in P47.items()}
+    def blob(n, M, flip_full=True):
+        S_ = sheet47(n); rr = np.random.default_rng(SEED + hash(n) % 1000)
+        R_, C_ = M.shape; Mp = np.pad(M, 1)
+        for y, x in np.argwhere(M):
+            nb = lambda dy, dx: bool(Mp[y + 1 + dy, x + 1 + dx])
+            N_, E_, S2, W_ = nb(-1, 0), nb(0, 1), nb(1, 0), nb(0, -1)
+            k_ = ''.join('1' if v else '0' for v in (N_, E_, S2, W_, N_ and W_ and nb(-1, -1), N_ and E_ and nb(-1, 1),
+                                                     S2 and E_ and nb(1, 1), S2 and W_ and nb(1, -1)))
+            t = S_.get(k_)
+            if t is None: continue
+            if W_ and E_ and flip_full and rr.random() < 0.5 and k_[4:] in ('0000', '1111'): t = t[:, ::-1]
+            y0, x0 = y * TW, x * TW
+            if y0 + 32 > AH or x0 + 32 > AW: continue
+            a_ = t[..., 3] > 0
+            img[y0:y0 + 32, x0:x0 + 32][a_] = t[..., :3][a_]
+    def clean(M, mn=4):
+        M = binary_opening(M, structure=np.ones((2, 2)))
+        lb_, k_ = label(M)
+        if k_:
+            sz_ = np.bincount(lb_.ravel()); sz_[0] = 0; M &= (sz_ >= mn)[lb_]
+        return M
+    # 1) dasar: rumput (keping penuh, dicermin acak)
+    full = sheet47('rumput47')['11111111']
+    rr0 = np.random.default_rng(SEED + 1500)
+    for y in range(0, AH, 32):
+        for x in range(0, AW, 32):
+            t = full
+            img[y:y + 32, x:x + 32] = t[:min(32, AH - y), :min(32, AW - x), :3]
     rq = np.random.default_rng(SEED + 1300)
-    # kelompok alami: noise frekuensi menengah + lebih rapat dekat pinggir hutan, menjauhi jalan/kolam/rumah/titik muncul
-    nz = gaussian_filter(rq.standard_normal((ROWS, COLS)), 2.2); nz /= nz.std() * 3.4
-    nz2 = gaussian_filter(rq.standard_normal((ROWS, COLS)), 0.9); nz2 /= nz2.std() * 3.4
-    beltT = G == '#'
-    dbT = distance_transform_edt(~beltT)
-    ok_ = (G == '.') & ~binary_dilation(SKF['path'], iterations=2) & ~binary_dilation(SKF['water'], iterations=3) \
-          & ~binary_dilation(SKF['patch'], iterations=1)
+    beltT = G == '#'; dbT = distance_transform_edt(~beltT)
     yyT, xxT = np.mgrid[0:ROWS, 0:COLS]
-    ok_ &= ~((xxT < COLS * 0.34) & (yyT < ROWS * 0.40) & (dbT > 3))          # lahan rumah (kiri atas)
-    sp_ = np.argwhere(G == 'P')[0]; ok_ &= np.hypot(yyT - sp_[0], xxT - sp_[1]) > 10
-    for gy_, gx_ in np.argwhere(np.isin(G, list('<>^v'))): ok_ &= np.hypot(yyT - gy_, xxT - gx_) > 9
-    score = nz + 0.35 * nz2 + 0.55 * np.clip(1 - dbT / 7.0, 0, 1)
-    M = (score > 0.40) & ok_
-    M = binary_closing(M, structure=np.ones((3, 3))) & ok_
-    M = binary_opening(M, structure=np.ones((2, 2)))
-    lbm, km = label(M)
-    if km:
-        szm = np.bincount(lbm.ravel()); szm[0] = 0; M &= ((szm >= 6) & (szm <= 70))[lbm]
-    cnt = 0
-    for y, x in np.argwhere(M):
-        N_ = y > 0 and M[y - 1, x]; S_ = y < ROWS - 1 and M[y + 1, x]; W_ = x > 0 and M[y, x - 1]; E_ = x < COLS - 1 and M[y, x + 1]
-        if not E_ and not W_:
-            pc_ = piece(128, 0) if not (N_ or S_) else piece(0, 0 if not N_ else (64 if not S_ else 32))
-        elif not N_ and not S_:
-            pc_ = piece(32 + (0 if not W_ else (64 if not E_ else 32)), 96)
-        else:
-            pc_ = piece(32 + (0 if not W_ else (64 if not E_ else 32)), 0 if not N_ else (64 if not S_ else 32))
-        if W_ and E_ and rq.random() < 0.5: pc_ = pc_[:, ::-1]
-        x0, y0 = x * TW, y * TW
-        if y0 + 32 > AH or x0 + 32 > AW: continue
-        a_ = pc_[..., 3] > 0
-        img[y0:y0 + 32, x0:x0 + 32][a_] = pc_[..., :3][a_]; cnt += 1
-    print('rumpun rumput tinggi', cnt, 'petak', km, 'kelompok')
+    nz = gaussian_filter(rq.standard_normal((ROWS, COLS)), 2.4); nz /= nz.std() * 3.4
+    nz2 = gaussian_filter(rq.standard_normal((ROWS, COLS)), 1.0); nz2 /= nz2.std() * 3.4
+    away = ~binary_dilation(SKF['path'], iterations=2) & ~binary_dilation(SKF['water'], iterations=3) & (G == '.')
+    away &= ~((xxT < COLS * 0.34) & (yyT < ROWS * 0.40) & (dbT > 3))
+    sp_ = np.argwhere(G == 'P')[0]; away &= np.hypot(yyT - sp_[0], xxT - sp_[1]) > 10
+    for gy_, gx_ in np.argwhere(np.isin(G, list('<>^v'))): away &= np.hypot(yyT - gy_, xxT - gx_) > 9
+    # 2) bercak tanah gelap (dari sketsa) & 3) jalan tanah
+    blob('tanah47', clean(SKF['patch'] & ~binary_dilation(SKF['path'])))
+    blob('jalan47', SKF['path'] & ~SKF['water'])
+    # 4) kolam
+    blob('kolam47', SKF['water'])
+    # 5) padang bunga terangkat (sedikit, bentuk bebas) & 6) semak rimbun (lebih rapat dekat hutan)
+    mead = clean((nz2 + 0.6 * nz > 0.55) & away & ~binary_dilation(SKF['patch'], iterations=2), 6)
+    bush = clean(((nz + 0.35 * nz2 + 0.55 * np.clip(1 - dbT / 7.0, 0, 1)) > 0.45) & away & ~binary_dilation(mead, iterations=1)
+                 & ~binary_dilation(SKF['patch'], iterations=1), 5)
+    blob('rumput47', mead)
+    blob('semak47', bush)
+    # 7) dataran tebing di batas atas
+    PL = SKF['plat']
+    band = PL & ~np.roll(PL, -3, axis=0) | (PL & (np.arange(ROWS)[:, None] >= ROWS - 3))   # 3 baris terbawah dataran = muka tebing
+    band &= ~(np.roll(PL, 3, axis=0) == False) | True
+    face = np.zeros_like(PL)
+    for x in range(COLS):
+        ys_ = np.where(PL[:, x])[0]
+        if len(ys_): face[max(0, ys_.max() - 2):ys_.max() + 1, x] = True
+    blob('tebing47', face)
+    print('godot47: padang', int(mead.sum()), 'semak', int(bush.sum()), 'tebing', int(SKF['plat'].sum()))
 
 # ---------------- tebing kecil di tepi danau/kolam: air lebih rendah dari daratan ----------------
 if False:   # v8: tepi kolam kini dari tileset air (bibir tanah + buih)
@@ -709,6 +755,7 @@ if PRATINJAU:
     if SKF is not None:
         wy, wx = np.argwhere(SKF['water']).min(0)
         im.crop((wx * TW - 300, wy * TW - 200, wx * TW + 980, wy * TW + 520)).save(f'{PRATINJAU}/{MID}_{OPSI}_kolam.png')
+        im.crop((1900, 0, 3180, 720)).save(f'{PRATINJAU}/{MID}_{OPSI}_atas.png')
     sys.exit(0)
 W, H = COLS * TW, ROWS * TW
 out_img = np.repeat(np.repeat(img, APX * SK, 0), APX * SK, 1)[:H * SK, :W * SK]
