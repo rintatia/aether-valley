@@ -23,28 +23,39 @@ LEDGES = []          # (fungsi garis atas muka teras dalam piksel gambar, tinggi
 CLIFF = None
 if TERAS:
     from collections import deque
-    R0, C0 = G0.shape; PX = 64                               # 1 petak peta = 64 px gambar
+    R0, C0 = G0.shape; PX = 32                               # 1 petak peta = 32 px dunia
     xs_px = np.arange(C0 * PX, dtype=np.float32)
     def wave(base, amp, seed):
         r = np.random.default_rng(seed)
-        n = gaussian_filter(r.standard_normal(C0 * PX // 8), 40, mode='wrap'); n = np.repeat(n / (n.std() + 1e-6), 8)
+        n = gaussian_filter(r.standard_normal(C0 * PX // 8), 20, mode='wrap'); n = np.repeat(n / (n.std() + 1e-6), 8)
         return (base * PX + amp * PX * np.sin(xs_px / (C0 * PX) * np.pi * r.uniform(1.6, 2.4) + r.uniform(0, 6.28))
                 + 0.55 * PX * n).astype(np.int32)
     belt0 = G0 == '#'
     top_belt = max(int(np.argmax(~belt0[:, x])) for x in range(20, C0 - 20))
-    CLIFF = (wave(top_belt + 2.2, 0.8, 71), 4 * PX + 16)    # tebing tinggi di bagian atas peta
-    for k, (base, ramps) in enumerate(((34, [(29, 33), (73, 77)]), (70, [(75, 79), (119, 123)]), (93, [(39, 43), (74, 78)]))):
-        LEDGES.append((wave(base, 2.4, 90 + k), 84, ramps, 'teras_batu'))
+    # bagian atas peta = BUKIT: dataran tinggi berumput yang bisa didaki lewat 2 lereng tanah.
+    # tepi bukit melengkung alami (lebih menjorok ke bawah di tengah, naik ke samping) dengan muka tebing batu.
+    # bagian atas peta = kaki BUKIT: tebing tinggi menyusuri tepi atas (bukan di tengah), puncak bukit berpohon di atasnya
+    # seperti tebing Stardew: garis tebing tidak lurus - menjorok & mundur per ruas, sudut membulat; satu celah jalan naik
+    r_ = np.random.default_rng(72); off = np.zeros(C0 * PX, np.float32); x_ = 0
+    while x_ < C0 * PX:
+        ln_ = int(r_.integers(6, 15)) * PX; off[x_:x_ + ln_] = r_.choice([-1.5, -0.5, 0, 0.5, 1, 2]) * PX; x_ += ln_
+    off = gaussian_filter(off, PX * 0.35)
+    cl = ((top_belt + 8.5) * PX + off + wave(0, 0.3, 73)).astype(np.int32)
+    CUT = (59, 62)
+    LEDGES.append((cl, 104, [CUT], 'tebing'))
     g = G0.copy()
-    yc, hc = CLIFF
-    for cx in range(C0):
-        bot = int((yc[cx * PX + PX // 2] + hc - 20) // PX)
-        g[:bot + 1, cx] = np.where(np.isin(g[:bot + 1, cx], list('<>^v')), g[:bot + 1, cx], '#')
     for yl, fh, ramps, _ in LEDGES:
         for cx in range(C0):
             if any(a <= cx <= b for a, b in ramps): continue
-            r = int((yl[cx * PX + PX // 2] + fh * 0.5) // PX)
-            if 0 <= r < R0 and g[r, cx] == '.': g[r, cx] = '#'
+            ya = yl[cx * PX + PX // 2]
+            for r in range(int((ya + 10) // PX), int((ya + fh - 10) // PX) + 1):
+                if 0 <= r < R0 and g[r, cx] == '.': g[r, cx] = '#'
+    for yl, fh, ramps, _ in LEDGES:
+        for cx in range(C0):
+            if any(a <= cx <= b for a, b in ramps): continue
+            ya = yl[cx * PX + PX // 2]
+            for r in range(int((ya + 10) // PX), int((ya + fh - 10) // PX) + 1):
+                if 0 <= r < R0 and g[r, cx] == '.': g[r, cx] = '#'
     # cek: semua teras terjangkau dari titik muncul & semua gerbang
     sp0 = tuple(np.argwhere(g == 'P')[0]); seen = np.zeros(g.shape, bool); q = deque([sp0]); seen[sp0] = True
     while q:
@@ -54,18 +65,19 @@ if TERAS:
             if 0 <= ny_ < R0 and 0 <= nx_ < C0 and not seen[ny_, nx_] and g[ny_, nx_] != '#':
                 seen[ny_, nx_] = True; q.append((ny_, nx_))
     open_ = g != '#'
-    assert seen[open_].all(), 'ada bagian teras yang tak terjangkau: %d' % int((open_ & ~seen).sum())
+    for gy, gx in np.argwhere(np.isin(g, list('<>^v'))): assert seen[gy, gx], 'gerbang tak terjangkau'
+    g[open_ & ~seen] = '#'                      # kantong kecil terkurung tebing ditutup
     MAP['rows'] = [''.join(r) for r in g]
-    MAP['_note'] = MAP['_note'].split(' | v8')[0] + " | v8: Farm berbukit - tebing di atas, 3 teras bertangga ('#' = muka tebing/teras)"
+    MAP['_note'] = MAP['_note'].split(' | v8')[0] + " | v8: Farm dengan kaki bukit di tepi atas (tebing tinggi, puncak berpohon; '#' = tebing)"
     json.dump(MAP, open(f'../../data/maps/{MID}.json', 'w'), ensure_ascii=False, indent=1)
     G0 = g
 F = 2                                            # grid logis halus: 2x2 sel per petak peta
 G = np.repeat(np.repeat(G0, F, 0), F, 1)
 ROWS, COLS = G.shape
 SEED = {'ladang': 11, 'hutan': 23, 'danau': 31}.get(MID, 5)
-T = 32; W, H = COLS * T, ROWS * T                # gambar = 2x dunia
-SK = 2; CHW = 1024; CH = CHW * SK
-WW, HH = W // SK, H // SK
+T = 16; W, H = COLS * T, ROWS * T                # dipanggang pada skala dunia (1 piksel seni = 1 piksel dunia)
+SK = 2; CHW = 1024; CH = CHW * SK                # lalu diperbesar 2x saat disimpan (tajam saat di-zoom)
+WW, HH = W, H
 rng = np.random.default_rng(SEED)
 LUMW = np.array([30, 59, 11])
 
@@ -184,12 +196,13 @@ def trail(start, goal, length, seed):
     for i in range(length):
         want = np.arctan2(goal[0] - y, goal[1] - x)
         dang = (want - ang + np.pi) % (2 * np.pi) - np.pi
-        ang += np.clip(dang, -0.6, 0.6) * 0.18 + r.normal(0, 0.12)
+        dist = np.hypot(goal[0] - y, goal[1] - x)
+        ang += np.clip(dang, -0.6, 0.6) * (0.18 if dist > 12 else 0.6) + r.normal(0, 0.12 if dist > 12 else 0.03)
         y += np.sin(ang); x += np.cos(ang)
         iy, ix = int(round(y)), int(round(x)); cells.append((iy, ix))
         if i < length * 0.85 and r.random() < 0.45:
             cells.append((iy + int(abs(np.cos(ang)) > 0.6), ix + int(abs(np.sin(ang)) > 0.6)))
-        if np.hypot(goal[0] - y, goal[1] - x) < 2.0: break
+        if np.hypot(goal[0] - y, goal[1] - x) < 1.0: break
     m = np.zeros(G.shape, bool)
     for yy, xx in cells:
         if 0 <= yy < ROWS and 0 <= xx < COLS: m[yy, xx] = True
@@ -217,11 +230,18 @@ for k, pts in enumerate(groups.values()):
     path |= trail((gy, gx), goal, ln, SEED + 7 * k)
 if TERAS:                              # jalan setapak Farm lewat tangga teras
     path[:] = False
-    def rc(ramps, base): a, b = ramps[0] if abs(ramps[0][0] - spawn[1] / F) < abs(ramps[1][0] - spawn[1] / F) else ramps[1]; return (base * F, (a + b + 1) / 2 * F)
-    r1 = rc(LEDGES[0][2], 34); r2 = rc(LEDGES[1][2], 70); r3 = rc(LEDGES[2][2], 93)
-    for i, (a_, b_) in enumerate([((115 * F, 77.5 * F), (r3[0] + 3 * F, r3[1])), ((r3[0] - 2 * F, r3[1]), (r2[0] + 3 * F, r2[1])),
-                                  ((r2[0] - 2 * F, r2[1]), spawn), ((58.5 * F, 0), spawn), (spawn, (r1[0] + 3 * F, r1[1])),
-                                  ((r1[0] - 2 * F, r1[1]), (r1[0] - 9 * F, r1[1] - 4 * F))]):
+    def rc(k):
+        yl, fh, ramps, _ = LEDGES[k]
+        a, b = min(ramps, key=lambda r: abs(r[0] - spawn[1] / F))
+        xc = (a + b + 1) / 2
+        return ((yl[int(xc * 32)] + fh / 2) / 16, xc * F)
+    segs = [((115 * F, 77.5 * F), spawn), ((58.5 * F, 0), spawn)]
+    yl0, fh0, rp0, _ = LEDGES[0]; a0, b0 = rp0[0]; rx = (a0 + b0 + 1) / 2 * F
+    ry = (yl0[int(rx * 16)] + fh0) / 16
+    segs.append((spawn, (ry + 2 * F, rx)))
+    for t in np.linspace(0, 1, 80):                       # jalan lurus menembus celah tebing ke atas bukit
+        path[int(round(ry + 2 * F - t * (fh0 / 16 + 8 * F))), int(round(rx + 1.5 * F * max(0, t - 0.7) / 0.3))] = True
+    for i, (a_, b_) in enumerate(segs):
         path |= trail(a_, b_, 120 * F, SEED + 31 * i)
 path = binary_dilation(path) & inside        # min. 2 sel halus agar tidak hilang saat dihaluskan
 JIT = 0.22 * cnoise(0.8, SEED + 9, raw=True)
@@ -235,10 +255,10 @@ bare = tidy(path | patches)
 grass = ~bare
 # zona rumput (v7): tiap jenis rumput menguasai wilayahnya, berbaur halus di perbatasan
 edge_w = np.clip(1.0 - d_belt / 7.0, 0, 1)
-BIAS = {'ladang': dict(rumput_tanah=.12, hijau_tua=.3, rumput_gelap=.3, rumput_terang=-.08, hijau_bunga=.04, kering=-.4, hijau_cerah=-.45, gelap_pekat=-.4),
+BIAS = {'ladang': dict(rumput_tanah=-.3, hijau_tua=.3, rumput_gelap=.3, rumput_terang=-.08, hijau_bunga=.04, kering=-.7, hijau_cerah=-.6, gelap_pekat=-1.5),
         'hutan': dict(rumput_tanah=-.1, gelap_pekat=.3, hijau_tua=.3, rumput_gelap=.1, rumput_terang=-.3, hijau_bunga=-.3, kering=-.4, hijau_cerah=-.5),
-        'danau': dict(rumput_tanah=.05, hijau_tua=.28, rumput_gelap=.25, hijau_bunga=.1, rumput_terang=-.05, kering=-.35, hijau_cerah=-.4, gelap_pekat=-.35)}[MID]
-ZF = np.stack([cnoise(6.0, SEED + 500 + i) + 0.3 * cnoise(2.0, SEED + 520 + i) + BIAS[z]
+        'danau': dict(rumput_tanah=.05, hijau_tua=.28, rumput_gelap=.25, hijau_bunga=.1, rumput_terang=-.05, kering=-.35, hijau_cerah=-.4, gelap_pekat=-1.5)}[MID]
+ZF = np.stack([cnoise(10.0, SEED + 500 + i) + 0.15 * cnoise(2.0, SEED + 520 + i) + BIAS[z]
                + (edge_w * 0.9 if z == 'gelap_pekat' else 0) - (edge_w * 0.3 if z in ('hijau_cerah', 'kering') else 0)
                for i, z in enumerate(ZONES)]).astype(np.float32)
 road = tidy(path) if MID != 'ladang' else path
@@ -316,8 +336,8 @@ for by in range(0, H, B):
                 q = r1 & (rd > -0.25); im[q] = lad[zi[q], 1]
                 ey, ex = np.nonzero(r1)
                 rr = np.random.default_rng(SEED + by * 7 + bx)
-                pick = rr.random(len(ey)) < 0.45; ey, ex = ey[pick], ex[pick]
-                ln = rr.integers(2, 7, len(ey)); lean = rr.choice([-1, 0, 0, 1], len(ey))
+                pick = rr.random(len(ey)) < 0.30; ey, ex = ey[pick], ex[pick]
+                ln = rr.integers(2, 5, len(ey)); lean = rr.choice([-1, 0, 0, 1], len(ey))
                 cols = lad[zi[ey, ex], rr.integers(1, 6, len(ey))]
                 for k in range(6):
                     sel = ln > k
@@ -369,7 +389,10 @@ def draw_face(yline, height, band, lip, skip_px, li, mid_from=None):
     if mid.shape[0] < 4: mid = band[lip:]
     xs = np.arange(W); keep = np.ones(W, bool)
     for a, b in skip_px: keep[a:b] = False
-    xs = xs[keep]; y0 = yline[xs]; bc = (xs + 37) % bw; mc = (xs * 1 + 11) % mid.shape[1]
+    xs = xs[keep]; y0 = yline[xs]
+    seg = np.random.default_rng(int(yline[0]) + bw).integers(0, bw, W // 24 + 2)   # potongan acak per 24 px: tidak berulang
+    bc = (xs % 24 + seg[xs // 24]) % bw; mc = (xs % 24 + seg[xs // 24] * 3) % mid.shape[1]
+    if height <= 0: height = bh
     for d in range(height):
         if d < top_n: px = band[d, bc]
         elif d >= height - bot_n: px = band[bh - (height - d), bc]
@@ -377,43 +400,48 @@ def draw_face(yline, height, band, lip, skip_px, li, mid_from=None):
         ys = y0 + d; ok = (px[:, 3] > 0) & (ys >= 0) & (ys < H)
         img[ys[ok], xs[ok]] = px[ok, :3]; top[ys[ok], xs[ok]] = li; inner[ys[ok], xs[ok]] = False
     # bayangan lembut di kaki tebing
-    for d in range(1, 22):
+    for d in range(1, 12):
         ys = y0 + height - 4 + d; ok = (ys >= 0) & (ys < H)
-        f = 0.55 + 0.45 * d / 22
+        f = 0.55 + 0.45 * d / 12
         img[ys[ok], xs[ok]] = (img[ys[ok], xs[ok]] * f).astype(np.uint8)
 
 
 def draw_ramp(yline, fh, a_px, b_px):
-    """tangga tanah di celah teras: anak tangga datar bergaris gelap + tepi samping berbayang"""
-    ft = FILL['tanah']; L = LADS['tanah']
+    """lereng tanah di celah teras: tanah menurun (terang di atas, gelap di bawah), anak tangga samar, sisi berbayang"""
+    ft = FILL['tanah']; L = LADS['tanah'].astype(np.float32)
     for x in range(a_px, b_px):
-        yt = int(yline[x]) - 10; yb = int(yline[x]) + fh + 6
+        yt = int(yline[x]) + 6; yb = int(yline[x]) + fh - 2
+        e = min(x - a_px, b_px - 1 - x)
         for y in range(max(0, yt), min(H, yb)):
-            c = ft[y % ft.shape[0], x % ft.shape[1]].astype(int)
-            step = (y - yt) % 16
-            if step in (0, 1): c = L[1].astype(int)
-            elif step == 2: c = (c * 0.8).astype(int)
-            if x - a_px < 6 or b_px - x <= 6: c = (c * 0.7).astype(int)
-            img[y, x] = c; top[y, x] = ID['tanah']; inner[y, x] = False
+            t = (y - yt) / max(1, yb - yt)
+            c = ft[y % ft.shape[0], x % ft.shape[1]].astype(np.float32) * (1.0 - 0.22 * t)
+            if e < 4: c = c * (0.5 + 0.12 * e)
+            img[y, x] = np.clip(c, 0, 255).astype(np.uint8); top[y, x] = ID['tanah']; inner[y, x] = False
 
 
 if TERAS:
     for k in ('tebing', 'teras_batu', 'batu_kolom'):
         if k not in ID: ID[k] = len(ID)
-    yc, hc = CLIFF
-    band, lip = face_band('tebing')
-    col_band, _ = face_band('batu_kolom')
-    draw_face(yc, hc, band, lip, [], ID['tebing'], mid_from=col_band[10:-10])
     for yl, fh, ramps, kind in LEDGES:
+        if kind == 'tebing':
+            band, lip = face_band(kind)
+            col_band, _ = face_band('batu_kolom')
+            sk = [(a * 32 + 2, (b + 1) * 32 - 2) for a, b in ramps]
+            draw_face(yl, fh, band, lip, sk, ID[kind], mid_from=col_band[10:-10])
+            for a, b in ramps: draw_ramp(yl, fh, a * 32 + 2, (b + 1) * 32 - 2)
+            continue
         band, lip = face_band(kind)
-        draw_face(yl, fh, band, lip, [(a * 64 + 4, (b + 1) * 64 - 4) for a, b in ramps], ID[kind])
-        for a, b in ramps: draw_ramp(yl, fh, a * 64 + 4, (b + 1) * 64 - 4)
+        course = band.shape[0] - lip
+        # dinding teras 2 lapis batu (lapis bawah dulu, lalu lapis atas + rumput menjuntai menutupinya)
+        draw_face(yl + lip + course - 10, course, band[lip:], 0, [(a * 32 + 2, (b + 1) * 32 - 2) for a, b in ramps], ID[kind])
+        draw_face(yl, lip + course, band, lip, [(a * 32 + 2, (b + 1) * 32 - 2) for a, b in ramps], ID[kind])
+        for a, b in ramps: draw_ramp(yl, fh, a * 32 + 2, (b + 1) * 32 - 2)
     # teras lebih tinggi sedikit lebih terang (kesan bukit), dataran puncak paling terang
     lvl = np.zeros(W, np.int32)
     for r0 in range(0, H, 256):
         ys = np.arange(r0, min(H, r0 + 256))[:, None]
         n_above = sum((ys > (yl + fh)[None, :]).astype(np.int32) for yl, fh, _, _ in LEDGES)
-        f = (1.0 + 0.05 * (len(LEDGES) - n_above)).astype(np.float32)
+        f = (1.0 + 0.07 * (len(LEDGES) - n_above)) * np.ones_like(ys, np.float32)
         img[r0:r0 + 256] = np.clip(img[r0:r0 + 256] * f[..., None], 0, 255).astype(np.uint8)
 
 # ---------------- detail v7 ----------------
@@ -431,8 +459,8 @@ for kind in LAYERS:
     if not on.any(): continue
     lf = pnoise(52, SEED + 20 + ID[kind]) + 0.35 * pnoise(10, SEED + 30 + ID[kind]) - near_belt * 0.8
     sf = pnoise(60, SEED + 40 + ID[kind]) + 0.35 * pnoise(12, SEED + 50 + ID[kind]) + near_belt * 1.0
-    shift_tone(on & dith(lf, 0.52, 0.10), kind, +1)
-    shift_tone(on & dith(sf, 0.50, 0.10), kind, -1)
+    shift_tone(on & dith(lf, 0.60, 0.06), kind, +1, 0.5)
+    shift_tone(on & dith(sf, 0.58, 0.06), kind, -1, 0.5)
     del lf, sf
 
 
@@ -468,7 +496,7 @@ def blades(n_per_px, step):
         n = int(on.sum() * n_per_px)
         ys = rng.integers(8, H, n * 2); xs = rng.integers(1, W - 1, n * 2)
         ok = on[ys, xs]; ys, xs = ys[ok][:n], xs[ok][:n]
-        ln = rng.integers(3, 7, len(ys)); lean = rng.choice([-1, 0, 0, 0, 1], len(ys))
+        ln = rng.integers(2, 5, len(ys)); lean = rng.choice([-1, 0, 0, 0, 1], len(ys))
         i = np.abs((img[ys, xs].astype(int) @ LUMW)[:, None] - Ll[None]).argmin(1)
         col = L[np.clip(i + step, 1, len(L) - 1)]
         for k in range(6):
@@ -478,8 +506,8 @@ def blades(n_per_px, step):
             img[yk[keep], xk[keep]] = col[m][keep]
 
 
-blades(1 / 500, -1)
-blades(1 / 1400, +1)
+blades(1 / 2500, -1)
+blades(1 / 6000, +1)
 
 # ---------------- tema gelap ----------------
 GRADE = {'ladang': 0.78, 'hutan': 0.72, 'danau': 0.76}.get(MID, 0.75)
@@ -537,7 +565,8 @@ nx, ny = -(-WW // CHW), -(-HH // CHW)
 for cy in range(ny):
     for cx in range(nx):
         name = f'c_{cx}_{cy}.png'
-        Image.fromarray(img[cy * CH:(cy + 1) * CH, cx * CH:(cx + 1) * CH]).save(f'{out}/{name}', optimize=True)
+        blk = img[cy * CHW:(cy + 1) * CHW, cx * CHW:(cx + 1) * CHW]
+        Image.fromarray(np.repeat(np.repeat(blk, SK, 0), SK, 1)).save(f'{out}/{name}', optimize=True)
         open(f'{out}/{name}.import', 'w').write(IMPORT.format(mid=MID, name=name))
 json.dump({"cols": COLS // F, "rows": ROWS // F, "tile": T, "chunk": CHW, "nx": nx, "ny": ny, "skala": SK}, open(f'{out}/info.json', 'w'))
 im = Image.fromarray(img).resize((WW, HH), Image.BOX).convert('RGBA')
@@ -550,6 +579,6 @@ for t in sorted(d['pohon'] + d['tebang'], key=lambda t: t['y']):
 im.resize((WW // 6, HH // 6), Image.BOX).save(f'{out}/peta_kecil.png', optimize=True)
 im.resize((WW // 6, HH // 6), Image.BOX).save(f'pratinjau_v8_{MID}.png')
 cyc, cxc = spawn[0] * T, spawn[1] * T
-if TERAS: cyc, cxc = int(LEDGES[1][0][77 * 64]) + 60, 77 * 64
-Image.fromarray(img[max(0, cyc - 720):cyc + 720, max(0, cxc - 1280):cxc + 1280]).save(f'pratinjau_v8_{MID}_dekat.png')
+if TERAS: cyc, cxc = int(LEDGES[0][0][61 * 32]) + 60, 61 * 32
+Image.fromarray(np.repeat(np.repeat(img[max(0, cyc - 360):cyc + 360, max(0, cxc - 640):cxc + 640], 2, 0), 2, 1)).save(f'pratinjau_v8_{MID}_dekat.png')
 print('selesai', W, H, 'potongan', nx, ny)
