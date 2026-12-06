@@ -688,7 +688,7 @@ func _selftest() -> void:
 	_check(world.find_path(arrive, back).size() > 0 and str(world.gates[back]) == "ladang", "jalur hutan -> gerbang ladang")
 	# --- HUD, waktu, tas ---
 	var hud: CanvasLayer = world.get("hud") as CanvasLayer
-	_check(hud != null and (hud.get("slot_nodes") as Array).size() == 14, "shortcut bar 14 slot")
+	_check(hud != null and (hud.get("slot_nodes") as Array).size() == 15, "shortcut bar 15 slot")
 	Game.add_item("kayu", 1200)
 	_check(Game.count("kayu") >= 1200 and not (Game.bag[1] as Dictionary).is_empty(), "tas: kayu tertumpuk (maks 999/slot)")
 	hud.call("open_popup", "tas")
@@ -749,7 +749,7 @@ func _selftest() -> void:
 	world._set_zoom(lv[1])
 	# shortcut bar: muncul / hilang lewat tombol shortcut
 	var sbar: Control = hud.get("bar") as Control
-	_check(not sbar.visible and (hud.get("slot_nodes") as Array).size() == 14, "shortcut bar tersembunyi (14 slot)")
+	_check(not sbar.visible and (hud.get("slot_nodes") as Array).size() == 15, "shortcut bar tersembunyi (15 slot)")
 	hud.call("toggle_bar")
 	_check(sbar.visible, "tombol shortcut: bar muncul")
 	hud.call("toggle_bar")

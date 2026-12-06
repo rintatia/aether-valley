@@ -2,8 +2,8 @@ extends CanvasLayer
 ## HUD permainan: status bar (siang/malam), setting + buku (kiri atas), shortcut bar + peta + tas (bawah),
 ## popup tas (5x5, 10 halaman), peta, buku, setting. Semua tombol bisa ditekan.
 
-const STATUS_W: float = 680.0
-const BAR_W: float = 760.0     # shortcut 14 slot (+ tas & tong sampah)
+const STATUS_W: float = 540.0
+const BAR_W: float = 780.0     # shortcut 15 slot (+ tas & tong sampah)
 const ICON_SET: float = 64.0   # semua ikon HUD muat dalam kotak yang sama
 const ICON_BIG: float = 64.0
 const GAP: float = 14.0
