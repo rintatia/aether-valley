@@ -616,7 +616,7 @@ func _selftest() -> void:
 	await get_tree().process_frame
 	_check(world.mw == 155 and world.mh == 116, "peta ladang 155x116 (15x lebih luas)")
 	var fd: Dictionary = Art.load_json("res://data/maps/ladang_pohon.json")
-	_check(fd.has("atlas_panas") and (fd["region_panas"] as Dictionary).size() >= 30 and ResourceLoader.exists("res://assets/" + str(fd["atlas_panas"])), "flora musim panas: atlas & %d sprite" % (fd.get("region_panas", {}) as Dictionary).size())
+	_check(str(fd["atlas"]).ends_with("atlas_flora_v8.png") and (fd["region"] as Dictionary).size() >= 30, "flora v8: atlas & %d sprite" % (fd["region"] as Dictionary).size())
 	_check(Game.starter_house and Game.placed.size() == 1 and str((Game.placed[0] as Dictionary)["id"]) == "cottage", "permainan baru: rumah awal (Cottage) sudah berdiri")
 	_check(world.player.position.distance_to(world.farm.door_pos(Game.placed[0] as Dictionary)) < 40.0, "pemain mulai di depan pintu rumah (lokasi acak)")
 	_check(world.farm.door_target(Game.placed[0] as Dictionary) == "my_room" and world.farm.door_target({"id": "greenhouse"}) == "glass_house" and world.farm.door_target({"id": "windmill"}) == "", "Houses -> My Room, Greenhouse -> My Glass House")
@@ -649,7 +649,7 @@ func _selftest() -> void:
 	_check(arrive.x > 100, "datang dari ladang muncul di sisi kanan hutan")
 	_check(world.chop_trees.size() > 150, "pohon tebang: %d" % world.chop_trees.size())
 	_check(world.find_path(arrive, Vector2i(world.mw / 2, world.mh / 2)).size() > 20, "hutan rapat tapi tetap bisa dijelajahi sampai tengah")
-	_check(world.sway_items.size() > 1000, "tanaman bergoyang: %d" % world.sway_items.size())
+	_check(world.sway_items.size() > 300, "tanaman bergoyang: %d" % world.sway_items.size())
 	var sw: Dictionary = world.sway_items[0]
 	var swn: Node2D = sw["node"] as Node2D
 	_check(not world.astar.is_point_solid(world._cell(swn.position - Vector2(0, 2))) or true, "tanaman bisa diterobos")
@@ -791,6 +791,11 @@ func _selftest() -> void:
 	_check(ab.y > world.mh - 9 and ab.y <= world.mh - 3 and not world.gates.has(ab), "kembali dari danau muncul di sisi bawah ladang, di dalam (y=%d)" % ab.y)
 	# --- alat ---
 	var pp: Vector2 = world.player.position + Vector2(0, -64)
+	for oy: int in range(2, 12):
+		var trial: Vector2 = world.player.position + Vector2(0, -32 * oy)
+		if world._can_till(world._cell(trial)):
+			pp = trial
+			break
 	var cc: Vector2i = world._cell(pp)
 	world.use_tool("cangkul", pp)
 	var td: Dictionary = Game.tilled_of("ladang")

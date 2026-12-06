@@ -88,8 +88,8 @@ if MID == 'ladang':
     path_g = binary_dilation(skeletonize(path_g), iterations=1)
     # gerbang dari ujung jalan yang menyentuh tepi sketsa
     G = np.array([list(r) for r in MAP['rows_v7']])
-    belt0 = G == '#'
     G[np.isin(G, list('<>^vP'))] = '#'
+    belt0 = G == '#'
     G[belt0 == False] = '.'
     def carve(cells, ch_):
         for (y, x) in cells: G[y, x] = '.'
