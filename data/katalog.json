@@ -7419,15 +7419,15 @@
     },
     {
      "p": "res://assets/tani/wheat_1.png",
-     "k": 0.15
+     "k": 0.1413
     },
     {
      "p": "res://assets/tani/wheat_2.png",
-     "k": 0.1914
+     "k": 0.1478
     },
     {
      "p": "res://assets/tani/wheat_matang.png",
-     "k": 0.2087
+     "k": 0.1422
     }
    ],
    "jual": 180
@@ -7448,11 +7448,11 @@
     },
     {
      "p": "res://assets/tani/carrot_2.png",
-     "k": 0.2312
+     "k": 0.1508
     },
     {
      "p": "res://assets/tani/carrot_matang.png",
-     "k": 0.2162
+     "k": 0.1505
     }
    ],
    "jual": 180
@@ -7469,15 +7469,15 @@
     },
     {
      "p": "res://assets/tani/turnip_1.png",
-     "k": 0.143
+     "k": 0.1347
     },
     {
      "p": "res://assets/tani/turnip_2.png",
-     "k": 0.2151
+     "k": 0.1463
     },
     {
      "p": "res://assets/tani/turnip_matang.png",
-     "k": 0.2087
+     "k": 0.1455
     }
    ],
    "jual": 180
@@ -7490,7 +7490,7 @@
    "tahap": [
     {
      "p": "res://assets/tani/bellflower_0.png",
-     "k": 0.0861
+     "k": 0.0933
     },
     {
      "p": "res://assets/tani/bellflower_1.png",
@@ -7498,11 +7498,11 @@
     },
     {
      "p": "res://assets/tani/bellflower_2.png",
-     "k": 0.2073
+     "k": 0.1554
     },
     {
      "p": "res://assets/tani/bellflower_matang.png",
-     "k": 0.2143
+     "k": 0.1455
     }
    ],
    "jual": 180
@@ -7515,19 +7515,19 @@
    "tahap": [
     {
      "p": "res://assets/tani/potato_0.png",
-     "k": 0.0894
+     "k": 0.0903
     },
     {
      "p": "res://assets/tani/potato_1.png",
-     "k": 0.1453
+     "k": 0.1368
     },
     {
      "p": "res://assets/tani/potato_2.png",
-     "k": 0.2128
+     "k": 0.1485
     },
     {
      "p": "res://assets/tani/potato_matang.png",
-     "k": 0.2133
+     "k": 0.1449
     }
    ],
    "jual": 180
@@ -7544,15 +7544,15 @@
     },
     {
      "p": "res://assets/tani/strawberry_1.png",
-     "k": 0.1437
+     "k": 0.1361
     },
     {
      "p": "res://assets/tani/strawberry_2.png",
-     "k": 0.226
+     "k": 0.1508
     },
     {
      "p": "res://assets/tani/strawberry_matang.png",
-     "k": 0.2152
+     "k": 0.1476
     }
    ],
    "jual": 180
@@ -7565,19 +7565,19 @@
    "tahap": [
     {
      "p": "res://assets/tani/cabbage_0.png",
-     "k": 0.0964
+     "k": 0.1
     },
     {
      "p": "res://assets/tani/cabbage_1.png",
-     "k": 0.1437
+     "k": 0.139
     },
     {
      "p": "res://assets/tani/cabbage_2.png",
-     "k": 0.215
+     "k": 0.1402
     },
     {
      "p": "res://assets/tani/cabbage_matang.png",
-     "k": 0.2521
+     "k": 0.1416
     }
    ],
    "jual": 180
@@ -7594,15 +7594,15 @@
     },
     {
      "p": "res://assets/tani/radish_1.png",
-     "k": 0.1446
+     "k": 0.1413
     },
     {
      "p": "res://assets/tani/radish_2.png",
-     "k": 0.2174
+     "k": 0.1657
     },
     {
      "p": "res://assets/tani/radish_matang.png",
-     "k": 0.2353
+     "k": 0.1498
     }
    ],
    "jual": 180
@@ -7615,7 +7615,7 @@
    "tahap": [
     {
      "p": "res://assets/tani/peas_0.png",
-     "k": 0.0931
+     "k": 0.1037
     },
     {
      "p": "res://assets/tani/peas_1.png",
@@ -7623,11 +7623,11 @@
     },
     {
      "p": "res://assets/tani/peas_2.png",
-     "k": 0.2174
+     "k": 0.1538
     },
     {
      "p": "res://assets/tani/peas_matang.png",
-     "k": 0.2376
+     "k": 0.1422
     }
    ],
    "jual": 180
@@ -7640,7 +7640,7 @@
    "tahap": [
     {
      "p": "res://assets/tani/tulip_0.png",
-     "k": 0.091
+     "k": 0.094
     },
     {
      "p": "res://assets/tani/tulip_1.png",
@@ -7648,11 +7648,11 @@
     },
     {
      "p": "res://assets/tani/tulip_2.png",
-     "k": 0.2222
+     "k": 0.1786
     },
     {
      "p": "res://assets/tani/tulip_matang.png",
-     "k": 0.2353
+     "k": 0.1476
     }
    ],
    "jual": 220
@@ -7665,19 +7665,19 @@
    "tahap": [
     {
      "p": "res://assets/tani/tomato_0.png",
-     "k": 0.0942
+     "k": 0.0993
     },
     {
      "p": "res://assets/tani/tomato_1.png",
-     "k": 0.1373
+     "k": 0.1294
     },
     {
      "p": "res://assets/tani/tomato_2.png",
-     "k": 0.21
+     "k": 0.137
     },
     {
      "p": "res://assets/tani/tomato_matang.png",
-     "k": 0.2319
+     "k": 0.1429
     }
    ],
    "jual": 180
@@ -7690,7 +7690,7 @@
    "tahap": [
     {
      "p": "res://assets/tani/corn_0.png",
-     "k": 0.0931
+     "k": 0.1007
     },
     {
      "p": "res://assets/tani/corn_1.png",
@@ -7698,11 +7698,11 @@
     },
     {
      "p": "res://assets/tani/corn_2.png",
-     "k": 0.2116
+     "k": 0.1523
     },
     {
      "p": "res://assets/tani/corn_matang.png",
-     "k": 0.2353
+     "k": 0.139
     }
    ],
    "jual": 180
@@ -7715,19 +7715,19 @@
    "tahap": [
     {
      "p": "res://assets/tani/melon_0.png",
-     "k": 0.0875
+     "k": 0.0881
     },
     {
      "p": "res://assets/tani/melon_1.png",
-     "k": 0.1437
+     "k": 0.1354
     },
     {
      "p": "res://assets/tani/melon_2.png",
-     "k": 0.216
+     "k": 0.1408
     },
     {
      "p": "res://assets/tani/melon_matang.png",
-     "k": 0.2388
+     "k": 0.1416
     }
    ],
    "jual": 180
@@ -7740,19 +7740,19 @@
    "tahap": [
     {
      "p": "res://assets/tani/blueberry_0.png",
-     "k": 0.0899
+     "k": 0.1006
     },
     {
      "p": "res://assets/tani/blueberry_1.png",
-     "k": 0.146
+     "k": 0.1376
     },
     {
      "p": "res://assets/tani/blueberry_2.png",
-     "k": 0.2286
+     "k": 0.1531
     },
     {
      "p": "res://assets/tani/blueberry_matang.png",
-     "k": 0.2365
+     "k": 0.1422
     }
    ],
    "jual": 180
@@ -7769,15 +7769,15 @@
     },
     {
      "p": "res://assets/tani/sunflower_1.png",
-     "k": 0.146
+     "k": 0.1376
     },
     {
      "p": "res://assets/tani/sunflower_2.png",
-     "k": 0.2186
+     "k": 0.1613
     },
     {
      "p": "res://assets/tani/sunflower_matang.png",
-     "k": 0.233
+     "k": 0.1455
     }
    ],
    "jual": 220
@@ -7794,15 +7794,15 @@
     },
     {
      "p": "res://assets/tani/pumpkin_1.png",
-     "k": 0.1415
+     "k": 0.1333
     },
     {
      "p": "res://assets/tani/pumpkin_2.png",
-     "k": 0.213
+     "k": 0.1389
     },
     {
      "p": "res://assets/tani/pumpkin_matang.png",
-     "k": 0.2244
+     "k": 0.126
     }
    ],
    "jual": 180
@@ -7819,15 +7819,15 @@
     },
     {
      "p": "res://assets/tani/eggplant_1.png",
-     "k": 0.1394
+     "k": 0.1313
     },
     {
      "p": "res://assets/tani/eggplant_2.png",
-     "k": 0.2201
+     "k": 0.1435
     },
     {
      "p": "res://assets/tani/eggplant_matang.png",
-     "k": 0.2412
+     "k": 0.1455
     }
    ],
    "jual": 180
@@ -7840,19 +7840,19 @@
    "tahap": [
     {
      "p": "res://assets/tani/sweet_potato_0.png",
-     "k": 0.0866
+     "k": 0.0927
     },
     {
      "p": "res://assets/tani/sweet_potato_1.png",
-     "k": 0.1437
+     "k": 0.1376
     },
     {
      "p": "res://assets/tani/sweet_potato_2.png",
-     "k": 0.2222
+     "k": 0.1449
     },
     {
      "p": "res://assets/tani/sweet_potato_matang.png",
-     "k": 0.24
+     "k": 0.1372
     }
    ],
    "jual": 180
@@ -7865,7 +7865,7 @@
    "tahap": [
     {
      "p": "res://assets/tani/grape_0.png",
-     "k": 0.0915
+     "k": 0.1007
     },
     {
      "p": "res://assets/tani/grape_1.png",
@@ -7873,11 +7873,11 @@
     },
     {
      "p": "res://assets/tani/grape_2.png",
-     "k": 0.2128
+     "k": 0.1456
     },
     {
      "p": "res://assets/tani/grape_matang.png",
-     "k": 0.2376
+     "k": 0.1442
     }
    ],
    "jual": 220
@@ -7894,15 +7894,15 @@
     },
     {
      "p": "res://assets/tani/cranberry_1.png",
-     "k": 0.1445
+     "k": 0.1361
     },
     {
      "p": "res://assets/tani/cranberry_2.png",
-     "k": 0.221
+     "k": 0.1493
     },
     {
      "p": "res://assets/tani/cranberry_matang.png",
-     "k": 0.2365
+     "k": 0.1442
     }
    ],
    "jual": 220
@@ -7915,19 +7915,19 @@
    "tahap": [
     {
      "p": "res://assets/tani/garlic_0.png",
-     "k": 0.0936
+     "k": 0.1022
     },
     {
      "p": "res://assets/tani/garlic_1.png",
-     "k": 0.1481
+     "k": 0.1453
     },
     {
      "p": "res://assets/tani/garlic_2.png",
-     "k": 0.2139
+     "k": 0.1485
     },
     {
      "p": "res://assets/tani/garlic_matang.png",
-     "k": 0.2474
+     "k": 0.1498
     }
    ],
    "jual": 220
@@ -7940,7 +7940,7 @@
    "tahap": [
     {
      "p": "res://assets/tani/onion_0.png",
-     "k": 0.0894
+     "k": 0.0933
     },
     {
      "p": "res://assets/tani/onion_1.png",
@@ -7948,11 +7948,11 @@
     },
     {
      "p": "res://assets/tani/onion_2.png",
-     "k": 0.2174
+     "k": 0.1587
     },
     {
      "p": "res://assets/tani/onion_matang.png",
-     "k": 0.2449
+     "k": 0.1542
     }
    ],
    "jual": 220
@@ -7965,7 +7965,7 @@
    "tahap": [
     {
      "p": "res://assets/tani/daikon_0.png",
-     "k": 0.0994
+     "k": 0.1094
     },
     {
      "p": "res://assets/tani/daikon_1.png",
@@ -7973,11 +7973,11 @@
     },
     {
      "p": "res://assets/tani/daikon_2.png",
-     "k": 0.211
+     "k": 0.1376
     },
     {
      "p": "res://assets/tani/daikon_matang.png",
-     "k": 0.2341
+     "k": 0.1384
     }
    ],
    "jual": 220
@@ -7990,7 +7990,7 @@
    "tahap": [
     {
      "p": "res://assets/tani/snowdrop_0.png",
-     "k": 0.0925
+     "k": 0.0986
     },
     {
      "p": "res://assets/tani/snowdrop_1.png",
@@ -7998,11 +7998,11 @@
     },
     {
      "p": "res://assets/tani/snowdrop_2.png",
-     "k": 0.2151
+     "k": 0.1676
     },
     {
      "p": "res://assets/tani/snowdrop_matang.png",
-     "k": 0.2353
+     "k": 0.136
     }
    ],
    "jual": 220
@@ -8019,15 +8019,15 @@
     },
     {
      "p": "res://assets/tani/rose_1.png",
-     "k": 0.1437
+     "k": 0.139
     },
     {
      "p": "res://assets/tani/rose_2.png",
-     "k": 0.202
+     "k": 0.15
     },
     {
      "p": "res://assets/tani/rose_matang.png",
-     "k": 0.2162
+     "k": 0.1449
     }
    ],
    "jual": 220
@@ -8048,11 +8048,11 @@
     },
     {
      "p": "res://assets/tani/lavender_2.png",
-     "k": 0.201
+     "k": 0.1622
     },
     {
      "p": "res://assets/tani/lavender_matang.png",
-     "k": 0.2115
+     "k": 0.1527
     }
    ],
    "jual": 220
@@ -8073,11 +8073,11 @@
     },
     {
      "p": "res://assets/tani/apple_2.png",
-     "k": 0.2186
+     "k": 0.1478
     },
     {
      "p": "res://assets/tani/apple_matang.png",
-     "k": 0.2264
+     "k": 0.1449
     }
    ],
    "jual": 270
@@ -8090,19 +8090,19 @@
    "tahap": [
     {
      "p": "res://assets/tani/cherry_0.png",
-     "k": 0.0904
+     "k": 0.0979
     },
     {
      "p": "res://assets/tani/cherry_1.png",
-     "k": 0.142
+     "k": 0.1361
     },
     {
      "p": "res://assets/tani/cherry_2.png",
-     "k": 0.2235
+     "k": 0.1579
     },
     {
      "p": "res://assets/tani/cherry_matang.png",
-     "k": 0.2254
+     "k": 0.1435
     }
    ],
    "jual": 270
@@ -8115,19 +8115,19 @@
    "tahap": [
     {
      "p": "res://assets/tani/herbs_0.png",
-     "k": 0.0847
+     "k": 0.0915
     },
     {
      "p": "res://assets/tani/herbs_1.png",
-     "k": 0.1387
+     "k": 0.1307
     },
     {
      "p": "res://assets/tani/herbs_2.png",
-     "k": 0.2081
+     "k": 0.1357
     },
     {
      "p": "res://assets/tani/herbs_matang.png",
-     "k": 0.2182
+     "k": 0.126
     }
    ],
    "jual": 220
@@ -8148,11 +8148,11 @@
     },
     {
      "p": "res://assets/tani/wildflowers_2.png",
-     "k": 0.2116
+     "k": 0.1471
     },
     {
      "p": "res://assets/tani/wildflowers_matang.png",
-     "k": 0.2233
+     "k": 0.1416
     }
    ],
    "jual": 220

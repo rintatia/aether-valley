@@ -35,6 +35,7 @@ TERNAK_BARU = {'chicken_leg': ('Chicken Leg', 80), 'chicken_breast': ('Chicken B
 ALAT = ['cangkul', 'sekop', 'arit', 'kapak', 'beliung', 'jaring', 'pancing', 'penyiram', 'pisau', 'pedang']
 # tinggi tahap tanam di dunia (piksel dunia; karakter +-81): biji, tunas, tumbuh, matang
 TAHAP_H = [14, 24, 40, 48]
+TAHAP_W = [18, 26, 30, 31]
 
 
 def save(im, rel):
@@ -85,7 +86,7 @@ def katalog():
         st = []
         for j, f in enumerate(['%s_0' % c, '%s_1' % c, '%s_2' % c, '%s_matang' % c]):
             w, h = Image.open(ROOT + 'assets/tani/%s.png' % f).size
-            kk = min(TAHAP_H[j] / h, (TAHAP_H[j] * 1.15) / w)
+            kk = min(TAHAP_H[j] / h, TAHAP_W[j] / w)      # muat di satu petak (32 px)
             st.append({"p": 'res://assets/tani/%s.png' % f, "k": round(kk, 4)})
         k['tanaman'][c]['tahap'] = st
     def add(i, nama, kat, ikon, jual, desk, harga=0, tumpuk=99):

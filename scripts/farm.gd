@@ -447,7 +447,10 @@ func _crop_node(c: Vector2i) -> void:
 	sp.centered = false
 	var k: float = float(st["k"])
 	sp.scale = Vector2(k, k)
-	sp.offset = Vector2(-sp.texture.get_width() / 2.0, -sp.texture.get_height())
+	# tepat di tengah petak: yang lebih kecil dari petak di tengah (atas-bawah), yang tinggi berdiri di dasar petak
+	var th: float = sp.texture.get_height() * k
+	var lift: float = maxf(0.0, (T - 3.0 - th) / 2.0) / k
+	sp.offset = Vector2(-sp.texture.get_width() / 2.0, -sp.texture.get_height() - lift)
 	holder.add_child(sp)
 	if bool(cr.get("dead", false)):
 		sp.modulate = Color(0.55, 0.42, 0.3)          # mati: cokelat kering
