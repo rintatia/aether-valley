@@ -1102,13 +1102,16 @@ func _shop_detail(inner: Control, pos: Vector2, sz: Vector2) -> void:
 	var tx: float = pos.x + sz.y
 	var right_w: float = 400.0
 	var nm: Label = UIKit.pixel_label(str(it["nama"]), 22, UIKit.BROWN)
-	nm.position = Vector2(tx, pos.y + 12.0)
-	nm.size = Vector2(sz.x - sz.y - right_w, 26)
+	nm.position = Vector2(tx, pos.y + 14.0)
+	nm.size = Vector2(sz.x - sz.y - right_w - 10.0, 26)
+	nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	nm.clip_text = true
 	inner.add_child(nm)
 	var dl: Label = UIKit.pixel_label(str(it.get("desk", "")), 16, Color("#6B4A2E"))
-	dl.position = Vector2(tx, pos.y + 40.0)
-	dl.size = Vector2(sz.x - sz.y - right_w, sz.y - 50.0)
+	dl.position = Vector2(tx, pos.y + 44.0)
+	dl.size = Vector2(sz.x - sz.y - right_w - 10.0, sz.y - 56.0)
+	dl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	dl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	dl.clip_text = true
 	inner.add_child(dl)
@@ -1314,14 +1317,18 @@ func _popup_book() -> void:
 		var x2: float = lx + rh
 		var tw: float = lw - rh - (120.0 if e.size() > 5 else 16.0)
 		var nl: Label = UIKit.pixel_label(str(e[1]), 19, UIKit.BROWN)
-		nl.position = Vector2(x2, y + 6.0)
-		nl.size = Vector2(tw, 22)
+		var line_h: float = minf(19.0, (rh - 40.0) / 3.0)
+		var block: float = 24.0 + line_h * 3.0
+		var y0: float = y + (rh - 6.0 - block) / 2.0       # teks di tengah kotak (atas-bawah)
+		nl.position = Vector2(x2, y0)
+		nl.size = Vector2(tw, 24)
+		nl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		inner.add_child(nl)
-		var line_h: float = (rh - 38.0) / 3.0
 		for j: int in range(3):
 			var dl: Label = UIKit.pixel_label(str(e[2 + j]), 14, Color("#6B4A2E") if j == 0 else Color("#8A5A3C"))
-			dl.position = Vector2(x2, y + 29.0 + j * line_h)
+			dl.position = Vector2(x2, y0 + 24.0 + j * line_h)
 			dl.size = Vector2(tw, line_h)
+			dl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			dl.clip_text = true
 			inner.add_child(dl)
 		if e.size() > 5:
@@ -1387,14 +1394,22 @@ func _journal(inner: Control, top: float) -> void:
 	var i: int = 0
 	for ln: Variant in lines:
 		var a: Array = ln as Array
-		var k: Label = UIKit.pixel_label(str(a[0]), 20, UIKit.BROWN)
-		k.position = Vector2(60, top + i * rh)
-		k.size = Vector2(200, rh)
+		var bx: Panel = Panel.new()
+		bx.add_theme_stylebox_override("panel", UIKit.slot_style())
+		bx.position = Vector2(60, top + i * rh)
+		bx.size = Vector2(inner.size.x - 120.0, rh - 4.0)
+		bx.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		inner.add_child(bx)
+		var mid: float = inner.size.x * 0.36
+		var k: Label = UIKit.pixel_label(str(a[0]), 19, UIKit.BROWN)
+		k.position = Vector2(70, top + i * rh)
+		k.size = Vector2(mid - 80.0, rh - 4.0)
+		k.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		k.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		inner.add_child(k)
-		var v: Label = UIKit.pixel_label(str(a[1]), 20, Color("#6B4A2E"))
-		v.position = Vector2(270, top + i * rh)
-		v.size = Vector2(inner.size.x - 300.0, rh)
+		var v: Label = UIKit.pixel_label(str(a[1]), 19, Color("#6B4A2E"))
+		v.position = Vector2(mid + 10.0, top + i * rh)
+		v.size = Vector2(inner.size.x - mid - 80.0, rh - 4.0)
 		v.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		inner.add_child(v)
 		i += 1

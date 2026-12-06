@@ -144,12 +144,14 @@ func _slot_card(root: Control, sl: int, pos: Vector2, sz: Vector2) -> Control:
 	b.add_child(bg)
 	var fs: int = int(sz.y * 0.24)
 	var l1: Label = UIKit.pixel_label("Slot %d" % sl, fs, UIKit.BROWN)
-	UIKit.place(l1, sz, [0.05, 0.2, 0.8, 0.52])
+	UIKit.place(l1, sz, [0.06, 0.18, 0.94, 0.5])
 	l1.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	l1.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	b.add_child(l1)
 	var l2: Label = UIKit.pixel_label("", int(fs * 0.78), Color("#8A5A3C"))
-	UIKit.place(l2, sz, [0.05, 0.52, 0.85, 0.84])
+	UIKit.place(l2, sz, [0.06, 0.5, 0.94, 0.82])
 	l2.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	l2.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	b.add_child(l2)
 	if info.is_empty():
 		l1.text = "Slot %d  -  Empty" % sl
@@ -162,7 +164,9 @@ func _slot_card(root: Control, sl: int, pos: Vector2, sz: Vector2) -> Control:
 			int(dt["day"]), int(dt["month"]), int(dt["year"]), int(dt["hour"]), int(dt["minute"])]
 		b.pressed.connect(func() -> void: _loading(func() -> bool: return Game.load_game(sl)))
 		var del: TextureButton = UIKit.kit_icon("ikon_sampah3", sz.y * 0.5)
-		del.position = Vector2(sz.x * 0.955 - del.size.x, (sz.y - del.size.y) / 2.0 + sz.y * 0.05)
+		del.position = Vector2(sz.x * 0.965 - del.size.x, (sz.y - del.size.y) / 2.0)
+		UIKit.place(l1, sz, [0.06 + 0.12, 0.18, 0.94 - 0.12, 0.5])
+		UIKit.place(l2, sz, [0.06 + 0.12, 0.5, 0.94 - 0.12, 0.82])
 		del.pressed.connect(func() -> void:
 			_confirm_box(root, "Delete Slot %d?\nThis save cannot be recovered." % sl, "Delete", func() -> void:
 				Game.delete_save(sl)
@@ -729,7 +733,7 @@ func _selftest() -> void:
 	Game.coins = 1234
 	hud.call("_refresh_status", true)
 	_check((coin_c[3] as Label).text == "" and (coin_c[4] as Label).text == "1" and (coin_c[7] as Label).text == "4", "angka rata kanan di kotak koin")
-	_check(UIKit.font.resource_path.ends_with("GomePixel.otf") and UIKit.font.fallbacks.size() == 1 and UIKit.font.has_char(65), "font Gome Pixel (angka dari font cadangan)")
+	_check(UIKit.font.resource_path.ends_with("Pixelta.ttf") and UIKit.font.has_char(65) and UIKit.font.has_char(48) and UIKit.font.has_char(58), "semua teks memakai font Pixelta (huruf, angka, titik dua)")
 	# level & EXP
 	Game.level = 1
 	Game.xp = 0
