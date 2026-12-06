@@ -615,9 +615,10 @@ func is_night() -> bool:
 ## warna suasana untuk CanvasModulate (lembut, tidak muram)
 func ambient() -> Color:
 	var h: float = minute / 60.0
-	var dayc: Color = Color(1, 1, 1)
-	var dusk: Color = Color(0.96, 0.78, 0.66)
-	var night: Color = Color(0.40, 0.45, 0.70)   # malam gelap kebiruan, tetap terlihat
+	# v8 tema gelap: siang pun sedikit redup & sejuk, senja jingga tua, malam biru pekat
+	var dayc: Color = Color(0.84, 0.86, 0.93)
+	var dusk: Color = Color(0.84, 0.64, 0.56)
+	var night: Color = Color(0.30, 0.34, 0.58)
 	var c: Color
 	if h >= 6.0 and h < 17.0:
 		c = dayc

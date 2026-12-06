@@ -45,10 +45,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          VER="8.0.0.build.$GITHUB_RUN_NUMBER"
+          # v8 punya hitungan build sendiri (mulai 1), terpisah dari v7: build ke-N = jumlah rilis v8 sebelumnya + 1
+          N=$(( $(git ls-remote --tags origin 'refs/tags/v8.0.0.build.*' | wc -l) + 1 ))
+          echo "BN=$N" >> "$GITHUB_ENV"
+          VER="8.0.0.build.$N"
           echo "VER=$VER" >> "$GITHUB_ENV"
           printf '{"versi": "%s"}\n' "$VER" > data/version.json
-          sed -i "s/^version\/name=.*/version\/name=\"$VER\"/; s/^version\/code=.*/version\/code=$((800 + GITHUB_RUN_NUMBER))/" export_presets.cfg
+          sed -i "s/^version\/name=.*/version\/name=\"$VER\"/; s/^version\/code=.*/version\/code=$((800 + N))/" export_presets.cfg
           grep -E "^version/" export_presets.cfg
           cat data/version.json
       - name: Import project

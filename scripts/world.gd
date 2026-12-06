@@ -256,14 +256,21 @@ func _load_chunks(dir: String) -> void:
 		return
 	var info: Dictionary = Art.load_json("res://assets/lanskap/%s/info.json" % dir)
 	var cs: int = int(info["chunk"])
+	var sk: float = float(info.get("skala", 1))
 	for cy: int in range(int(info["ny"])):
 		for cx: int in range(int(info["nx"])):
 			var src: Texture2D = load("res://assets/lanskap/%s/c_%d_%d.png" % [dir, cx, cy]) as Texture2D
-			var img: Image = src.get_image()
-			img.convert(Image.FORMAT_RGB8)
-			img.generate_mipmaps()
 			var sp: Sprite2D = Sprite2D.new()
-			sp.texture = ImageTexture.create_from_image(img)
+			if sk > 1.0:
+				# v8: lanskap resolusi 2x, terkompresi VRAM (ETC2) + mipmap dari impor -> tajam & hemat memori
+				sp.texture = src
+				sp.scale = Vector2(1.0 / sk, 1.0 / sk)
+				sp.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS
+			else:
+				var img: Image = src.get_image()
+				img.convert(Image.FORMAT_RGB8)
+				img.generate_mipmaps()
+				sp.texture = ImageTexture.create_from_image(img)
 			sp.centered = false
 			sp.position = Vector2(cx * cs, cy * cs)
 			chunk_root.add_child(sp)
