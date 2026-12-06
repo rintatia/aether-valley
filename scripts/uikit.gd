@@ -533,9 +533,9 @@ func confirm(parent: Control, msg: String, on_yes: Callable, on_no: Callable = C
 	var bh: float = minf(54.0, inner.size.y * 0.3)
 	var bw: float = bh * 157.0 / 59.0
 	var q: Label = pixel_label(msg, 24, BROWN)
+	q.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	q.position = Vector2(16, 0)
 	q.size = Vector2(inner.size.x - 32.0, inner.size.y - bh - 6.0)
-	q.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	q.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	q.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	inner.add_child(q)

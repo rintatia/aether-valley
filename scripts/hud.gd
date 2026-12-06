@@ -1113,11 +1113,11 @@ func _shop_detail(inner: Control, pos: Vector2, sz: Vector2) -> void:
 	UIKit.fit(nm)
 	inner.add_child(nm)
 	var dl: Label = UIKit.pixel_label(str(it.get("desk", "")), 16, Color("#6B4A2E"))
+	dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART     # dulu, sebelum ukuran (agar lebar tidak ikut panjang teks)
 	dl.position = Vector2(tx, pos.y + 44.0)
 	dl.size = Vector2(sz.x - sz.y - right_w - 10.0, sz.y - 56.0)
 	dl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	dl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	UIKit.fit(dl)
 	inner.add_child(dl)
 	# jumlah: [<] n [>] [+10] [Max]
@@ -1337,12 +1337,12 @@ func _popup_book() -> void:
 		var ly: float = y0 + 26.0
 		for j: int in range(3):
 			var dl: Label = UIKit.pixel_label(str(e[2 + j]), 16, Color("#6B4A2E") if j == 0 else Color("#8A5A3C"))
+			if j == 0:
+				dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			dl.position = Vector2(x2, ly)
 			dl.size = Vector2(tw, line_h * (2.0 if j == 0 else 1.0))
 			dl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			dl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-			if j == 0:
-				dl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			UIKit.fit(dl, 10)
 			inner.add_child(dl)
 			ly += dl.size.y

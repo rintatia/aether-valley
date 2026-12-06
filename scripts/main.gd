@@ -1132,6 +1132,8 @@ func _overflow(n: Node) -> Array[String]:
 		return out
 	if n is Label:
 		var l: Label = n as Label
+		if l.visible and l.autowrap_mode != TextServer.AUTOWRAP_OFF and l.get_parent() is Control and l.position.x + l.size.x > (l.get_parent() as Control).size.x + 2.0:
+			out.append("~'%s'" % l.text.left(24))
 		if l.visible and l.text != "" and l.autowrap_mode == TextServer.AUTOWRAP_OFF and not (l.get_parent() is Container) and l.size.x > 1.0:
 			var fs: int = l.get_theme_font_size("font_size")
 			var tw: float = UIKit.font.get_string_size(l.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
