@@ -161,6 +161,15 @@ func _build_status() -> void:
 	UIKit.place(badge, sz, L["roda"] as Array)
 	badge.pivot_offset = badge.size / 2.0
 	status.add_child(badge)
+	# penunjuk musim (segitiga emas di atas roda): musim yang berada di bawahnya = musim sekarang
+	var ptr: Control = Control.new()
+	ptr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ptr.position = badge.position + Vector2(badge.size.x / 2.0, -2.0)
+	ptr.draw.connect(func() -> void:
+		var k: float = badge.size.x * 0.09
+		ptr.draw_colored_polygon(PackedVector2Array([Vector2(-k - 2, -2), Vector2(k + 2, -2), Vector2(0, k * 1.3 + 2)]), Color("#43251D"))
+		ptr.draw_colored_polygon(PackedVector2Array([Vector2(-k, 0), Vector2(k, 0), Vector2(0, k * 1.3)]), Color("#FFC43D")))
+	status.add_child(ptr)
 	var fl: TextureRect = UIKit.image_hq("res://assets/ui/status3_bunga.png", 10.0)
 	fl.custom_minimum_size = Vector2.ZERO
 	UIKit.place(fl, sz, L["bunga"] as Array)
@@ -753,32 +762,29 @@ func _tab_button(txt: String, on: bool, h: float, fs: int = 18) -> Button:
 	return UIKit.kit_button(txt, Vector2(h * 3.0, h), fs, on)
 
 
-## Baris tab (bisa digeser bila tidak muat). Hasil: ScrollContainer.
-func _tab_row(parent: Control, tabs: Array, current: String, pos: Vector2, w: float, h: float, fs: int, on_pick: Callable) -> ScrollContainer:
-	var sc: ScrollContainer = ScrollContainer.new()
-	sc.position = pos
-	sc.size = Vector2(w, h + 6.0)
-	sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
-	parent.add_child(sc)
-	var row: HBoxContainer = HBoxContainer.new()
-	row.add_theme_constant_override("separation", 6)
-	sc.add_child(row)
-	var total: float = 0.0
-	var widths: Array[float] = []
-	for t: Variant in tabs:
-		var tw: float = maxf(h * 2.2, UIKit.font.get_string_size(str(t), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 34.0)
-		widths.append(tw)
-		total += tw + 6.0
-	var stretch: float = maxf(1.0, (w + 6.0) / total)
+## Baris tab: semua tombol sama lebar, pas di baris & di tengah (simetris). Huruf mengecil bila teks panjang.
+func _tab_row(parent: Control, tabs: Array, current: String, pos: Vector2, w: float, h: float, fs: int, on_pick: Callable) -> Control:
+	var gap: float = 8.0
+	var n: int = tabs.size()
+	var tw: float = minf(150.0, (w - gap * (n - 1)) / n)
+	var row: Control = Control.new()
+	row.position = pos
+	row.size = Vector2(w, h)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(row)
+	var x0: float = (w - (tw * n + gap * (n - 1))) / 2.0
 	var i: int = 0
 	for t: Variant in tabs:
-		var b: Button = UIKit.kit_button(str(t), Vector2(widths[i] * stretch - (6.0 if stretch > 1.0 else 0.0), h), fs, str(t) == current)
-		var tname: String = str(t)
-		b.pressed.connect(func() -> void: on_pick.call(tname))
+		var txt: String = str(t)
+		var f: int = fs
+		while f > 10 and UIKit.font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, f).x > tw - 18.0:
+			f -= 1
+		var b: Button = UIKit.kit_button(txt, Vector2(tw, h), f, txt == current)
+		b.position = Vector2(x0 + i * (tw + gap), 0)
+		b.pressed.connect(func() -> void: on_pick.call(txt))
 		row.add_child(b)
 		i += 1
-	return sc
+	return row
 
 
 # ================= Setting (bingkai 6:4) =================
@@ -972,21 +978,15 @@ func _popup_shop() -> void:
 	var tabs: Array[String] = SHOP_BUY if shop_mode == "Buy" else SHOP_SELL
 	if not tabs.has(shop_tab):
 		shop_tab = tabs[0]
-	# tingkat 1: Buy / Sell
-	var mx: float = 6.0
-	for m: String in ["Buy", "Sell"]:
-		var mb: Button = UIKit.kit_button(m, Vector2(104, 40), 20, m == shop_mode)
-		mb.position = Vector2(mx, 42)
-		mb.pressed.connect(func() -> void:
-			shop_mode = m
-			shop_page = 0
-			shop_sel = ""
-			shop_qty = 1
-			_reopen("toko"))
-		inner.add_child(mb)
-		mx += 110.0
-	# tingkat 2: kategori (bisa digeser)
-	_tab_row(inner, tabs, shop_tab, Vector2(mx + 10.0, 44), inner.size.x - mx - 16.0, 36.0, 17, func(t: String) -> void:
+	# tingkat 1: Buy / Sell (tengah)
+	_tab_row(inner, ["Buy", "Sell"], shop_mode, Vector2((inner.size.x - 260.0) / 2.0, 44), 260.0, 38.0, 19, func(m: String) -> void:
+		shop_mode = m
+		shop_page = 0
+		shop_sel = ""
+		shop_qty = 1
+		_reopen("toko"))
+	# tingkat 2: kategori (sama lebar, di tengah)
+	_tab_row(inner, tabs, shop_tab, Vector2(12, 92), inner.size.x - 24.0, 34.0, 16, func(t: String) -> void:
 		shop_tab = t
 		shop_page = 0
 		shop_sel = ""
@@ -998,13 +998,13 @@ func _popup_shop() -> void:
 	var per: int = cols * rows
 	var pages: int = maxi(1, int(ceil(ids.size() / float(per))))
 	shop_page = clampi(shop_page, 0, pages - 1)
-	var detail_h: float = 128.0
-	var gy: float = 92.0
-	var gap: float = 8.0
+	var detail_h: float = 124.0
+	var gy: float = 140.0
+	var gap: float = 12.0
 	var nav_w: float = 44.0
-	var gx: float = nav_w + 8.0
+	var gx: float = nav_w + 14.0
 	var cw: float = (inner.size.x - gx * 2.0 - gap * (cols - 1)) / cols
-	var ch: float = (inner.size.y - gy - detail_h - 10.0 - gap) / rows
+	var ch: float = (inner.size.y - gy - detail_h - 26.0 - gap) / rows
 	if ids.is_empty():
 		var el: Label = UIKit.pixel_label("Nothing here yet" if shop_mode == "Buy" else "Nothing to sell in this tab", 22, UIKit.BROWN)
 		el.position = Vector2(0, gy + ch * 0.8)
@@ -1070,11 +1070,11 @@ func _popup_shop() -> void:
 			_reopen("toko"))
 		inner.add_child(rb)
 		var pl: Label = UIKit.pixel_label("%d / %d" % [shop_page + 1, pages], 15, Color("#7F442C"))
-		pl.position = Vector2(0, gy + ch * rows + gap + 1.0)
+		pl.position = Vector2(0, gy + ch * rows + gap + 2.0)
 		pl.size = Vector2(inner.size.x, 18)
 		pl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		inner.add_child(pl)
-	_shop_detail(inner, Vector2(6, inner.size.y - detail_h), Vector2(inner.size.x - 12.0, detail_h))
+	_shop_detail(inner, Vector2(gx, inner.size.y - detail_h), Vector2(inner.size.x - gx * 2.0, detail_h))
 
 
 ## Bagian bawah Shop: rincian barang terpilih + jumlah (1 .. Max) + total + tombol Buy / Sell.
@@ -1268,25 +1268,22 @@ func _popup_book() -> void:
 	modal.add_child(p)
 	UIKit.frame_title(inner, "Guide", 28)
 	UIKit.close_button(p, inner, 44.0).pressed.connect(close_popup)
-	# tingkat 1
-	var tx: float = 6.0
-	for t: String in GUIDE_TABS:
-		var tb: Button = UIKit.kit_button(t, Vector2(118, 40), 19, t == guide_tab)
-		tb.position = Vector2(tx, 42)
-		tb.pressed.connect(func() -> void:
-			guide_tab = t
-			book_page = 0
-			_reopen("buku"))
-		inner.add_child(tb)
-		tx += 124.0
-	var top: float = 92.0
+	# tingkat 1 (tengah)
+	_tab_row(inner, GUIDE_TABS, guide_tab, Vector2((inner.size.x - 560.0) / 2.0, 44), 560.0, 38.0, 19, func(t: String) -> void:
+		guide_tab = t
+		book_page = 0
+		_reopen("buku"))
+	var top: float = 98.0
 	if guide_tab == "Items":
-		# tingkat 2: kategori barang (bisa digeser)
-		_tab_row(inner, GUIDE_CATS, book_tab if GUIDE_CATS.has(book_tab) else "Crops", Vector2(6, 90), inner.size.x - 12.0, 34.0, 16, func(c: String) -> void:
+		# tingkat 2: kategori barang, 2 baris x 6 (sama lebar, di tengah)
+		var cur: String = book_tab if GUIDE_CATS.has(book_tab) else "Crops"
+		var pick: Callable = func(c: String) -> void:
 			book_tab = c
 			book_page = 0
-			_reopen("buku"))
-		top = 136.0
+			_reopen("buku")
+		_tab_row(inner, GUIDE_CATS.slice(0, 6), cur, Vector2(12, 92), inner.size.x - 24.0, 32.0, 15, pick)
+		_tab_row(inner, GUIDE_CATS.slice(6), cur, Vector2(12, 130), inner.size.x - 24.0, 32.0, 15, pick)
+		top = 176.0
 	if guide_tab == "Journal":
 		_journal(inner, top)
 		return
@@ -1295,9 +1292,9 @@ func _popup_book() -> void:
 	var pages: int = maxi(1, int(ceil(ents.size() / float(per))))
 	book_page = clampi(book_page, 0, pages - 1)
 	var nav_w: float = 44.0
-	var lx: float = nav_w + 8.0
+	var lx: float = nav_w + 14.0
 	var lw: float = inner.size.x - lx * 2.0
-	var rh: float = (inner.size.y - top - 26.0) / per
+	var rh: float = (inner.size.y - top - 30.0) / per
 	for i: int in range(per):
 		var k: int = book_page * per + i
 		if k >= ents.size():

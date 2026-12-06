@@ -106,7 +106,7 @@ func frame(name: String, h: float, w_max: float = 99999.0) -> Array:
 
 
 ## Panel kertas (desain baru) ukuran bebas: 9-slice, pita di pojok tetap utuh. Hasil: [panel, area isi].
-const PANEL_MARGIN: Vector4 = Vector4(58, 50, 58, 40)   # kiri, atas, kanan, bawah (piksel gambar)
+const PANEL_MARGIN: Vector4 = Vector4(52, 48, 52, 48)   # kiri, atas, kanan, bawah (piksel gambar)
 
 
 func panel(sz: Vector2, small: bool = false) -> Array:
@@ -122,9 +122,10 @@ func panel(sz: Vector2, small: bool = false) -> Array:
 	p.mouse_filter = Control.MOUSE_FILTER_STOP
 	var inner: Control = Control.new()
 	inner.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	# pita ungu di pojok kiri/kanan atas: isi dimulai sesudah pita
-	inner.position = Vector2(m.x * 1.15, m.y * 0.55)
-	inner.size = sz - Vector2(m.x * 1.15 + m.z * 1.15, m.y * 0.55 + m.w * 0.8)
+	# jarak isi dari tepi kertas (gulungan di pojok) sama di keempat sisi
+	var pad: Vector2 = Vector2(m.x * 0.85, m.y * 0.6)
+	inner.position = pad
+	inner.size = sz - pad * 2.0
 	p.add_child(inner)
 	return [p, inner]
 
@@ -132,13 +133,13 @@ func panel(sz: Vector2, small: bool = false) -> Array:
 ## Gaya tombol kertas (9-slice) untuk tab / pilihan / tombol kecil. selected = berwarna emas.
 func kit_style(selected: bool, pressed: bool = false) -> StyleBoxTexture:
 	var sb: StyleBoxTexture = StyleBoxTexture.new()
-	sb.texture = mip_tex("res://assets/ui/tombol_pendek3.png")
-	sb.texture_margin_left = 22
-	sb.texture_margin_right = 22
-	sb.texture_margin_top = 18
-	sb.texture_margin_bottom = 18
-	sb.content_margin_left = 8
-	sb.content_margin_right = 8
+	sb.texture = mip_tex("res://assets/ui/tombol_kecil3.png")
+	sb.texture_margin_left = 14
+	sb.texture_margin_right = 14
+	sb.texture_margin_top = 14
+	sb.texture_margin_bottom = 14
+	sb.content_margin_left = 10
+	sb.content_margin_right = 10
 	var c: Color = Color(1.0, 0.86, 0.45) if selected else Color.WHITE
 	sb.modulate_color = c.darkened(0.12) if pressed else c
 	return sb
@@ -167,10 +168,10 @@ func kit_button(text: String, sz: Vector2, fs: int = 18, selected: bool = false)
 func slot_style(selected: bool = false) -> StyleBoxTexture:
 	var sb: StyleBoxTexture = StyleBoxTexture.new()
 	sb.texture = mip_tex("res://assets/ui/kotak3.png")
-	sb.texture_margin_left = 16
-	sb.texture_margin_right = 16
-	sb.texture_margin_top = 16
-	sb.texture_margin_bottom = 16
+	sb.texture_margin_left = 12
+	sb.texture_margin_right = 12
+	sb.texture_margin_top = 12
+	sb.texture_margin_bottom = 12
 	if selected:
 		sb.modulate_color = Color(1.0, 0.88, 0.5)
 	return sb
@@ -524,13 +525,13 @@ func confirm(parent: Control, msg: String, on_yes: Callable, on_no: Callable = C
 	cover.mouse_filter = Control.MOUSE_FILTER_STOP
 	parent.add_child(cover)
 	var w: float = minf(vs.x * 0.5, 560.0)
-	var fr: Array = panel(Vector2(w, w * 228.0 / 412.0), true)
+	var fr: Array = panel(Vector2(w, w * 301.0 / 479.0), true)
 	var p: NinePatchRect = fr[0] as NinePatchRect
 	var inner: Control = fr[1] as Control
 	p.position = ((vs - p.size) / 2.0).round()
 	cover.add_child(p)
-	var bh: float = minf(64.0, inner.size.y * 0.34)
-	var bw: float = bh * 126.0 / 88.0
+	var bh: float = minf(54.0, inner.size.y * 0.3)
+	var bw: float = bh * 157.0 / 59.0
 	var q: Label = pixel_label(msg, 24, BROWN)
 	q.position = Vector2(16, 0)
 	q.size = Vector2(inner.size.x - 32.0, inner.size.y - bh - 6.0)
@@ -540,10 +541,16 @@ func confirm(parent: Control, msg: String, on_yes: Callable, on_no: Callable = C
 	inner.add_child(q)
 	var yes: TextureButton = icon_button_hq("res://assets/ui/tombol_ya3.png", bw)
 	var no: TextureButton = icon_button_hq("res://assets/ui/tombol_tidak3.png", bw)
-	yes.position = Vector2(inner.size.x / 2.0 - bw - 18.0, inner.size.y - bh)
-	no.position = Vector2(inner.size.x / 2.0 + 18.0, inner.size.y - bh)
+	yes.position = Vector2(inner.size.x / 2.0 - bw - 20.0, inner.size.y - bh - 6.0)
+	no.position = Vector2(inner.size.x / 2.0 + 20.0, inner.size.y - bh - 6.0)
 	yes.name = "Yes"
 	no.name = "No"
+	for pair: Array in [[yes, "Yes"], [no, "No"]]:
+		var bl: Label = pixel_label(str(pair[1]), int(bh * 0.42), CREAM, 4, Color("#43251D"))
+		bl.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		bl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		bl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		(pair[0] as Control).add_child(bl)
 	yes.pressed.connect(func() -> void:
 		cover.queue_free()
 		on_yes.call())
