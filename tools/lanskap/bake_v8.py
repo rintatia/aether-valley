@@ -116,9 +116,11 @@ def reach(g, start):
 
 # ---------------- air + dermaga batu ----------------
 water = np.zeros((RC, CC), bool); pier = np.zeros((RC, CC), bool)
-if MID in ('danau', 'hutan'):
+if MID in ('danau', 'hutan', 'ladang'):
     if MID == 'danau':
         cx, cy, rx, ry, mg = CC * 0.5, RC * 0.70, CC * 0.27, RC * 0.16, 2
+    elif MID == 'ladang':   # kolam kecil di kiri bawah Farm
+        cx, cy, rx, ry, mg = CC * 0.22, RC * 0.74, 5.5, 3.6, 3
     else:
         tp = np.array([[t['x'] / TW / F, t['y'] / TW / F] for t in POHON['tebang']]); best = None
         for y0 in range(6, RC - 6):
@@ -247,7 +249,64 @@ if OPSI == 'D':    # penataan final: tiap tileset di tempat yang masuk akal, tan
     big = tidy((cnoise(7, SEED + 61) + 0.3 * cnoise(2.5, SEED + 62) > 0.12) & ~beltc & ~water & ~road, 12)   # wilayah besar
     out_ = tidy((cnoise(2.2, SEED + 63) > 0.55) & ~beltc & ~water & ~road & ~clearing & (d_belt > 3), 4)    # singkapan kecil, jarang
     PIL_ = os.environ.get('GAYA', 'B')   # dipilih: B Tanah Hangat (paling menyatu & mulus)
-    if PIL_ == 'A':     # Hutan Ajaib: lantai hutan, jalan tanah pasir, lahan tanah berumput, batu biru berlumut
+    if MID == 'ladang':     # Farm dirancang: simetris, jalan tanah melengkung, bingkai lantai hutan, kolam, dataran tebing
+        PIL_ = 'FARM'
+        yyc, xxc = yy.astype(float), xx.astype(float)
+        cy0, cx0 = spc
+        paths = np.zeros((RC, CC), bool)
+        for y in range(0, RC):                          # jalan utara-selatan, berkelok lembut (sinus), lebar 2
+            if abs(y - cy0) < 3: continue
+            off = 1.4 * np.sin(y / 6.0) * min(1.0, abs(y - cy0) / 6.0)
+            x = int(round(cx0 + off)); paths[y, x - 1:x + 1] = True
+        for x in range(0, cx0 - 2):                    # jalan dari gerbang kiri, berkelok lembut
+            off = 1.2 * np.sin(x / 5.0) * min(1.0, x / 6.0) * min(1.0, (cx0 - x) / 6.0)
+            y = int(round(cy0 + off)); paths[y - 1:y + 1, x] = True
+        plaza = np.hypot((yyc - cy0) / 3.2, (xxc - cx0) / 4.2) < 1.0
+        paths = (paths | plaza) & ~beltc & ~water
+        wv = cnoise(3.5, SEED + 71)
+        frame = (d_belt < 3.2 + 2.2 * wv) & ~beltc        # bingkai lantai hutan bergelombang di semua tepi
+        mir = lambda m: m | m[:, ::-1]                      # pola dicerminkan kiri-kanan -> simetris
+        pat = np.hypot((yyc - RC * 0.40) / 5.0, (xxc - CC * 0.24) / 7.5) + 0.9 * cnoise(2.2, SEED + 72) + 0.4 * cnoise(1.0, SEED + 73) < 1.0
+        meadow = mir(pat) & ~beltc
+        green = tidy((frame | meadow) & ~paths & ~water, 6)
+        plateau = np.zeros((RC, CC), bool)
+        if GAP:
+            plateau[:CLIFF_H // F + 1] = True
+            for lx, lw, ld in ((CC * 0.14, 6, 2), (CC * 0.33, 4, 1), (CC * 0.67, 4, 1), (CC * 0.86, 6, 2)):   # tonjolan dataran (simetris)
+                plateau[CLIFF_H // F + 1:CLIFF_H // F + 1 + ld, int(lx - lw / 2):int(lx + lw / 2)] = True
+            plateau[:, GAP[0] // F:GAP[1] // F] = False
+        bank = np.zeros((RC, CC), bool)   # tepi kolam sudah dari tileset air
+        STACK = [('tanah_rumput', np.ones((RC, CC), bool)), ('hutan_cahaya', green | beltc),
+                 ('tanah_coklat', (paths | bank) & ~plateau), ('air', water), ('dataran', plateau)]
+        # ---- taburan flora (ala Stardew): berkelompok, padat di bingkai & padang, jarang di lahan tengah ----
+        if POHON is not None:
+            POHON['pohon'] = [t for t in POHON['pohon'] if not t.get('dekor_v8')]
+            rd_ = np.random.default_rng(SEED + 900)
+            free = ~beltc & ~water & ~plateau & ~binary_dilation(paths | bank, iterations=1) & ~(np.hypot((yyc - cy0) / 7, (xxc - cx0) / 9) < 1.0)
+            clump = cnoise(1.6, SEED + 901)
+            dens = np.where(green, 0.95, 0.16) * np.clip(0.5 + clump * 2.0, 0, 1.5)
+            SMALL = ['FL28', 'FL29', 'FL30', 'FL31', 'FL32', 'FL33', 'FL34', 'FL35', 'FL36', 'FL37', 'FL38', 'FL39', 'FL40', 'FL41']
+            BUSH = ['FL20', 'FL21', 'FL22', 'FL23', 'FL24', 'FL25', 'FL26', 'FL27']
+            TREE = ['FL13', 'FL14', 'FL17']
+            n_ = 0
+            for cy_, cx_ in np.argwhere(free):
+                if rd_.random() > dens[cy_, cx_]: continue
+                for _ in range(int(rd_.integers(1, 4))):
+                    x_ = cx_ * CT + int(rd_.integers(6, CT - 6)); y_ = cy_ * CT + int(rd_.integers(10, CT - 2))
+                    r_ = rd_.random()
+                    if green[cy_, cx_] and r_ < 0.05 and d_belt[cy_, cx_] < 4:
+                        code, sk, wk = TREE[int(rd_.integers(len(TREE)))], rd_.uniform(0.9, 1.15), False
+                    elif r_ < 0.30:
+                        code, sk, wk = BUSH[int(rd_.integers(len(BUSH)))], rd_.uniform(0.42, 0.55), True
+                    else:
+                        code, sk, wk = SMALL[int(rd_.integers(len(SMALL)))], rd_.uniform(0.40, 0.55), True
+                    e = {'obj': code, 'x': int(x_), 'y': int(y_), 'skala': round(float(sk), 3), 'cermin': bool(rd_.random() < 0.5),
+                         's0': round(float(sk), 3), 'dekor_v8': True}
+                    if wk: e.update({'goyang': True, 'lewat': True})
+                    POHON['pohon'].append(e); n_ += 1
+            print('dekor flora', n_)
+    if PIL_ == 'FARM': pass
+    elif PIL_ == 'A':     # Hutan Ajaib: lantai hutan, jalan tanah pasir, lahan tanah berumput, batu biru berlumut
         STACK = [('tanah_coklat', np.ones((RC, CC), bool)), ('hutan_cahaya', ~beltc & ~road & ~clearing & ~shore & ~talus & ~water | beltc),
                  ('tanah_rumput', clearing & ~road), ('batu_biru', (talus | out_) & ~road), ('tanah_ungu', shore & ~road),
                  ('bata_gelap', ruins), ('air', water)]
