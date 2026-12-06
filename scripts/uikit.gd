@@ -122,8 +122,9 @@ func panel(sz: Vector2, small: bool = false) -> Array:
 	p.mouse_filter = Control.MOUSE_FILTER_STOP
 	var inner: Control = Control.new()
 	inner.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	inner.position = Vector2(m.x * 0.75, m.y * 0.55)
-	inner.size = sz - Vector2(m.x * 0.75 + m.z * 0.75, m.y * 0.55 + m.w * 0.8)
+	# pita ungu di pojok kiri/kanan atas: isi dimulai sesudah pita
+	inner.position = Vector2(m.x * 1.15, m.y * 0.55)
+	inner.size = sz - Vector2(m.x * 1.15 + m.z * 1.15, m.y * 0.55 + m.w * 0.8)
 	p.add_child(inner)
 	return [p, inner]
 

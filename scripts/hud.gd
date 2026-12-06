@@ -1476,7 +1476,8 @@ func refresh_build_panel() -> void:
 	var y: float = 66.0
 	var cs: float = 92.0
 	var nav: float = 40.0
-	var x0: float = (W - (cs * per + 8.0 * (per - 1))) / 2.0
+	var shown: int = clampi(items.size() - build_page * per, 1, per)
+	var x0: float = (W - (cs * shown + 8.0 * (shown - 1))) / 2.0
 	if items.is_empty():
 		var l: Label = UIKit.pixel_label("Nothing to place here - buy %s at the Shop  (swipe to change tabs)" % build_tab.to_lower(), 20, UIKit.BROWN)
 		l.position = Vector2(0, y + 30)
@@ -1509,13 +1510,13 @@ func refresh_build_panel() -> void:
 		area.add_child(b)
 	if pages > 1:
 		var lb: BaseButton = _nav_button("<", nav)
-		lb.position = Vector2(x0 - nav - 10.0, y + (cs - nav) / 2.0)
+		lb.position = Vector2(60.0, y + (cs - nav) / 2.0)
 		lb.pressed.connect(func() -> void:
 			build_page = (build_page - 1 + pages) % pages
 			refresh_build_panel())
 		area.add_child(lb)
 		var rb: BaseButton = _nav_button(">", nav)
-		rb.position = Vector2(x0 + per * (cs + 8.0) + 2.0, y + (cs - nav) / 2.0)
+		rb.position = Vector2(W - 60.0 - nav, y + (cs - nav) / 2.0)
 		rb.pressed.connect(func() -> void:
 			build_page = (build_page + 1) % pages
 			refresh_build_panel())
