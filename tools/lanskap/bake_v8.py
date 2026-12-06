@@ -412,24 +412,31 @@ if GAP:
         y = ch - 8 + d
         if y < AH: img[y] = (img[y] * (0.55 + 0.45 * d / 28)).astype(np.uint8)
     bh = block.shape[0]
-    # tebing alami: tiap bongkah beda tinggi & maju-mundur, sebagian bongkah kedua di belakang (bertingkat)
+    # tebing menutup SELURUH bagian atas peta (tidak ada daratan di atasnya yang terpotong);
+    # celah = jalan menembus tebing lurus naik keluar layar
     for seg in ((0, gx0), (gx1, AW)):
-        x = seg[0] - (int(rg.integers(0, 80)) if seg[0] == 0 else 0)
-        while x < seg[1]:
-            w = block.shape[1]
-            s_ = block if x + w <= seg[1] else block[:, :seg[1] - x]
-            cut_top = int(rg.integers(0, 50))                    # tinggi bongkah bervariasi
-            dy = int(rg.integers(-18, 6))                       # maju-mundur
-            if rg.random() < 0.45:                              # bongkah belakang (lebih tinggi, sedikit gelap)
-                bk = (s_[..., :3].astype(np.float32) * 0.78).astype(np.uint8)
-                put(np.dstack([bk, s_[..., 3]]), x + int(rg.integers(-30, 30)), ch - bh - 40 + dy, bool(rg.random() < 0.5))
-            put(s_[cut_top:], x, ch - bh + cut_top + dy, bool(rg.random() < 0.5))
-            x += w - int(rg.integers(30, 70))
+        for row in range(0, ch + bh, bh - 30):            # lapis bawah dulu digambar terakhir (paling depan)
+            pass
+        ys = list(range(ch - bh, -bh, -(bh - 40)))[::-1]  # dari atas ke bawah: lapis paling bawah tergambar terakhir
+        for k, ybase in enumerate(ys):
+            x = seg[0] - int(rg.integers(0, 80))
+            shade = 0.80 + 0.20 * (k + 1) / len(ys)
+            while x < seg[1]:
+                w = block.shape[1]
+                s_ = block if x + w <= seg[1] else block[:, :max(1, seg[1] - x)]
+                if x < seg[0]: s_ = s_[:, seg[0] - x:]; xx0 = seg[0]
+                else: xx0 = x
+                sb = np.dstack([(s_[..., :3].astype(np.float32) * shade).astype(np.uint8), s_[..., 3]])
+                dy = int(rg.integers(-10, 4)) if ybase == ys[-1] else int(rg.integers(-6, 6))
+                put(sb, xx0, ybase + dy, bool(rg.random() < 0.5))
+                x += w - int(rg.integers(30, 60))
         for _ in range(max(1, (seg[1] - seg[0]) // 160)):
             xx_ = int(rg.integers(seg[0], max(seg[0] + 1, seg[1] - ledge.shape[1])))
             put(ledge, xx_, ch - ledge.shape[0] + 8, bool(rg.random() < 0.5))
-    put(colm, gx0 - colm.shape[1] + 12, ch - colm.shape[0])            # tiang batu di kedua sisi celah
-    put(colm, gx1 - 12, ch - colm.shape[0], True)
+    # dinding celah: tiang batu setinggi tebing di kedua sisi jalan
+    for yb_ in range(ch - colm.shape[0], -colm.shape[0], -(colm.shape[0] - 20)):
+        put(colm, gx0 - colm.shape[1] + 12, yb_)
+        put(colm, gx1 - 12, yb_, True)
     pass   # v8: tanpa bongkah batu lepas
 
 # ---------------- simpan ----------------
