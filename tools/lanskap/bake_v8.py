@@ -628,27 +628,33 @@ if SKF is not None and os.path.exists('sumber_v8/g47/peta47.json'):
     away &= ~((xxT < COLS * 0.34) & (yyT < ROWS * 0.40) & (dbT > 3))
     sp_ = np.argwhere(G == 'P')[0]; away &= np.hypot(yyT - sp_[0], xxT - sp_[1]) > 10
     for gy_, gx_ in np.argwhere(np.isin(G, list('<>^v'))): away &= np.hypot(yyT - gy_, xxT - gx_) > 9
-    # 2) bercak tanah gelap (dari sketsa) & 3) jalan tanah
-    blob('rawa47', clean(SKF['patch'] & ~binary_dilation(SKF['path'])))
-    blob('tanah_batu47', SKF['path'] & ~SKF['water'])
-    # 4) kolam
-    blob('air47', SKF['water'])
-    # 5) padang bunga terangkat (sedikit, bentuk bebas) & 6) semak rimbun (lebih rapat dekat hutan)
     mead = clean((nz2 + 0.6 * nz > 0.55) & away & ~binary_dilation(SKF['patch'], iterations=2), 6)
     bush = clean(((nz + 0.35 * nz2 + 0.55 * np.clip(1 - dbT / 7.0, 0, 1)) > 0.45) & away & ~binary_dilation(mead, iterations=1)
                  & ~binary_dilation(SKF['patch'], iterations=1), 5)
-    blob('rumput_gelap47', mead)
-    blob('batu_ungu47', bush)
-    # 7) dataran tebing di batas atas
     PL = SKF['plat']
-    band = PL & ~np.roll(PL, -3, axis=0) | (PL & (np.arange(ROWS)[:, None] >= ROWS - 3))   # 3 baris terbawah dataran = muka tebing
-    band &= ~(np.roll(PL, 3, axis=0) == False) | True
     face = np.zeros_like(PL)
     for x in range(COLS):
         ys_ = np.where(PL[:, x])[0]
         if len(ys_): face[max(0, ys_.max() - 2):ys_.max() + 1, x] = True
-    blob('batu_gelap47', face)
-    print('godot47: padang', int(mead.sum()), 'semak', int(bush.sum()), 'tebing', int(SKF['plat'].sum()))
+    LK = {'r': clean(SKF['patch'] & ~binary_dilation(SKF['path'])), 'j': SKF['path'] & ~SKF['water'], 'a': SKF['water'],
+          'u': bush, 'g': face}
+    LUKIS = f'sketsa/lukis_{MID}.json'
+    if os.path.exists(LUKIS):   # peta hasil lukisan pengguna (alat lukis peta) menggantikan semua penataan otomatis
+        rows_l = json.load(open(LUKIS))['rows']
+        LA = np.array([list(r) for r in rows_l])
+        LK = {k: (LA == k) for k in 'rjaug'}
+        print('pakai lukisan pengguna', LUKIS)
+    else:   # simpan penataan awal sebagai titik mulai alat lukis
+        LA = np.full(G.shape, '.')
+        for k in 'rjaug': LA[LK[k]] = k
+        LA[G == '#'] = '#'
+        for gy_, gx_ in np.argwhere(np.isin(G, list('<>^v'))): LA[gy_, gx_] = G[gy_, gx_]
+        json.dump({'cols': COLS, 'rows': [''.join(r) for r in LA]}, open(f'sketsa/awal_{MID}.json', 'w'))
+    blob('rawa47', LK['r'])
+    blob('tanah_batu47', LK['j'])
+    blob('air47', LK['a'])
+    blob('batu_ungu47', LK['u'])
+    blob('batu_gelap47', LK['g'])
 
 # ---------------- tebing kecil di tepi danau/kolam: air lebih rendah dari daratan ----------------
 if False:   # v8: tepi kolam kini dari tileset air (bibir tanah + buih)
