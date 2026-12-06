@@ -6,7 +6,7 @@ const STATUS_W: float = 680.0
 const BAR_W: float = 760.0     # shortcut 14 slot (+ tas & tong sampah)
 const ICON_SET: float = 64.0   # semua ikon HUD muat dalam kotak yang sama
 const ICON_BIG: float = 64.0
-const GAP: float = 12.0
+const GAP: float = 14.0
 const LV_H: float = 6.0        # bar level merah tipis di bawah layar
 
 var world: Node2D
@@ -507,8 +507,8 @@ func _popup_bag() -> void:
 	var top: float = 60.0
 	var nav_h: float = 40.0
 	var dots_h: float = 16.0
-	var side: float = 14.0
-	var gap: float = 8.0
+	var side: float = 18.0
+	var gap: float = 12.0
 	# kotak mengisi seluruh area isi bingkai (lebar & tinggi), tanpa sisa ruang kosong
 	var cw: float = (inner.size.x - side * 2.0 - gap * 4.0) / 5.0
 	var chh: float = (inner.size.y - top - nav_h - dots_h - 22.0 - gap * 4.0) / 5.0
@@ -768,7 +768,7 @@ func _tab_button(txt: String, on: bool, h: float, fs: int = 18) -> Button:
 
 ## Baris tab: semua tombol sama lebar, pas di baris & di tengah (simetris). Huruf mengecil bila teks panjang.
 func _tab_row(parent: Control, tabs: Array, current: String, pos: Vector2, w: float, h: float, fs: int, on_pick: Callable) -> Control:
-	var gap: float = 8.0
+	var gap: float = 12.0
 	var n: int = tabs.size()
 	var tw: float = minf(150.0, (w - gap * (n - 1)) / n)
 	var row: Control = Control.new()
@@ -810,7 +810,7 @@ func _popup_settings() -> void:
 	var y: float = 44.0
 	# baris dibagi rata di ruang yang ada (tanpa sisa kosong di bawah)
 	var step: float = (inner.size.y - y - bottom_h - 30.0) / rows
-	var rh: float = minf(42.0, step - 8.0)
+	var rh: float = minf(40.0, step - 12.0)
 	var fs: int = int(rh * 0.48)
 	# 1. Volume
 	_setting_label(inner, "Volume", lx, y, rh)
@@ -911,7 +911,7 @@ func _popup_settings() -> void:
 ## Satu baris pilihan: label + tombol-tombol pilihan (yang aktif berwarna emas).
 func _choice_row(inner: Control, label: String, opts: Array, cur: String, lx: float, cx: float, cw: float, y: float, rh: float, fs: int, on_pick: Callable) -> void:
 	_setting_label(inner, label, lx, y, rh)
-	var gap: float = 6.0
+	var gap: float = 10.0
 	var bw: float = (cw - gap * (opts.size() - 1)) / opts.size()
 	var i: int = 0
 	for o: Variant in opts:
@@ -1006,9 +1006,9 @@ func _popup_shop() -> void:
 	shop_page = clampi(shop_page, 0, pages - 1)
 	var detail_h: float = 124.0
 	var gy: float = 140.0
-	var gap: float = 12.0
+	var gap: float = 16.0
 	var nav_w: float = 44.0
-	var gx: float = nav_w + 14.0
+	var gx: float = nav_w + 20.0
 	var cw: float = (inner.size.x - gx * 2.0 - gap * (cols - 1)) / cols
 	var ch: float = (inner.size.y - gy - detail_h - 26.0 - gap) / rows
 	if ids.is_empty():
@@ -1305,7 +1305,7 @@ func _popup_book() -> void:
 	var pages: int = maxi(1, int(ceil(ents.size() / float(per))))
 	book_page = clampi(book_page, 0, pages - 1)
 	var nav_w: float = 44.0
-	var lx: float = nav_w + 14.0
+	var lx: float = nav_w + 20.0
 	var lw: float = inner.size.x - lx * 2.0
 	var rh: float = (inner.size.y - top - 30.0) / per
 	for i: int in range(per):
@@ -1317,7 +1317,7 @@ func _popup_book() -> void:
 		var bg: Panel = Panel.new()
 		bg.add_theme_stylebox_override("panel", UIKit.slot_style())
 		bg.position = Vector2(lx, y)
-		bg.size = Vector2(lw, rh - 6.0)
+		bg.size = Vector2(lw, rh - 12.0)
 		bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		inner.add_child(bg)
 		var ic: TextureRect = _icon_rect(e[0] as Texture2D, Vector2(rh - 26.0, rh - 26.0))
@@ -1502,10 +1502,10 @@ func refresh_build_panel() -> void:
 	var pages: int = maxi(1, int(ceil(items.size() / float(per))))
 	build_page = clampi(build_page, 0, pages - 1)
 	var y: float = 66.0
-	var cs: float = 92.0
+	var cs: float = 86.0
 	var nav: float = 40.0
 	var shown: int = clampi(items.size() - build_page * per, 1, per)
-	var x0: float = (W - (cs * shown + 8.0 * (shown - 1))) / 2.0
+	var x0: float = (W - (cs * shown + 14.0 * (shown - 1))) / 2.0
 	if items.is_empty():
 		var l: Label = UIKit.pixel_label("Nothing to place here - buy %s at the Shop  (swipe to change tabs)" % build_tab.to_lower(), 20, UIKit.BROWN)
 		l.position = Vector2(0, y + 30)
@@ -1522,7 +1522,7 @@ func refresh_build_panel() -> void:
 		for st: String in ["normal", "hover", "pressed", "hover_pressed"]:
 			b.add_theme_stylebox_override(st, UIKit.slot_style(st.begins_with("pressed") or st == "hover_pressed"))
 		b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
-		b.position = Vector2(x0 + i * (cs + 8.0), y)
+		b.position = Vector2(x0 + i * (cs + 14.0), y)
 		b.size = Vector2(cs, cs + 8.0)
 		var ic: TextureRect = _icon_rect(Game.item_icon(id), Vector2(cs - 24.0, cs - 30.0))
 		ic.position = Vector2(12, 10)

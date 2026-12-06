@@ -106,7 +106,7 @@ func _slot_page() -> void:
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	root.add_child(t)
 	var cols: int = 2
-	var gap: Vector2 = Vector2(28.0, 10.0)
+	var gap: Vector2 = Vector2(32.0, 16.0)
 	var sw: float = minf((vs.x - 80.0 - gap.x) / 2.0, 560.0)
 	var sh: float = sw * 0.2
 	var rows: int = int(ceil(Game.SLOTS / float(cols)))

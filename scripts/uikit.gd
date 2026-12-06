@@ -116,7 +116,7 @@ func panel(sz: Vector2, small: bool = false) -> Array:
 	var inner: Control = Control.new()
 	inner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	# jarak isi dari tepi kertas (gulungan di pojok) sama di keempat sisi
-	var pad: Vector2 = Vector2(m.x * 0.85, m.y * 0.6)
+	var pad: Vector2 = Vector2(m.x * 1.0, m.y * 0.75)
 	inner.position = pad
 	inner.size = sz - pad * 2.0
 	p.add_child(inner)
