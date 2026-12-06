@@ -128,7 +128,7 @@ if MID in ('danau', 'hutan'):
     lb, k = label(water)
     if k:
         sz = np.bincount(lb.ravel()); sz[0] = 0; water = binary_fill_holes(lb == sz.argmax())
-    if MID == 'danau':
+    if False:   # v8: tanpa dermaga di tengah danau
         col = int(round(cx)); top = int(np.argmax(water[:, col]))
         pier[top:top + 5, col] = True; pier[top + 3:top + 5, col - 1:col + 2] = True
         pier &= water; water &= ~pier
@@ -141,7 +141,7 @@ seen = reach(g, spawn)
 for gy, gx_ in np.argwhere(gates): assert seen[gy, gx_], 'gerbang tak terjangkau'
 MAP['rows'] = [''.join(r) for r in g]
 MAP['_note'] = MAP['_note'].split(' | v8')[0] + {'ladang': " | v8: batas atas = tebing, celah '^' ke bukit",
-                                                 'danau': " | v8: '~' danau, '=' dermaga batu", 'hutan': " | v8: '~' kolam"}.get(MID, '')
+                                                 'danau': " | v8: '~' danau lebih rendah (tepi tebing kecil)", 'hutan': " | v8: '~' kolam"}.get(MID, '')
 if not PRATINJAU: json.dump(MAP, open(MP, 'w'), ensure_ascii=False, indent=1)
 if POHON:
     near = binary_dilation(fine(water | pier))
@@ -352,11 +352,40 @@ if WFC is not None and WFC.any():
         x0, y0 = fx_ * T, fy_ * T
         land = lambda dy, dx: 0 <= fy_ + dy < RF_ and 0 <= fx_ + dx < CF_ and not WFC[fy_ + dy, fx_ + dx] and not hw[fy_ + dy, fx_ + dx]
         if land(-1, 0):                          # daratan di utara: muka tebing turun ke air
-            ox = int(rgb.integers(0, face.shape[1] - T)); stamp(face[:, ox:ox + T], x0, y0 - 6, bool(rgb.random() < 0.5))
-        if land(0, -1): stamp(side[:T, :18], x0 - 4, y0)
-        if land(0, 1): stamp(side[:T, :18][:, ::-1], x0 + T - 14, y0)
+            ox = int(rgb.integers(0, face.shape[1] - T)); stamp(face[:, ox:ox + T], x0, y0 - 12, bool(rgb.random() < 0.5))
+            stamp(face[:, ox:ox + T], x0 - 4, y0 - 12, bool(rgb.random() < 0.5))
+        if land(0, -1): stamp(side[:T, :20], x0 - 8, y0 - 6)
+        if land(0, 1): stamp(side[:T, :20][:, ::-1], x0 + T - 12, y0 - 6)
         if land(1, 0):
             ox = int(rgb.integers(0, face.shape[1] - T)); stamp(lip[:, ox:ox + T], x0, y0 + T - 6)
+
+# ---------------- riak di pinggir air: buih bergelombang menempel tepi + riak putus-putus agak ke tengah ----------------
+if WFC is not None and WFC.any():
+    from scipy.ndimage import distance_transform_edt as edt_
+    wid = [k for k, _ in STACK].index('air')
+    for r0 in range(0, AH, 512):
+        y0_, y1_ = max(0, r0 - 24), min(AH, r0 + 512 + 24)
+        blk = img[y0_:y1_]
+        wm = layer[y0_:y1_] == wid
+        if not wm.any(): continue
+        # tepi = piksel air yang bersebelahan dengan bukan-air (termasuk muka tebing yang baru digambar di atasnya)
+        lum = blk.astype(np.int32) @ np.array([30, 59, 11]) // 100
+        wat = wm & (blk[..., 2].astype(int) > blk[..., 0].astype(int) + 40)
+        d = edt_(wat)
+        YY, XX = np.mgrid[y0_:y1_, 0:AW]
+        wav = np.sin(XX / 7.0 + YY / 11.0) + 0.6 * np.sin(XX / 3.1 - YY / 5.3)
+        foam = wat & (d >= 1) & (d <= 3.0 + 1.6 * wav)
+        ring = wat & (np.abs(d - (9 + 2.5 * wav)) < 1.0) & (np.sin(XX / 4.0 + YY / 9.0) > -0.2)
+        ring2 = wat & (np.abs(d - (17 + 3 * wav)) < 0.8) & (np.sin(XX / 5.0 - YY / 7.0) > 0.2)
+        c_f = np.array([200, 232, 240], np.float32); c_r = np.array([120, 185, 220], np.float32)
+        b = blk.astype(np.float32)
+        b[foam] = b[foam] * 0.2 + c_f * 0.8
+        b[ring] = b[ring] * 0.3 + c_f * 0.7
+        b[ring2] = b[ring2] * 0.45 + c_r * 0.55
+        sh = wat & (d >= 2.6 + 0.9 * wav) & (d < 5)          # air sedikit gelap di bawah tepi (kesan dalam)
+        b[sh] *= 0.88
+        a0 = r0 - y0_; a1 = min(r0 + 512, AH) - y0_
+        img[r0:r0 + (a1 - a0)] = np.clip(b[a0:a1], 0, 255).astype(np.uint8)
 
 # ---------------- gradasi alami: terang/teduh + hangat/sejuk berlapis (tidak monoton) ----------------
 def pnoise(sig, seed):
