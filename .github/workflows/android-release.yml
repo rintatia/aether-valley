@@ -3,7 +3,7 @@ name: Aether Valley Android Release APK
 on:
   workflow_dispatch:
   push:
-    branches: [v7]
+    branches: [v8]
 
 permissions:
   contents: write
@@ -41,14 +41,14 @@ jobs:
             echo "GODOT_ANDROID_KEYSTORE_RELEASE_USER=av"
             echo "GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD=avtemp-pass-1"
           } >> "$GITHUB_ENV"
-      - name: Set version (7.0.0.build.N)
+      - name: Set version (8.0.0.build.N)
         shell: bash
         run: |
           set -euo pipefail
-          VER="7.0.0.build.$GITHUB_RUN_NUMBER"
+          VER="8.0.0.build.$GITHUB_RUN_NUMBER"
           echo "VER=$VER" >> "$GITHUB_ENV"
           printf '{"versi": "%s"}\n' "$VER" > data/version.json
-          sed -i "s/^version\/name=.*/version\/name=\"$VER\"/; s/^version\/code=.*/version\/code=$((700 + GITHUB_RUN_NUMBER))/" export_presets.cfg
+          sed -i "s/^version\/name=.*/version\/name=\"$VER\"/; s/^version\/code=.*/version\/code=$((800 + GITHUB_RUN_NUMBER))/" export_presets.cfg
           grep -E "^version/" export_presets.cfg
           cat data/version.json
       - name: Import project
@@ -81,7 +81,7 @@ jobs:
           unzip -tq "$APK_PATH"
           "$ANDROID_HOME/build-tools/35.0.1/apksigner" verify --verbose "$APK_PATH"
           "$ANDROID_HOME/build-tools/35.0.1/aapt" dump badging "$APK_PATH" | head -n 8
-      - name: Publish selftest log to ci-logs branch
+      - name: Publish selftest log to ci-logs-v8 branch
         if: always()
         shell: bash
         run: |
@@ -90,21 +90,21 @@ jobs:
           cp build/shots.log "$RUNNER_TEMP/shots.log" 2>/dev/null || true
           { cat build/selftest.log; echo ---EXPORT---; cat build/export.log; } > "$RUNNER_TEMP/selftest.log" 2>&1 || true
           git config user.name ci; git config user.email ci@example.com
-          git checkout --orphan ci-logs
+          git checkout --orphan ci-logs-v8
           git rm -rf . >/dev/null 2>&1 || true
           cp "$RUNNER_TEMP/selftest.log" selftest.log
           cp -r "$RUNNER_TEMP/shots" shots 2>/dev/null || true
           cp "$RUNNER_TEMP/shots.log" shots.log 2>/dev/null || true
           git add -A
           git commit -qm "selftest log run $GITHUB_RUN_NUMBER"
-          git push -f origin ci-logs
+          git push -f origin ci-logs-v8
       - name: Publish APK as GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="v$VER"
           grep -q "SELFTEST OK" build/selftest.log || { echo "Selftest gagal - tidak dirilis"; exit 1; }
-          gh release create "$TAG" "$APK_PATH" --title "Aether Valley $VER" --notes "Versi $VER - APK release arm64 (kunci sementara). Commit: $GITHUB_SHA. Selftest log: branch ci-logs." --target "$GITHUB_SHA"
+          gh release create "$TAG" "$APK_PATH" --title "Aether Valley $VER" --notes "Versi $VER - APK release arm64 (kunci sementara). Commit: $GITHUB_SHA. Selftest log: branch ci-logs-v8." --target "$GITHUB_SHA"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
