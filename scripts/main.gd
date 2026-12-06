@@ -924,8 +924,8 @@ func _selftest() -> void:
 			if itx.has(f) and str(itx[f]) != "" and not ResourceLoader.exists(str(itx[f])):
 				miss += 1
 	_check(miss == 0, "semua gambar katalog ada (hilang %d)" % miss)
-	_check(Game.buy("cottage") == "" and Game.coins == 1000000 - 80000 and Game.count("cottage") == 1, "Shop: beli Cottage 80,000")
-	_check(Game.buy("manor") == "" and Game.crystals == 10000 - 500, "Shop: beli Manor dengan kristal")
+	_check(Game.buy("cottage") == "" and Game.coins == 10000000 - 500000 and Game.count("cottage") == 1, "Shop: beli Cottage 500,000")
+	_check(Game.buy("manor") == "" and Game.crystals == 100000 - 50000, "Shop: beli Manor 50,000 kristal")
 	_check(Game.buy("carrot") != "", "hasil panen tidak dijual di Shop")
 	world.load_map("ladang", "")
 	var fm: Node2D = world.farm
@@ -953,6 +953,7 @@ func _selftest() -> void:
 	_check(fm.plant("bibit_carrot", tcell) and Game.crops.has(tcell) and Game.count("bibit_carrot") == 2, "tabur bibit Carrot")
 	var st0: int = Game.crop_stage(Game.crops[tcell] as Dictionary)
 	Game.raining = false
+	(Game.tilled_of("ladang")[tcell] as Dictionary)["wet"] = false
 	Game.grow(30.0, false)
 	_check(Game.crop_stage(Game.crops[tcell] as Dictionary) == st0 and is_zero_approx(float((Game.crops[tcell] as Dictionary)["g"])), "belum disiram: tidak tumbuh")
 	world.use_tool("penyiram", tc)
@@ -987,6 +988,7 @@ func _selftest() -> void:
 	_check(_place_near(fm, "ternak_chicken", farm_c + Vector2i(5, 2)) and Game.animals.size() == 1, "ayam diletakkan di Farm")
 	var ch: Dictionary = Game.animals[0] as Dictionary
 	_check(not Game.is_adult(ch), "anak ayam belum dewasa")
+	ch["fed"] = false
 	Game.grow(Game.adult_secs("chicken"), false)
 	_check(not Game.is_adult(ch), "belum diberi makan: tidak tumbuh")
 	ch["fed"] = true
@@ -1064,7 +1066,7 @@ func _selftest() -> void:
 	Game.animals = [{"jenis": "cow", "age": 5, "pos": Vector2(2000, 1800), "product": "milk"}]
 	_check(Game.save_game("ladang", Vector2(1900, 1700)) and Game.has_save(), "simpan ke perangkat")
 	Game.new_game()
-	_check(Game.placed.is_empty() and Game.coins == 1000000, "permainan baru mengosongkan progres")
+	_check(Game.placed.is_empty() and Game.coins == 10000000, "permainan baru mengosongkan progres")
 	Game.mode = "Normal"
 	_check(Game.load_game(), "muat simpanan")
 	_check(Game.mode == "Hard" and Game.level == 4 and Game.xp == 77, "mode, level & EXP tersimpan")
