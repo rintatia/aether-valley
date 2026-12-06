@@ -47,7 +47,8 @@ PF = f'../../data/maps/{MID}_pohon.json'
 POHON = json.load(open(PF)) if os.path.exists(PF) else None
 
 # ---------------- Farm: tebing di batas atas + celah jalan ke 'bukit' ----------------
-CLIFF_H = 7                               # baris peta yang tertutup tebing (224 px dunia ~ tinggi tebing)
+CLIFF_H = 3                               # baris peta tertutup tebing (mepet batas atas)
+OLD_TOP = 9                               # sabuk pohon v7 di atas dibuka jadi lahan
 GAP = None
 if MID == 'ladang':
     gx = 77 if COLS > 80 else COLS // 2   # celah 4 petak (genap: pas 2 sel logis)
@@ -55,12 +56,17 @@ if MID == 'ladang':
     for y in range(CLIFF_H):
         for x in range(COLS):
             G[y, x] = '.' if GAP[0] <= x < GAP[1] else '#'
+    side = np.array([[int(np.argmax(G[y] != '#')), COLS - int(np.argmax(G[y, ::-1] != '#'))] for y in range(OLD_TOP + 4, OLD_TOP + 10)])
+    xl, xr = int(np.median(side[:, 0])), int(np.median(side[:, 1]))
+    for y in range(CLIFF_H, OLD_TOP + 2):     # sabuk pohon lama di bawah tebing -> lahan (sabuk kiri/kanan tetap)
+        for x in range(xl, xr):
+            if G[y, x] == '#': G[y, x] = '.'
     G[0, GAP[0]:GAP[1]] = '^'
     MAP['gerbang'] = dict(MAP.get('gerbang', {}), atas='bukit')
     if POHON:                              # pohon di sepanjang batas atas dihapus (diganti tebing)
-        lim = (CLIFF_H + 1) * TW
+        lim = (OLD_TOP + 2) * TW
         for k_ in ('pohon', 'tebang'):
-            POHON[k_] = [t for t in POHON[k_] if t['y'] > lim]
+            POHON[k_] = [t for t in POHON[k_] if t['y'] > lim or not (xl * TW <= t['x'] <= xr * TW)]
 
 # ---------------- grid logis kasar (1 sel = 2x2 petak) ----------------
 RC, CC = -(-ROWS // F), -(-COLS // F)
@@ -251,8 +257,8 @@ if OPSI == 'D':    # penataan final: tiap tileset di tempat yang masuk akal, tan
             plateau[:CLIFF_H // F + 1] = True
             plateau[:, GAP[0] // F:GAP[1] // F] = False
         STACK_TOP = [('dataran', plateau)] if GAP else []
-        STACK = [('tanah_rumput', np.ones((RC, CC), bool)), ('hutan_cahaya', (big & ~clearing & ~shore & ~talus) | beltc),
-                 ('tanah_coklat', talus & ~road), ('batu_gelap', out_ & big),
+        STACK = [('tanah_rumput', np.ones((RC, CC), bool)), ('hutan_cahaya', beltc),
+                 ('tanah_coklat', talus & ~road),
                  ('bata_terang', road), ('bata_gelap', ruins), ('air', water)] + STACK_TOP
     else:               # C Rawa Senja: lantai hutan, rawa tanah ungu, jalan kayu, batu biru & batu gelap
         STACK = [('tanah_ungu', np.ones((RC, CC), bool)), ('hutan_cahaya', (~big | beltc) & ~road & ~shore & ~talus | beltc),
@@ -293,6 +299,14 @@ for kind in dict.fromkeys(k for k, _ in STACK):
             if kind in VFLIP:
                 var.setdefault(vmask(m), []).append(t[::-1]); var.setdefault(hmask(vmask(m)), []).append(t[::-1, ::-1])
     FULL[kind] = a[T:2 * T, 2 * T:3 * T]
+    if kind == 'dataran':   # rumput dataran bersih: bercak coklat yang berulang dibuang, sisa tekstur rumput saja
+        f_ = FULL[kind].copy(); c_ = f_[..., :3].astype(int)
+        br = c_[..., 0] > c_[..., 1] - 18
+        from scipy.ndimage import binary_dilation as bd_
+        br = bd_(br, iterations=1)
+        g_ = c_[~br].reshape(-1, 3)
+        rr_ = np.random.default_rng(5).integers(0, len(g_), int(br.sum()))
+        f_[br, :3] = g_[rr_].astype(np.uint8); FULL[kind] = f_
     if kind == 'air':     # isi air bersih (teratai/rumput air dibuang) -> tidak ada bintik hijau berulang
         f_ = FULL[kind].copy(); c_ = f_[..., :3].astype(int)
         g_ = (c_[..., 1] > c_[..., 2] - 5) & (c_[..., 1] > 70)
@@ -303,9 +317,6 @@ for kind in dict.fromkeys(k for k, _ in STACK):
 
 def interior(kind, rg):
     f = FULL[kind]; h = T // 2
-    if kind == 'dataran':   # rumput dataran: keping utuh, cukup dicermin (tanpa tambalan kotak)
-        t = f[:, ::-1] if rg.random() < 0.5 else f
-        return t[::-1] if rg.random() < 0.5 else t
     if kind in ('batu_lumut', 'jalan_batu', 'bata_terang', 'bata_gelap', 'kayu'):
         t = np.roll(np.roll(f, int(rg.integers(0, 2)) * h, 1), int(rg.integers(0, 2)) * h, 0)
         return t[:, ::-1] if rg.random() < 0.5 else t
