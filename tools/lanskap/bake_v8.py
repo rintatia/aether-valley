@@ -15,11 +15,13 @@ from scipy.ndimage import gaussian_filter, zoom as nzoom, distance_transform_edt
     binary_opening, binary_closing, binary_fill_holes
 
 MID = sys.argv[1] if len(sys.argv) > 1 else 'ladang'
+OPSI = os.environ.get('OPSI', 'D')                 # pilihan penataan (A/B/C)
+PRATINJAU = os.environ.get('PRATINJAU', '')         # isi = hanya buat gambar pratinjau ke folder ini
 MP = f'../../data/maps/{MID}.json'
 SEED = {'ladang': 11, 'hutan': 23, 'danau': 31, 'bukit': 41}.get(MID, 5)
 TW = 32                                    # piksel dunia per petak peta
-APX = 2                                    # piksel dunia per piksel seni (tileset tidak diperkecil)
-T = 32                                     # piksel seni per keping tileset = 2 petak peta
+APX = 1                                    # piksel dunia per piksel kanvas
+T = 64                                     # piksel kanvas per keping = 2 petak peta (keping 32 px diperbesar 2x -> tidak diperkecil)
 F = T * APX // TW                          # petak peta per sel logis (= 2)
 SK = 2; CHW = 1024                         # gambar disimpan 2x dunia
 
@@ -139,12 +141,12 @@ for gy, gx_ in np.argwhere(gates): assert seen[gy, gx_], 'gerbang tak terjangkau
 MAP['rows'] = [''.join(r) for r in g]
 MAP['_note'] = MAP['_note'].split(' | v8')[0] + {'ladang': " | v8: batas atas = tebing, celah '^' ke bukit",
                                                  'danau': " | v8: '~' danau, '=' dermaga batu", 'hutan': " | v8: '~' kolam"}.get(MID, '')
-json.dump(MAP, open(MP, 'w'), ensure_ascii=False, indent=1)
+if not PRATINJAU: json.dump(MAP, open(MP, 'w'), ensure_ascii=False, indent=1)
 if POHON:
     near = binary_dilation(fine(water | pier))
     for k_ in ('pohon', 'tebang'):
         POHON[k_] = [t for t in POHON[k_] if not near[min(ROWS - 1, int(max(0, t['y'] - 2)) // TW), min(COLS - 1, int(t['x']) // TW)]]
-    json.dump(POHON, open(PF, 'w'), ensure_ascii=False, separators=(',', ':'))
+    if not PRATINJAU: json.dump(POHON, open(PF, 'w'), ensure_ascii=False, separators=(',', ':'))
 
 # ---------------- jalan setapak berkelok lembut ----------------
 def trail(a, b, seed):
@@ -190,8 +192,55 @@ if MID == 'danau' and pier.any():
     stone[max(0, y0 - 2):y0, x0 - 1:x0 + 2] = True
 stone &= ~water
 ground = ~bare & ~stone
-# lantai hutan juga tumbuh di atas sebagian bercak batu -> batu tampak menyembul (lebih alami)
-STACK = [('tanah_bara', np.ones((RC, CC), bool)), ('batu_lumut', stone), ('hutan_cahaya', ground), ('air', water)]
+n3 = cnoise(2.5, SEED + 9) + 0.4 * cnoise(1.0, SEED + 10)
+edge = tidy((d_belt < 3) & (n3 > -0.05) & inside & ~path, 6)          # tepi berbatu dekat sabuk hutan
+road = path.copy()
+if OPSI == 'D':    # penataan final: tiap tileset di tempat yang masuk akal, tanpa bercak acak
+    def lp(a_, b_, first):
+        m = np.zeros((RC, CC), bool); (y0, x0), (y1, x1) = [(int(round(v[0])), int(round(v[1]))) for v in (a_, b_)]
+        if first == 'v': m[min(y0, y1):max(y0, y1) + 1, x0] = True; m[y1, min(x0, x1):max(x0, x1) + 1] = True
+        else: m[y0, min(x0, x1):max(x0, x1) + 1] = True; m[min(y0, y1):max(y0, y1) + 1, x1] = True
+        return m
+    road = np.zeros((RC, CC), bool)
+    for pts in gp.values():
+        gy, gx_ = (int(round(v)) for v in np.mean(pts, 0))
+        horiz = gx_ in (0, CC - 1)
+        road |= lp((gy, gx_), target, 'h' if horiz else 'v')
+    if pier.any(): road |= lp(spc, target, 'v')
+    road &= ~water
+    wave = cnoise(2.0, SEED + 41)
+    talus = np.zeros((RC, CC), bool)
+    if GAP:   # kaki tebing: lereng batu gelap berbara, tepi bawah bergelombang lembut
+        top_r = CLIFF_H // F
+        for x in range(CC):
+            depth = 2 + int(round(1.2 + wave[top_r, x] * 3))
+            talus[top_r:top_r + max(1, depth), x] = True
+        talus = tidy(talus & ~road, 4)
+    shore = tidy(binary_dilation(water, iterations=2) & ~water & ~beltc & ~pier, 4)    # tepi air: tanah ungu berlumut
+    rim = tidy((d_belt <= 1) & ~beltc & (wave > -0.2) & ~road & ~shore & ~talus, 4)   # bawah naungan pohon: tanah bara
+    ruins = np.zeros((RC, CC), bool)
+    if MID == 'hutan':   # reruntuhan kuno: 3 lantai batu persegi di tempat lapang
+        rg_ = np.random.default_rng(SEED + 80)
+        cand = np.argwhere(inside & (d_belt > 4) & ~binary_dilation(road | water, iterations=3))
+        for _ in range(3):
+            y0, x0 = cand[rg_.integers(len(cand))]; ruins[y0:y0 + 2, x0:x0 + 3] = True
+    if MID == 'bukit':   # bukit tinggi: tanah membeku di pinggir
+        rim = tidy((d_belt <= 3) & ~beltc & (wave > -0.3) & ~road, 4)
+    ground = ~beltc & ~water & ~pier & ~talus & ~shore & ~rim & ~ruins | (beltc & ~rim)
+    STACK = [('tanah_bara', np.ones((RC, CC), bool)), ('batu_es' if MID == 'bukit' else 'tanah_bara', rim),
+             ('tanah_ungu', shore), ('batu_gelap', talus), ('hutan_cahaya', ground & ~road),
+             ('batu_lumut', ruins), ('jalan_batu', road | pier), ('air', water)]
+elif OPSI == 'A':     # Jalan Batu: lantai hutan utama, jalan batu, tanah ungu di bercak, batu gelap di tepi
+    STACK = [('tanah_ungu', np.ones((RC, CC), bool)), ('batu_gelap', edge & ~road), ('hutan_cahaya', ground & ~edge),
+             ('batu_gelap', stone & ~road), ('jalan_batu', road | pier), ('air', water)]
+elif OPSI == 'B':   # Bara & Batu Gelap: tanah bara, tepi batu gelap, bercak ungu kecil, pelataran batu di titik muncul
+    plaza = np.zeros((RC, CC), bool); plaza[spc[0] - 2:spc[0] + 3, spc[1] - 3:spc[1] + 4] = True; plaza &= inside
+    STACK = [('tanah_bara', np.ones((RC, CC), bool)), ('batu_gelap', edge | stone), ('hutan_cahaya', ground & ~edge & ~stone),
+             ('tanah_ungu', tidy((n3 > 0.55) & ground & ~edge, 6)), ('jalan_batu', plaza | pier), ('air', water)]
+else:               # C Lembah Ungu Beku: tanah ungu dominan, lantai hutan berpetak, batu es, jalan batu
+    moss = tidy((n1 > 0.30) & inside & ~road, 8)
+    STACK = [('batu_es', np.ones((RC, CC), bool)), ('tanah_ungu', ~edge | road), ('hutan_cahaya', moss & ~edge & ~stone),
+             ('batu_es', stone & ~road), ('jalan_batu', road | pier), ('air', water)]
 
 # ---------------- tileset dual-grid ----------------
 LAYOUT = [['0010', '0101', '1011', '0011'], ['1001', '0111', '1111', '1110'],
@@ -201,8 +250,10 @@ def hmask(m): return ((m & 1) << 1) | ((m & 2) >> 1) | ((m & 4) << 1) | ((m & 8)
 def vmask(m): return ((m & 1) << 2) | ((m & 4) >> 2) | ((m & 2) << 2) | ((m & 8) >> 2)
 VFLIP = {'tanah_bara', 'hutan_cahaya'}
 TILES, FULL = {}, {}
-for kind, _ in STACK:
+VFLIP |= {'tanah_ungu', 'batu_gelap', 'batu_es'}
+for kind in dict.fromkeys(k for k, _ in STACK):
     a = np.array(Image.open(f'sumber_v8/{kind}.png').convert('RGBA'))
+    if a.shape[0] // 4 != T: a = np.repeat(np.repeat(a, T // (a.shape[0] // 4), 0), T // (a.shape[0] // 4), 1)
     var = {}
     for rr in range(4):
         for cc in range(4):
@@ -217,13 +268,13 @@ for kind, _ in STACK:
 
 def interior(kind, rg):
     f = FULL[kind]; h = T // 2
-    if kind == 'batu_lumut':
+    if kind in ('batu_lumut', 'jalan_batu'):
         t = np.roll(np.roll(f, int(rg.integers(0, 2)) * h, 1), int(rg.integers(0, 2)) * h, 0)
         return t[:, ::-1] if rg.random() < 0.5 else t
     out = np.empty_like(f)
     for qy in (0, h):
         for qx in (0, h):
-            oy = int(rg.integers(0, 4)) * 8 if kind == 'air' else int(rg.integers(0, T))
+            oy = int(rg.integers(0, 4)) * (T // 4) if kind == 'air' else int(rg.integers(0, T))
             q = np.roll(np.roll(f, -oy, 0), -int(rg.integers(0, T)), 1)[:h, :h]
             if rg.random() < 0.5: q = q[:, ::-1]
             if kind in VFLIP and rg.random() < 0.5: q = q[::-1]
@@ -257,8 +308,8 @@ def pnoise(sig, seed):
 
 
 nb = nzoom(np.clip(1 - d_belt / 4.0, 0, 1).astype(np.float32), T, order=1)[:AH, :AW]
-bright = 1.0 + 0.20 * pnoise(110, SEED + 7) + 0.07 * pnoise(30, SEED + 17) - 0.22 * nb
-warm = 0.11 * pnoise(140, SEED + 27)               # >0 hangat (jingga), <0 sejuk (ungu-kebiruan)
+bright = 1.0 + 0.20 * pnoise(220, SEED + 7) + 0.07 * pnoise(60, SEED + 17) - 0.22 * nb
+warm = 0.11 * pnoise(280, SEED + 27)               # >0 hangat (jingga), <0 sejuk (ungu-kebiruan)
 for r0 in range(0, AH, 512):
     sl = slice(r0, r0 + 512)
     f = img[sl].astype(np.float32) * bright[sl, :, None]
@@ -268,8 +319,8 @@ for r0 in range(0, AH, 512):
 
 # ---------------- tebing Farm ----------------
 if GAP:
-    sh = np.array(Image.open('sumber_v8/tebing.png').convert('RGBA'))
-    block = sh[0:100, 32:128]; colm = sh[0:100, 0:30]; ledge = sh[110:128, 32:140]; rock = sh[106:124, 0:28]
+    sh = np.repeat(np.repeat(np.array(Image.open('sumber_v8/tebing.png').convert('RGBA')), 2, 0), 2, 1)
+    block = sh[0:200, 64:256]; colm = sh[0:200, 0:60]; ledge = sh[220:256, 64:280]; rock = sh[212:248, 0:56]
     ch = CLIFF_H * TW // APX                          # tinggi tebing dalam piksel seni
     gx0, gx1 = GAP[0] * TW // APX, GAP[1] * TW // APX
     rg = np.random.default_rng(SEED + 500)
@@ -280,25 +331,34 @@ if GAP:
         sub = s[ya - y:yb - y, xa - x:xb - x]; a = sub[..., 3] > 0
         img[ya:yb, xa:xb][a] = sub[..., :3][a]
     # bayangan di kaki tebing
-    for d in range(1, 14):
-        y = ch - 4 + d
-        if y < AH: img[y] = (img[y] * (0.55 + 0.45 * d / 14)).astype(np.uint8)
+    for d in range(1, 28):
+        y = ch - 8 + d
+        if y < AH: img[y] = (img[y] * (0.55 + 0.45 * d / 28)).astype(np.uint8)
     bh = block.shape[0]
     for seg in ((0, gx0), (gx1, AW)):
-        x = seg[0] - (int(rg.integers(0, 40)) if seg[0] == 0 else 0)
+        x = seg[0] - (int(rg.integers(0, 80)) if seg[0] == 0 else 0)
         while x < seg[1]:
             w = block.shape[1]
             s = block if x + w <= seg[1] else block[:, :seg[1] - x]
-            put(s, x, ch - bh + int(rg.integers(-3, 4)), bool(rg.random() < 0.5)); x += w - int(rg.integers(10, 22))
+            put(s, x, ch - bh + int(rg.integers(-3, 4)), bool(rg.random() < 0.5)); x += w - int(rg.integers(20, 44))
         for _ in range(max(1, (seg[1] - seg[0]) // 90)):
             xx_ = int(rg.integers(seg[0], max(seg[0] + 1, seg[1] - ledge.shape[1])))
-            put(ledge, xx_, ch - ledge.shape[0] + 4, bool(rg.random() < 0.5))
-    put(colm, gx0 - colm.shape[1] + 6, ch - colm.shape[0])            # tiang batu di kedua sisi celah
-    put(colm, gx1 - 6, ch - colm.shape[0], True)
+            put(ledge, xx_, ch - ledge.shape[0] + 8, bool(rg.random() < 0.5))
+    put(colm, gx0 - colm.shape[1] + 12, ch - colm.shape[0])            # tiang batu di kedua sisi celah
+    put(colm, gx1 - 12, ch - colm.shape[0], True)
     for _ in range(14):
-        xx_ = int(rg.integers(0, AW)); put(rock, xx_, ch + int(rg.integers(-6, 4)), bool(rg.random() < 0.5))
+        xx_ = int(rg.integers(0, AW)); put(rock, xx_, ch + int(rg.integers(-12, 8)), bool(rg.random() < 0.5))
 
 # ---------------- simpan ----------------
+if PRATINJAU:
+    W, H = COLS * TW, ROWS * TW
+    im = Image.fromarray(img[:H, :W])
+    cy_, cx_ = spawn[0] * TW, spawn[1] * TW
+    if GAP: cy_, cx_ = 9 * TW, GAP[0] * TW
+    x0 = min(max(0, cx_ - 640), W - 1280); y0 = min(max(0, cy_ - 300), H - 720)
+    im.crop((x0, y0, x0 + 1280, y0 + 720)).save(f'{PRATINJAU}/{MID}_{OPSI}_dekat.png')
+    im.resize((W // 5, H // 5), Image.BOX).save(f'{PRATINJAU}/{MID}_{OPSI}.png')
+    sys.exit(0)
 W, H = COLS * TW, ROWS * TW
 out_img = np.repeat(np.repeat(img, APX * SK, 0), APX * SK, 1)[:H * SK, :W * SK]
 out = f'../../assets/lanskap/{MID}'
