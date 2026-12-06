@@ -40,7 +40,7 @@ func _title() -> void:
 	for k: String in ["New", "Load", "Exit"]:
 		var b: TextureButton = UIKit.menu_button(k, bw)
 		b.position = Vector2((vs.x - b.size.x) / 2.0, y)
-		y += b.size.y + 8.0
+		y += b.size.y + 14.0
 		root.add_child(b)
 		match k:
 			"New":
@@ -188,7 +188,7 @@ func _mode_page() -> void:
 	root.add_child(UIKit.menu_bg(vs))
 	var bw: float = 320.0
 	var bh: float = bw * 275.0 / 1326.0
-	var gap: float = 6.0
+	var gap: float = 12.0
 	var total: float = 56.0 + 12.0 + Game.MODES.size() * (bh + gap) - gap + 10.0 + 26.0 + 20.0 + 64.0
 	var y: float = maxf(10.0, (vs.y - total) / 2.0)
 	var t: Label = UIKit.pixel_label("Select Mode", 44, Color("#FFD65A"), 8, Color("#43251D"))
