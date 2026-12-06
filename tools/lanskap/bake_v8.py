@@ -246,9 +246,14 @@ if OPSI == 'D':    # penataan final: tiap tileset di tempat yang masuk akal, tan
                  ('tanah_rumput', clearing & ~road), ('batu_biru', (talus | out_) & ~road), ('tanah_ungu', shore & ~road),
                  ('bata_gelap', ruins), ('air', water)]
     elif PIL_ == 'B':   # Tanah Hangat: tanah berumput luas + padang lantai hutan, jalan bata, kaki tebing batu bara
+        plateau = np.zeros((RC, CC), bool)
+        if GAP:   # dataran tinggi berumput di batas atas Farm; muka tebing di sisi selatan; celah = jalan naik
+            plateau[:CLIFF_H // F + 1] = True
+            plateau[:, GAP[0] // F:GAP[1] // F] = False
+        STACK_TOP = [('dataran', plateau)] if GAP else []
         STACK = [('tanah_rumput', np.ones((RC, CC), bool)), ('hutan_cahaya', (big & ~clearing & ~shore & ~talus) | beltc),
                  ('tanah_coklat', talus & ~road), ('batu_gelap', out_ & big),
-                 ('bata_terang', road), ('bata_gelap', ruins), ('air', water)]
+                 ('bata_terang', road), ('bata_gelap', ruins), ('air', water)] + STACK_TOP
     else:               # C Rawa Senja: lantai hutan, rawa tanah ungu, jalan kayu, batu biru & batu gelap
         STACK = [('tanah_ungu', np.ones((RC, CC), bool)), ('hutan_cahaya', (~big | beltc) & ~road & ~shore & ~talus | beltc),
                  ('batu_biru', talus & ~road), ('batu_gelap', out_ & ~road), ('tanah_coklat', shore & ~road),
@@ -298,6 +303,9 @@ for kind in dict.fromkeys(k for k, _ in STACK):
 
 def interior(kind, rg):
     f = FULL[kind]; h = T // 2
+    if kind == 'dataran':   # rumput dataran: keping utuh, cukup dicermin (tanpa tambalan kotak)
+        t = f[:, ::-1] if rg.random() < 0.5 else f
+        return t[::-1] if rg.random() < 0.5 else t
     if kind in ('batu_lumut', 'jalan_batu', 'bata_terang', 'bata_gelap', 'kayu'):
         t = np.roll(np.roll(f, int(rg.integers(0, 2)) * h, 1), int(rg.integers(0, 2)) * h, 0)
         return t[:, ::-1] if rg.random() < 0.5 else t
@@ -335,7 +343,7 @@ for li, (kind, cells) in enumerate(STACK):
         lb, k = label(~fc)
         if k:
             sz = np.bincount(lb.ravel()); sz[0] = 0; fc |= ((sz < 3) & (sz > 0))[lb]
-    BIG = kind == 'air'      # kolam: keping 2x (1 keping = 2x2 petak) -> bibir tanah tebal & jelas seperti Stardew
+    BIG = kind in ('air', 'dataran')      # kolam: keping 2x (1 keping = 2x2 petak) -> bibir tanah tebal & jelas seperti Stardew
     if BIG: fc = cells.copy()
     TT = T * 2 if BIG else T
     c = np.pad(fc, 1, mode='edge')
@@ -429,7 +437,7 @@ for r0 in range(0, AH, 512):
     img[sl] = np.clip(f, 0, 255).astype(np.uint8)
 
 # ---------------- tebing Farm ----------------
-if GAP:
+if False:   # v8: tebing kini dari tileset dataran (SpriteCook)
     sh = np.repeat(np.repeat(np.array(Image.open('sumber_v8/tebing.png').convert('RGBA')), 2, 0), 2, 1)
     block = sh[0:200, 64:256]; colm = sh[0:200, 0:60]; ledge = sh[220:256, 64:280]; rock = sh[212:248, 0:56]
     ch = CLIFF_H * TW // APX                          # tinggi tebing dalam piksel seni
