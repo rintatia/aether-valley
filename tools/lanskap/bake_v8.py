@@ -207,6 +207,7 @@ if OPSI == 'D':    # penataan final: tiap tileset di tempat yang masuk akal, tan
         horiz = gx_ in (0, CC - 1)
         road |= lp((gy, gx_), target, 'h' if horiz else 'v')
     if pier.any(): road |= lp(spc, target, 'v')
+    road = binary_dilation(road, structure=np.array([[0, 0, 0], [0, 1, 1], [0, 1, 1]], bool))   # lebar 2 sel (jalan utuh)
     road &= ~water
     wave = cnoise(2.0, SEED + 41)
     talus = np.zeros((RC, CC), bool)
@@ -223,13 +224,23 @@ if OPSI == 'D':    # penataan final: tiap tileset di tempat yang masuk akal, tan
         rg_ = np.random.default_rng(SEED + 80)
         cand = np.argwhere(inside & (d_belt > 4) & ~binary_dilation(road | water, iterations=3))
         for _ in range(3):
-            y0, x0 = cand[rg_.integers(len(cand))]; ruins[y0:y0 + 2, x0:x0 + 3] = True
+            y0, x0 = cand[rg_.integers(len(cand))]; ruins[y0:y0 + 3, x0:x0 + 4] = True
     if MID == 'bukit':   # bukit tinggi: tanah membeku di pinggir
         rim = tidy((d_belt <= 3) & ~beltc & (wave > -0.3) & ~road, 4)
     ground = ~beltc & ~water & ~pier & ~talus & ~shore & ~rim & ~ruins | (beltc & ~rim)
-    STACK = [('tanah_bara', np.ones((RC, CC), bool)), ('batu_es' if MID == 'bukit' else 'tanah_bara', rim),
+    # lahan terbuka: tanah berumput di sekitar titik muncul Farm (tempat rumah & kebun) / tengah Hill
+    clearing = np.zeros((RC, CC), bool)
+    if MID in ('ladang', 'bukit'):
+        cy0, cx0 = spc if MID == 'ladang' else (RC // 2, CC // 2)
+        ry_, rx_ = (RC * 0.26, CC * 0.24) if MID == 'ladang' else (RC * 0.28, CC * 0.30)
+        clearing = (np.hypot((yy - cy0) / ry_, (xx - cx0) / rx_) + 0.25 * wave) < 1.0
+        clearing = tidy(clearing & ~beltc & ~water & ~talus, 8)
+    if MID == 'bukit':   # bukit: batuan lava di pinggir, tanah berumput di tengah
+        rim = tidy((d_belt <= 3) & ~beltc & (wave > -0.3) & ~road, 4)
+    STACK = [('tanah_bara', np.ones((RC, CC), bool)), ('batu_lava' if MID == 'bukit' else 'tanah_bara', rim),
              ('tanah_ungu', shore), ('batu_gelap', talus), ('hutan_cahaya', ground & ~road),
-             ('batu_lumut', ruins), ('jalan_batu', road | pier), ('air', water)]
+             ('tanah_rumput', clearing & ~road), ('bata_gelap', ruins),
+             ('bata_terang' if MID in ('ladang', 'bukit') else 'jalan_batu', road), ('jalan_batu', pier), ('air', water)]
 elif OPSI == 'A':     # Jalan Batu: lantai hutan utama, jalan batu, tanah ungu di bercak, batu gelap di tepi
     STACK = [('tanah_ungu', np.ones((RC, CC), bool)), ('batu_gelap', edge & ~road), ('hutan_cahaya', ground & ~edge),
              ('batu_gelap', stone & ~road), ('jalan_batu', road | pier), ('air', water)]
@@ -250,7 +261,7 @@ def hmask(m): return ((m & 1) << 1) | ((m & 2) >> 1) | ((m & 4) << 1) | ((m & 8)
 def vmask(m): return ((m & 1) << 2) | ((m & 4) >> 2) | ((m & 2) << 2) | ((m & 8) >> 2)
 VFLIP = {'tanah_bara', 'hutan_cahaya'}
 TILES, FULL = {}, {}
-VFLIP |= {'tanah_ungu', 'batu_gelap', 'batu_es'}
+VFLIP |= {'tanah_ungu', 'batu_gelap', 'batu_es', 'batu_lava', 'tanah_rumput'}
 for kind in dict.fromkeys(k for k, _ in STACK):
     a = np.array(Image.open(f'sumber_v8/{kind}.png').convert('RGBA'))
     if a.shape[0] // 4 != T: a = np.repeat(np.repeat(a, T // (a.shape[0] // 4), 0), T // (a.shape[0] // 4), 1)
@@ -268,7 +279,7 @@ for kind in dict.fromkeys(k for k, _ in STACK):
 
 def interior(kind, rg):
     f = FULL[kind]; h = T // 2
-    if kind in ('batu_lumut', 'jalan_batu'):
+    if kind in ('batu_lumut', 'jalan_batu', 'bata_terang', 'bata_gelap'):
         t = np.roll(np.roll(f, int(rg.integers(0, 2)) * h, 1), int(rg.integers(0, 2)) * h, 0)
         return t[:, ::-1] if rg.random() < 0.5 else t
     out = np.empty_like(f)
@@ -283,19 +294,78 @@ def interior(kind, rg):
 
 
 AH, AW = RC * T, CC * T                    # gambar seni
+# Bentuk tiap lapisan = sel logis yang dihaluskan -> tepi & sudut MELENGKUNG (bukan kotak/tangga).
+# Isi = keping isi penuh tileset (acak, tak berulang). Tepi = cincin warna tepi asli tileset (garis gelap,
+# rumbai/buih) mengikuti lengkung, plus bayangan lembut di luar lapisan yang lebih tinggi.
+from scipy.ndimage import map_coordinates, binary_erosion
 img = np.zeros((AH, AW, 3), np.uint8); layer = np.zeros((AH, AW), np.uint8)
+RNDP = np.random.default_rng(SEED + 77).random((AH, AW), dtype=np.float32)
+
+
+def rim_palette(kind):
+    """warna cincin tepi dari keping tepi tileset: r[0] = garis paling luar, r[1], r[2] ke dalam"""
+    rings = [[], [], []]
+    for m_, lst in TILES[kind].items():
+        if m_ == 15: continue
+        t = lst[0]; al = t[..., 3] > 0; cur = al.copy()
+        for i in range(3):
+            inner_ = binary_erosion(cur, border_value=1)
+            ring = cur & ~inner_
+            # hanya tepi yang menghadap ke daerah kosong (bukan tepi keping)
+            near_empty = binary_dilation(~al, iterations=i + 1)
+            sel = ring & near_empty
+            if sel.any(): rings[i].append(t[sel][:, :3])
+            cur = inner_
+    return [np.concatenate(r) if r else None for r in rings]
+
+
+def fill_tex(kind, rg, H_, W_):
+    ny_, nx_ = -(-H_ // T), -(-W_ // T)
+    out = np.empty((ny_ * T, nx_ * T, 3), np.uint8)
+    bank = [interior(kind, rg)[..., :3] for _ in range(24)]
+    idx = rg.integers(0, 24, (ny_, nx_))
+    for y in range(ny_):
+        for x in range(nx_):
+            out[y * T:(y + 1) * T, x * T:(x + 1) * T] = bank[idx[y, x]]
+    return out[:H_, :W_]
+
+
+RIMS = {k: rim_palette(k) for k in TILES}
+JIT = gaussian_filter(np.random.default_rng(SEED + 88).standard_normal((AH // 8 + 1, AW // 8 + 1)).astype(np.float32), 1.5)
+JIT = nzoom(JIT / (JIT.std() * 3.4), 8, order=1)[:AH, :AW]
+gy_ = (np.arange(AH, dtype=np.float32) + 0.5) / T - 0.5
+gx_ = (np.arange(AW, dtype=np.float32) + 0.5) / T - 0.5
 for li, (kind, cells) in enumerate(STACK):
-    c = np.pad(cells, 1, mode='edge')
-    mask = c[:-1, :-1] * 1 + c[:-1, 1:] * 2 + c[1:, :-1] * 4 + c[1:, 1:] * 8
     rg = np.random.default_rng(SEED * 100 + li)
-    for vy, vx in np.argwhere(mask > 0):
-        m = int(mask[vy, vx])
-        t = interior(kind, rg) if m == 15 else TILES[kind][m][int(rg.integers(len(TILES[kind][m])))]
-        py, px = vy * T - T // 2, vx * T - T // 2
-        y0, x0 = max(py, 0), max(px, 0); y1, x1 = min(py + T, AH), min(px + T, AW)
-        if y1 <= y0 or x1 <= x0: continue
-        sub = t[y0 - py:y1 - py, x0 - px:x1 - px]; a = sub[..., 3] > 0
-        img[y0:y1, x0:x1][a] = sub[..., :3][a]; layer[y0:y1, x0:x1][a] = li
+    if cells.all():
+        img[:] = fill_tex(kind, rg, AH, AW); layer[:] = li; print('lapisan', kind, int(cells.sum())); continue
+    if not cells.any(): continue
+    sm = gaussian_filter(cells.astype(np.float32), 0.55, mode='nearest')
+    straight = kind in ('bata_terang', 'jalan_batu', 'bata_gelap', 'batu_lumut')
+    for r0 in range(0, AH, 512):
+        sl = slice(r0, min(AH, r0 + 512))
+        GY, GX = np.meshgrid(gy_[sl], gx_, indexing='ij')
+        v = map_coordinates(sm, [GY, GX], order=3, mode='nearest')
+        if not straight: v = v + 0.05 * JIT[sl]
+        mk = v > 0.5
+        if not mk.any(): continue
+        # garis tepi butuh sedikit margin: hitung juga 3 baris di atas/bawah
+        tex = fill_tex(kind, np.random.default_rng(SEED * 100 + li * 7 + r0), mk.shape[0], AW)
+        blk = img[sl]; lay = layer[sl]
+        below = blk.copy()
+        blk[mk] = tex[mk]; lay[mk] = li
+        rp = RIMS[kind]
+        e1 = mk & ~binary_erosion(mk, border_value=1)
+        e2 = binary_erosion(mk, border_value=1) & ~binary_erosion(mk, iterations=2, border_value=1)
+        e3 = binary_erosion(mk, iterations=2, border_value=1) & ~binary_erosion(mk, iterations=3, border_value=1)
+        rr = RNDP[sl]
+        for e, pal in ((e1, rp[0]), (e2, rp[1]), (e3, rp[2])):
+            if pal is None or not e.any(): continue
+            k = (rr[e] * len(pal)).astype(int) % len(pal)
+            blk[e] = (blk[e] * 0.35 + pal[k] * 0.65).astype(np.uint8)
+        if kind != 'air':   # bayangan lembut di luar tepi (lapisan sedikit menonjol)
+            o1 = binary_dilation(mk) & ~mk; o2 = binary_dilation(mk, iterations=3) & ~mk & ~o1
+            blk[o1] = (below[o1] * 0.62).astype(np.uint8); blk[o2] = (below[o2] * 0.82).astype(np.uint8)
     print('lapisan', kind, int(cells.sum()))
 
 
