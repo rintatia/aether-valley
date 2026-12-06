@@ -14,6 +14,8 @@ const ZOOM_NAMES: Array[String] = ["Zoom Out", "Normal", "Zoom In"]
 const TAP_DIST: float = 24.0
 const TAP_TIME: float = 0.45
 
+const GATE_ZONE: int = 4
+var gate_zone: Dictionary = {}
 var legend: Dictionary = {}
 var map_id: String = ""
 var grid: PackedStringArray = PackedStringArray()
@@ -175,6 +177,20 @@ func load_map(id: String, from_gate: String) -> void:
 				_place_object(str(L["obj"]), Vector2i(x, y), str(L.get("id", "")))
 	if m.has("pohon"):
 		_place_trees(str(m["pohon"]))
+	# v8: zona gerbang - cukup masuk beberapa petak ke lorong gerbang untuk pindah peta (tidak perlu ke pinggir sekali)
+	gate_zone.clear()
+	if not bool(m.get("interior", false)):
+		for g: Vector2i in gates.keys():
+			var d: Vector2i = Vector2i(0, 0)
+			if g.x == 0: d = Vector2i(1, 0)
+			elif g.x == mw - 1: d = Vector2i(-1, 0)
+			elif g.y == 0: d = Vector2i(0, 1)
+			elif g.y == mh - 1: d = Vector2i(0, -1)
+			if d == Vector2i.ZERO: continue
+			for k: int in range(1, GATE_ZONE + 1):
+				var zc: Vector2i = g + d * k
+				if not astar.region.has_point(zc) or astar.is_point_solid(zc): break
+				gate_zone[zc] = gates[g]
 	# datang dari gerbang: muncul di samping gerbang yang menuju peta asal
 	if from_gate != "":
 		for g: Vector2i in gates.keys():
@@ -182,13 +198,13 @@ func load_map(id: String, from_gate: String) -> void:
 				arrive = g
 		if arrive.x >= 0:
 			# masuk ke dalam peta, menjauh dari tepi gerbang (atas: lebih jauh, karena karakter tinggi)
-			var st: Vector2i = Vector2i(0, -2)
+			var st: Vector2i = Vector2i(0, -(GATE_ZONE + 2))
 			if arrive.x == 0:
-				st = Vector2i(2, 0)
+				st = Vector2i(GATE_ZONE + 2, 0)
 			elif arrive.x == mw - 1:
-				st = Vector2i(-2, 0)
+				st = Vector2i(-(GATE_ZONE + 2), 0)
 			elif arrive.y == 0:
-				st = Vector2i(0, 4)
+				st = Vector2i(0, GATE_ZONE + 3)
 			spawn = _nearest_free(arrive + st)
 	player.position = _center(spawn)
 	if id == "ladang" and (from_gate == "my_room" or from_gate == "glass_house") and Game.return_pos.x >= 0.0:
@@ -972,7 +988,7 @@ func tap_world(wp: Vector2) -> void:
 	var tool: String = Game.held_tool()
 	if tool != "" and _tool_tap(tool, wp):
 		return
-	if gates.has(c):
+	if gates.has(c) or gate_zone.has(c):
 		walk_to(c, {"type": "gate"})
 		return
 	walk_to(c, {})
@@ -1095,6 +1111,8 @@ func _check_gate() -> void:
 	var c: Vector2i = _cell(player.position)
 	if gates.has(c):
 		_go(str(gates[c]))
+	elif gate_zone.has(c):
+		_go(str(gate_zone[c]))
 
 
 # ---------------- alat ----------------
