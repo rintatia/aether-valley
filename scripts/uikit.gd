@@ -122,7 +122,7 @@ func panel(sz: Vector2, small: bool = false) -> Array:
 	var inner: Control = Control.new()
 	inner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	# jarak isi dari tepi kertas (gulungan di pojok) sama di keempat sisi
-	var pad: Vector2 = Vector2(m.x * 1.0, m.y * 0.75)
+	var pad: Vector2 = Vector2(m.x * 1.25, m.y * 1.1)   # v8: isi tidak mepet bingkai
 	inner.position = pad
 	inner.size = sz - pad * 2.0
 	p.add_child(inner)
@@ -137,8 +137,8 @@ func kit_style(selected: bool, pressed: bool = false) -> StyleBoxTexture:
 	sb.texture_margin_right = 14
 	sb.texture_margin_top = 14
 	sb.texture_margin_bottom = 14
-	sb.content_margin_left = 10
-	sb.content_margin_right = 10
+	sb.content_margin_left = 16
+	sb.content_margin_right = 16
 	var c: Color = Color(1.0, 0.86, 0.45) if selected else Color.WHITE
 	sb.modulate_color = c.darkened(0.12) if pressed else c
 	return sb

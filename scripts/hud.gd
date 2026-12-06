@@ -6,7 +6,7 @@ const STATUS_W: float = 600.0   # v8: status bar ringkas
 const BAR_W: float = 780.0     # shortcut 15 slot (+ tas & tong sampah)
 const ICON_SET: float = 64.0   # semua ikon HUD muat dalam kotak yang sama
 const ICON_BIG: float = 64.0
-const GAP: float = 14.0
+const GAP: float = 20.0
 const LV_H: float = 6.0        # bar level merah tipis di bawah layar
 
 var world: Node2D
@@ -787,7 +787,7 @@ func _tab_button(txt: String, on: bool, h: float, fs: int = 18) -> Button:
 
 ## Baris tab: semua tombol sama lebar, pas di baris & di tengah (simetris). Huruf mengecil bila teks panjang.
 func _tab_row(parent: Control, tabs: Array, current: String, pos: Vector2, w: float, h: float, fs: int, on_pick: Callable) -> Control:
-	var gap: float = 12.0
+	var gap: float = 18.0
 	var n: int = tabs.size()
 	var tw: float = minf(150.0, (w - gap * (n - 1)) / n)
 	var row: Control = Control.new()
@@ -800,7 +800,7 @@ func _tab_row(parent: Control, tabs: Array, current: String, pos: Vector2, w: fl
 	for t: Variant in tabs:
 		var txt: String = str(t)
 		var f: int = fs
-		while f > 10 and UIKit.font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, f).x > tw - 18.0:
+		while f > 10 and UIKit.font.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, f).x > tw - 30.0:
 			f -= 1
 		var b: Button = UIKit.kit_button(txt, Vector2(tw, h), f, txt == current)
 		b.position = Vector2(x0 + i * (tw + gap), 0)
