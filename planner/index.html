@@ -143,8 +143,91 @@ body{overflow-x:hidden}
  .day{min-height:82px}
 }
 </style>
+<style id="glass-v05">
+/* ===== Glass v0.5 — frosted glass over your own wallpaper ===== */
+:root{--op:.56;--blur:18px;--wb:0px;--wd:1;--edge:rgba(255,255,255,.62);--shade:0 18px 48px rgba(28,12,44,.22)}
+html{background:#efe6f6}
+body{background:transparent;min-height:100vh}
+.wall{position:fixed;inset:-60px;z-index:-2;background:
+ radial-gradient(40% 45% at 12% 18%,#ffc8dd 0,transparent 70%),
+ radial-gradient(38% 42% at 88% 14%,#cdb8ff 0,transparent 70%),
+ radial-gradient(45% 50% at 78% 88%,#b9ecd7 0,transparent 70%),
+ radial-gradient(42% 45% at 18% 90%,#ffe2b8 0,transparent 70%),
+ linear-gradient(135deg,#f7e8f3,#e9e3fb 50%,#e6f4f1);
+ background-size:cover;background-position:center;filter:blur(var(--wb)) brightness(var(--wd));transform:translateZ(0)}
+.wall.img{background:var(--wimg) center/cover no-repeat}
+.sparkle{position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.75) 1px,transparent 1.6px);background-size:34px 34px;opacity:.35;mask-image:linear-gradient(180deg,#000,transparent 70%)}
+.wall.img~.sparkle{opacity:.12}
+.app{background:transparent!important}
+.glass,.top,.monthbar,.calendar,.panel,.install-note{background:rgba(255,255,255,var(--op))!important;backdrop-filter:blur(var(--blur)) saturate(1.5);-webkit-backdrop-filter:blur(var(--blur)) saturate(1.5);border:1px solid var(--edge)!important;box-shadow:var(--shade),inset 0 1px 0 rgba(255,255,255,.7)!important}
+.top{border-radius:24px;padding:12px 16px;margin-bottom:12px}
+.monthbar{border-radius:22px;padding:8px 14px;margin:0 0 12px;flex-wrap:wrap}
+.legend{display:inline-flex!important;margin:0 0 12px!important;color:#4f4560!important;font-size:12px!important;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,calc(var(--op) + .1));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--edge)}
+.monthbar .legend{flex:1;justify-content:center}
+.brand-mark{background:rgba(255,255,255,.7)!important;border:1px solid var(--edge)}
+h1{color:#6f4f92!important;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.tagline{color:#6b6076!important;font-size:13px!important}
+.month-title h2{color:#6f4f92!important}
+.btn{background:rgba(255,255,255,.62)!important;border:1px solid var(--edge)!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:999px!important;padding:9px 15px!important;font-size:13px!important;color:#4f4560}
+.btn.primary{background:linear-gradient(135deg,rgba(255,196,221,.9),rgba(214,196,255,.9))!important;color:#4b3166!important}
+.btn:hover{background:rgba(255,255,255,.85)!important}
+.navbtn{background:rgba(255,255,255,.7)!important;border:1px solid var(--edge)!important;border-radius:50%!important;width:38px!important;height:38px!important}
+.today-pill{background:rgba(255,214,230,.8)!important;font-size:12px!important}
+.calendar{border-radius:26px!important;padding:14px!important}
+.weekdays{margin-bottom:8px}
+.weekday{font-size:12px!important;letter-spacing:2px!important;color:#4f4560;border:1px solid rgba(255,255,255,.6);border-radius:999px!important}
+.weekday:nth-child(1){background:rgba(255,205,224,.75)!important}.weekday:nth-child(2){background:rgba(255,234,180,.75)!important}.weekday:nth-child(3){background:rgba(221,206,255,.75)!important}.weekday:nth-child(4){background:rgba(196,240,214,.75)!important}.weekday:nth-child(5){background:rgba(200,226,255,.75)!important}.weekday:nth-child(6){background:rgba(255,219,196,.75)!important}.weekday:nth-child(7){background:rgba(246,206,240,.75)!important}
+.day{background:rgba(255,255,255,calc(var(--op) + .12))!important;border:1px solid rgba(255,255,255,.7)!important;border-radius:16px!important;box-shadow:0 2px 10px rgba(40,20,60,.06)}
+.day:hover{background:rgba(255,255,255,calc(var(--op) + .28))!important;transform:translateY(-2px)!important;box-shadow:0 10px 24px rgba(40,20,60,.14)!important}
+.day.outside{background:rgba(255,255,255,calc(var(--op) * .35))!important;opacity:.55!important}
+.day.today{background:linear-gradient(160deg,rgba(255,226,238,.92),rgba(255,255,255,.8))!important;border:1.5px solid #ff9cc2!important;box-shadow:0 0 0 3px rgba(255,255,255,.7),0 0 26px rgba(255,120,170,.45)!important}
+.day.holiday{background:rgba(255,226,234,calc(var(--op) + .18))!important}
+.day.leave{background:rgba(255,244,206,calc(var(--op) + .18))!important}
+.date-num{color:#433a4f!important}
+.today .date-num{color:#d2407f!important}
+.today-tag{background:#ff7fb0!important;color:#fff!important;font-size:10px!important}
+.holiday-name{font-size:11px!important;background:rgba(255,255,255,.65)!important}
+.task-chip{font-size:14px!important;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.6);border-radius:9px!important}
+.task-chip.done span:last-child{text-decoration-color:#e46a9c;text-decoration-thickness:2px}
+.add-day{opacity:0;transition:opacity .15s;font-size:12px!important;color:#8a6aa6!important}
+.day:hover .add-day,.day:focus-within .add-day{opacity:1}
+.more{font-size:11px!important}
+.bottom-grid{margin-top:14px!important}
+.panel{border-radius:22px!important;padding:14px 16px 16px!important}
+.panel:before{background:rgba(255,255,255,.55)!important;width:90px!important;height:16px!important}
+.panel.weekly{background:linear-gradient(160deg,rgba(228,214,255,var(--op)),rgba(255,255,255,calc(var(--op) - .1)))!important}
+.panel.monthly{background:linear-gradient(160deg,rgba(255,236,186,var(--op)),rgba(255,255,255,calc(var(--op) - .1)))!important}
+.panel.notes{background:linear-gradient(160deg,rgba(255,210,228,var(--op)),rgba(255,255,255,calc(var(--op) - .1)))!important}
+.panel h3{font-size:26px!important}
+.panel-sub{font-size:12px!important;color:#6b6076!important}
+.todo-row{font-size:16px!important;padding:5px 2px;border-bottom:1px dashed rgba(90,70,110,.18)}
+.todo-row.done .todo-text{text-decoration-color:#e46a9c;text-decoration-thickness:2px}
+.add-row{font-size:12px!important;background:rgba(255,255,255,.5)!important;border-radius:999px!important;padding:7px 12px!important}
+.tool{background:rgba(255,255,255,.65)!important;border:1px solid var(--edge)!important;border-radius:9px!important;font-size:12px!important}
+.note{box-shadow:0 6px 16px rgba(60,30,70,.12)!important}
+.note-content{font-size:15px!important}
+.footer{background:rgba(255,255,255,calc(var(--op) * .7));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:999px;padding:7px 14px;font-size:12px!important;color:#5d5368!important;border:1px solid var(--edge)}
+.modal-backdrop{background:rgba(40,20,60,.28)!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.modal{background:rgba(255,255,255,.82)!important;backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);border:1px solid var(--edge);border-radius:26px!important}
+.modal-task{background:rgba(255,255,255,.7)!important}
+.small-muted{font-size:12px!important}
+.gset{border-top:1px dashed rgba(90,70,110,.25);margin:14px 0;padding-top:12px}
+.gset h4{margin:0 0 8px;font:700 22px Caveat,cursive;color:#6f4f92}
+.gpre{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.gpre button{width:54px;height:40px;border-radius:12px;border:2px solid #fff;box-shadow:0 0 0 1px #d8cde3;cursor:pointer}
+.gpre button.on{box-shadow:0 0 0 3px #ff7fb0}
+.grow{display:grid;grid-template-columns:120px minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:13px;margin:6px 0}
+.grow input[type=range]{width:100%;accent-color:#c27bd8}
+.wco{display:none}
+@media (display-mode: window-controls-overlay){
+ .wco{display:flex;position:fixed;left:env(titlebar-area-x,0);top:env(titlebar-area-y,0);width:env(titlebar-area-width,100%);height:env(titlebar-area-height,33px);-webkit-app-region:drag;app-region:drag;align-items:center;gap:8px;padding-left:14px;font:700 13px Nunito,sans-serif;color:#4f4560;z-index:30;background:rgba(255,255,255,calc(var(--op) * .5));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+ .app{padding-top:calc(env(titlebar-area-height,33px) + 12px)!important}
+}
+@media (max-width:620px){.grow{grid-template-columns:96px minmax(0,1fr) 40px}.monthbar .legend{justify-content:flex-start}}
+</style>
 </head>
 <body>
+<div class="wall" id="wall"></div><div class="sparkle"></div><div class="wco"><span>🌷</span><span id="wcoTitle">Little Things Planner</span></div>
 <div class="app">
  <header class="top">
   <div class="brand"><div class="brand-mark">🌷</div><div><h1>little things planner</h1><div class="tagline">a cozy place for all your little plans ♡</div></div></div>
@@ -248,6 +331,23 @@ body{overflow-x:hidden}
   </div>
   <label class="small-muted">Planner title</label><input id="plannerName" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;margin:5px 0 14px" placeholder="little things planner">
   <label class="small-muted">Handwriting style</label><select id="fontChoice" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;margin:5px 0 14px"><option value="Patrick Hand">Patrick Hand — clear handwritten</option><option value="Caveat">Caveat — playful script</option><option value="Nunito">Nunito — clean rounded</option></select>
+  <div class="gset">
+   <h4>latar &amp; kaca ✧</h4>
+   <div class="gpre" id="gpre">
+    <button data-bg="aurora" title="Aurora pastel" style="background:linear-gradient(135deg,#ffc8dd,#cdb8ff,#b9ecd7)"></button>
+    <button data-bg="sakura" title="Sakura" style="background:linear-gradient(135deg,#ffe3ec,#ffb8d1,#f7d6ff)"></button>
+    <button data-bg="dusk" title="Senja" style="background:linear-gradient(135deg,#ffd1b8,#f6a6c8,#9d8bd8)"></button>
+    <button data-bg="night" title="Langit malam" style="background:linear-gradient(135deg,#2b2350,#6b4c9a,#e48bb8)"></button>
+    <button data-bg="img" id="bgMine" title="Wallpaper-ku" style="background:#fff;font-size:12px;color:#6f4f92">foto</button>
+   </div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px"><button class="btn" id="wallPick">🖼 Pakai wallpaper-ku</button><button class="btn hidden" id="wallClear">Hapus foto</button><input type="file" id="wallFile" accept="image/*" class="hidden"></div>
+   <p class="small-muted" style="margin:0 0 8px">Pilih gambar yang sama dengan wallpaper desktopmu supaya planner terlihat tembus pandang.</p>
+   <label class="grow">Kejernihan kaca <input type="range" id="gOp" min="15" max="90" step="1"><span id="gOpV"></span></label>
+   <label class="grow">Blur kaca <input type="range" id="gBlur" min="0" max="40" step="1"><span id="gBlurV"></span></label>
+   <label class="grow">Blur latar <input type="range" id="gWb" min="0" max="20" step="1"><span id="gWbV"></span></label>
+   <label class="grow">Terang latar <input type="range" id="gWd" min="50" max="120" step="1"><span id="gWdV"></span></label>
+   <p class="small-muted" style="margin:6px 0 0">Mau tanpa bilah judul pink? Di jendela app, klik ikon <b>⌃</b> di kanan atas (sebelah tombol −) untuk menyembunyikan bilah judul.</p>
+  </div>
   <button class="btn primary" id="saveSettings">Save my style</button>
   <p class="small-muted">Your data is stored in this browser. Use Backup regularly if this is a shared or managed work computer.</p>
  </div>
@@ -284,7 +384,8 @@ function addTask(bucket,k,rerender){let arr=getList(bucket,k);arr.push({id:uid()
 function renderBottom(){let wk=keyDate(weekStart(selected)),mk=monthKey(view);$('#weekRange').textContent=`${fmt(weekStart(selected))} – ${fmt(addDays(weekStart(selected),6))}`;$('#monthSub').textContent=monthFmt(view);renderList($('#weeklyList'),getList('weekly',wk),renderBottom);renderList($('#monthlyList'),getList('monthly',mk),renderBottom)}
 function renderCalendar(){ $('#monthTitle').textContent=monthFmt(view);$('#todayLabel').textContent='Today · '+new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short'}).format(today);$('#days').innerHTML='';
  let first=new Date(view.getFullYear(),view.getMonth(),1), offset=(first.getDay()+6)%7, start=addDays(first,-offset);
- for(let i=0;i<42;i++){let d=addDays(start,i),k=keyDate(d),inMonth=d.getMonth()===view.getMonth(),isToday=k===keyDate(today),h=holidays[k],el=document.createElement('div');el.className='day'+(!inMonth?' outside':'')+((d.getDay()===0||d.getDay()===6)?' weekend':'')+(isToday?' today':'')+(h?(h[1]==='leave'?' leave':' holiday'):'');
+ const cells=Math.ceil((offset+new Date(view.getFullYear(),view.getMonth()+1,0).getDate())/7)*7;
+ for(let i=0;i<cells;i++){let d=addDays(start,i),k=keyDate(d),inMonth=d.getMonth()===view.getMonth(),isToday=k===keyDate(today),h=holidays[k],el=document.createElement('div');el.className='day'+(!inMonth?' outside':'')+((d.getDay()===0||d.getDay()===6)?' weekend':'')+(isToday?' today':'')+(h?(h[1]==='leave'?' leave':' holiday'):'');
  let head=document.createElement('div');head.className='dayhead';let num=document.createElement('span');num.className='date-num';num.textContent=d.getDate();head.append(num);
  if(isToday){let tag=document.createElement('span');tag.className='today-tag';tag.textContent='TODAY';head.append(tag)}
  el.append(head);
@@ -366,6 +467,37 @@ renderAll();
  }
  /* ask the browser to keep planner data even when disk space is low */
  if(navigator.storage&&navigator.storage.persist)navigator.storage.persisted().then(p=>p||navigator.storage.persist()).catch(()=>{});
+})();
+</script>
+<script>
+/* ---- Glass v0.5: wallpaper, presets & sliders ---- */
+(()=>{
+ const st=()=>data.settings.glass||(data.settings.glass={bg:'aurora',op:56,blur:18,wb:0,wd:100});
+ const BG={aurora:null,
+  sakura:'radial-gradient(40% 45% at 15% 20%,#ffd0e2 0,transparent 70%),radial-gradient(40% 45% at 85% 20%,#ffb3cf 0,transparent 70%),radial-gradient(50% 50% at 60% 90%,#f3d3ff 0,transparent 70%),linear-gradient(135deg,#fff0f5,#ffe1ec 50%,#f6e6ff)',
+  dusk:'radial-gradient(45% 50% at 10% 15%,#ffd1b8 0,transparent 70%),radial-gradient(45% 50% at 90% 20%,#f6a6c8 0,transparent 70%),radial-gradient(55% 55% at 50% 95%,#9d8bd8 0,transparent 70%),linear-gradient(160deg,#ffe0cf,#f2b6cf 50%,#b6a5e6)',
+  night:'radial-gradient(40% 45% at 20% 20%,#6b4c9a 0,transparent 70%),radial-gradient(40% 45% at 85% 75%,#e48bb8 0,transparent 70%),radial-gradient(1px 1px at 30% 40%,#fff 0,transparent 100%),linear-gradient(160deg,#1f1a3d,#3b2d66 55%,#6a4a8c)'};
+ const wall=document.getElementById('wall'),meta=document.querySelector('meta[name=theme-color]');
+ let wallURL=null;
+ const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('littlePlannerWall',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+ const iget=async k=>{try{const db=await idb();return await new Promise(ok=>{const q=db.transaction('k').objectStore('k').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)})}catch(e){return null}};
+ const iset=async(k,v)=>{try{const db=await idb();await new Promise(ok=>{const t=db.transaction('k','readwrite');v==null?t.objectStore('k').delete(k):t.objectStore('k').put(v,k);t.oncomplete=ok;t.onerror=ok})}catch(e){}};
+ function tint(src){const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=8;const x=c.getContext('2d');x.drawImage(im,0,0,8,8);const d=x.getImageData(0,0,8,2).data;let r=0,g=0,b=0,n=0;for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2];n++}const f=v=>Math.round(v/n).toString(16).padStart(2,'0');meta.content='#'+f(r)+f(g)+f(b)};im.src=src}
+ function apply(){const g=st(),R=document.documentElement.style;
+  R.setProperty('--op',(g.op/100).toFixed(2));R.setProperty('--blur',g.blur+'px');R.setProperty('--wb',g.wb+'px');R.setProperty('--wd',(g.wd/100).toFixed(2));
+  if(g.bg==='img'&&wallURL){wall.classList.add('img');wall.style.background='';wall.style.setProperty('--wimg',`url("${wallURL}")`);tint(wallURL)}
+  else{wall.classList.remove('img');wall.style.background=BG[g.bg]||'';meta.content={sakura:'#ffe3ec',dusk:'#f6c3cf',night:'#2b2350'}[g.bg]||'#efe6f6'}
+  document.querySelectorAll('#gpre [data-bg]').forEach(b=>b.classList.toggle('on',b.dataset.bg===g.bg));
+  const mine=document.getElementById('bgMine');if(wallURL){mine.style.background=`url("${wallURL}") center/cover`;mine.textContent=''}else{mine.style.background='#fff';mine.textContent='foto'}
+  document.getElementById('wallClear').classList.toggle('hidden',!wallURL);
+  [['gOp','op','%'],['gBlur','blur','px'],['gWb','wb','px'],['gWd','wd','%']].forEach(([id,k,u])=>{document.getElementById(id).value=g[k];document.getElementById(id+'V').textContent=g[k]+u});
+  const t=document.getElementById('wcoTitle');if(t&&data.settings.title)t.textContent=data.settings.title}
+ document.querySelectorAll('#gpre [data-bg]').forEach(b=>b.onclick=()=>{if(b.dataset.bg==='img'&&!wallURL)return document.getElementById('wallFile').click();st().bg=b.dataset.bg;apply();save()});
+ [['gOp','op'],['gBlur','blur'],['gWb','wb'],['gWd','wd']].forEach(([id,k])=>document.getElementById(id).oninput=e=>{st()[k]=+e.target.value;apply();save()});
+ document.getElementById('wallPick').onclick=()=>document.getElementById('wallFile').click();
+ document.getElementById('wallClear').onclick=async()=>{wallURL=null;await iset('wall',null);st().bg='aurora';apply();save()};
+ document.getElementById('wallFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=async()=>{const k=Math.min(1,2400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);wallURL=c.toDataURL('image/jpeg',.86);await iset('wall',wallURL);st().bg='img';if(st().op>60)st().op=48;apply();save()};im.src=r.result};r.readAsDataURL(f)};
+ apply();iget('wall').then(u=>{if(u){wallURL=u;apply()}});
 })();
 </script>
 </body></html>
