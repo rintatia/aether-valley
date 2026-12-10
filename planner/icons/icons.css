@@ -1,0 +1,15 @@
+/* Little Things Planner — Cute Journal Icon Pack
+   Icons inherit currentColor. Suggested palette:
+   lavender #8F789F | dusty rose #C98FA8 | muted plum #66566F
+*/
+.ltp-icon {
+  width: 1.35em;
+  height: 1.35em;
+  display: inline-block;
+  flex: 0 0 auto;
+  vertical-align: -0.22em;
+  color: var(--ltp-icon-color, #8F789F);
+}
+.ltp-icon--rose { color: #C98FA8; }
+.ltp-icon--plum { color: #66566F; }
+.ltp-icon--soft { color: #B9A6C4; }
