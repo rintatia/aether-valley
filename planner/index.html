@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8eaf0">
+<meta name="description" content="A cozy pastel monthly, weekly and daily planner.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="application-name" content="Little Planner">
+<title>Little Things Planner</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Nunito:wght@400;500;600;700;800;900&family=Patrick+Hand&display=swap');
+:root{
+ --ink:#514b5a;--muted:#887f8e;--line:#e9e1e8;--paper:#fffdfb;--bg:#fbf8f6;
+ --pink:#f7dfe9;--pink-deep:#a95478;--lav:#eae1f6;--lav-deep:#745b95;
+ --butter:#fff0c9;--butter-deep:#8e7136;--mint:#e0f0e5;--mint-deep:#52745d;
+ --sky:#e0edf9;--sky-deep:#52718e;--peach:#f8e5d9;--peach-deep:#9a684e;
+ --shadow:0 8px 22px rgba(93,73,93,.07);
+}
+*{box-sizing:border-box} body{margin:0;background:transparent;color:var(--ink);font-family:Nunito,Arial,sans-serif}
+button,input,textarea,select{font:inherit;color:inherit} button{cursor:pointer}
+.app{max-width:1500px;margin:auto;padding:24px clamp(14px,3vw,38px) 40px;background:transparent;position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:20px}
+.brand{display:flex;align-items:center;gap:13px}.brand-mark{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#f8dfe9,#e8def7);display:grid;place-items:center;font-size:25px;box-shadow:var(--shadow)}
+h1{font:700 clamp(34px,4vw,48px)/.95 Caveat,cursive;margin:0;color:#8c6da7;letter-spacing:.2px}
+.tagline{font-size:12px;color:var(--muted);margin-top:5px;letter-spacing:.4px}
+.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#fffdfc;border-radius:12px;padding:9px 13px;font-weight:800;font-size:12px;box-shadow:0 2px 6px #69516b0a}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}.btn.primary{background:#eadff6;border-color:#e1d3f1;color:#6d5589}
+.monthbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 14px}
+.month-title{display:flex;align-items:center;gap:13px}.month-title h2{font:700 clamp(30px,3vw,39px) Caveat,cursive;color:#765c91;margin:0}
+.navbtn{border:0;background:#fff;border-radius:12px;width:34px;height:34px;font-size:20px;box-shadow:var(--shadow);color:#8b73a2}
+.today-pill{background:#f7e3ec;color:#9e5578;border-radius:999px;padding:7px 12px;font-size:11px;font-weight:900}
+.legend{display:flex;gap:13px;flex-wrap:wrap;margin:0 0 12px 3px;color:var(--muted);font-size:11px;font-weight:800}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.calendar{background:rgba(255,253,252,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.82);border-radius:20px;padding:12px;box-shadow:0 12px 32px rgba(93,73,93,.08)}
+.weekdays,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.weekday{text-align:center;padding:9px 4px;border-radius:10px;font-size:11px;font-weight:900;letter-spacing:1px}
+.weekday:nth-child(1){background:#f8e4ec}.weekday:nth-child(2){background:#fff1d0}.weekday:nth-child(3){background:#e7e0f5}.weekday:nth-child(4){background:#e1f1e7}.weekday:nth-child(5){background:#e2edf9}.weekday:nth-child(6){background:#fae8dd}.weekday:nth-child(7){background:#f1e5f1}
+.day{position:relative;min-height:132px;border:1px solid rgba(233,225,232,.82);border-radius:12px;background:rgba(255,255,255,.72); padding:9px 8px 8px;overflow:hidden;transition:.16s;display:flex;flex-direction:column;gap:5px}
+.day:hover{border-color:#d8c5e6;box-shadow:0 5px 14px #8c6da71a;transform:translateY(-1px)}
+.day.outside{background:rgba(250,248,248,.42);opacity:.48}.day.weekend:not(.today){background:#fffdfd}
+.day.today{background:#fce9f0;border:2px solid #d88eae;box-shadow:inset 0 0 0 2px #fff7fa,0 4px 14px #d88eae24}
+.day.holiday{background:#fff1f4;border-color:#edc3d1}.day.leave{background:#fff7df;border-color:#f0dca4}
+.dayhead{display:flex;justify-content:space-between;align-items:flex-start;gap:4px}
+.date-num{font:700 29px/1 Patrick Hand,'Comic Sans MS',cursive;color:#514b5a;letter-spacing:.2px}
+.today .date-num{font-size:32px;color:#a34f75}.holiday .date-num{color:#a34f68}.leave .date-num{color:#927137}
+.today-tag{font-size:8px;font-weight:1000;letter-spacing:.5px;color:#a34f75;background:#f7d6e4;border-radius:20px;padding:4px 6px}
+.holiday-name{font-size:9px;line-height:1.15;font-weight:900;color:#a34f68;background:#f9dce6;padding:4px 5px;border-radius:6px}
+.leave .holiday-name{color:#896b32;background:#f9ebbf}
+.day-tasks{display:flex;flex-direction:column;gap:4px;min-width:0}
+.task-chip{display:flex;align-items:flex-start;gap:5px;padding:4px 5px;border-radius:6px;font:12px/1.2 'Patrick Hand',cursive;min-width:0;overflow:hidden}
+.task-chip span:last-child{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.task-chip.done span:last-child{text-decoration:line-through;color:#918995}
+.task-chip input{accent-color:#b48bc9;width:12px;height:12px;margin:1px 0 0;flex:0 0 auto}
+.more{font-size:9px;color:#897d90;font-weight:900;padding-left:4px}
+.add-day{border:0;background:transparent;color:#b29bbd;font-size:11px;font-weight:900;text-align:left;margin-top:auto;padding:3px 0}
+.bottom-grid{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:12px;margin-top:13px;align-items:start}
+.panel{position:relative;border-radius:15px;padding:11px 12px 12px;min-height:0;box-shadow:0 7px 18px rgba(93,73,93,.07);border:1px solid rgba(255,255,255,.78);overflow:hidden;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.panel:before{content:"";position:absolute;top:0;left:28%;width:78px;height:15px;background:#ffffff75;transform:rotate(-3deg);border-radius:0 0 5px 5px}
+.panel.weekly{background:rgba(238,230,248,.88)}.panel.monthly{background:rgba(255,241,207,.90)}.panel.notes{background:rgba(249,230,237,.88);grid-column:auto}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+.panel h3{font:700 22px Caveat,cursive;margin:0;color:#66517d}.monthly h3{color:#80652f}.notes h3{color:#965c76}
+.panel-sub{font-size:10px;color:#817789;font-weight:800}
+.list{display:flex;flex-direction:column;gap:5px;margin-top:7px}
+.todo-row{display:flex;align-items:flex-start;gap:6px;font:14px/1.25 'Patrick Hand',cursive}
+.todo-row input{accent-color:#a78bc1;width:13px;height:13px;margin:2px 0 0;flex:0 0 auto}
+.todo-row.done .todo-text{text-decoration:line-through;color:#978f9a}
+.todo-text{flex:1;min-width:0;overflow-wrap:anywhere}
+.todo-text[contenteditable=true]:focus,.editable:focus{outline:2px dashed #c8add9;outline-offset:3px;border-radius:4px}
+.row-tools{display:flex;gap:4px;opacity:.35}.todo-row:hover .row-tools{opacity:1}
+.icon-btn{border:0;background:#ffffff85;border-radius:7px;padding:3px 6px;font-size:11px}
+.add-row{border:1px dashed #c8b9d1;background:#ffffff6e;border-radius:8px;padding:5px 8px;font-size:10px;font-weight:900;color:#78668b;margin-top:7px}
+.notes-grid{display:grid;grid-template-columns:1fr;gap:7px;margin-top:8px;max-height:190px;overflow:auto;padding:3px 4px 5px}
+.note{min-height:76px;padding:8px 10px 7px;border-radius:4px 4px 9px 4px;box-shadow:0 3px 8px #775b6d12;position:relative;transform:rotate(var(--rot));}
+.note:before{content:"";position:absolute;top:-6px;left:38%;width:58px;height:14px;background:#ffffff90;transform:rotate(-3deg)}
+.note[data-color="pink"]{background:#ffeaf0}.note[data-color="yellow"]{background:#fff4ce}.note[data-color="blue"]{background:#e7f1fc}.note[data-color="mint"]{background:#e5f3e8}.note[data-color="lav"]{background:#f0e8fb}
+.note-content{font:14px/1.25 'Patrick Hand',cursive;min-height:38px;max-height:78px;overflow:auto;outline:none;overflow-wrap:anywhere}
+.note-content:empty:before{content:"Write a little note...";color:#a59aa4}
+.note-tools{display:flex;justify-content:space-between;margin-top:4px}
+.toolbar{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}
+.tool{border:1px solid #e8dfe8;background:#fff;border-radius:7px;padding:5px 8px;font-size:11px;font-weight:900}
+.footer{display:flex;justify-content:space-between;gap:12px;align-items:center;color:#a49aa5;font-size:10px;margin:16px 3px 0}
+.modal-backdrop{position:fixed;inset:0;background:#3e344b55;display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+.modal-backdrop.open{display:flex}.modal{background:#fffdfb;border-radius:20px;padding:20px;width:min(580px,100%);max-height:90vh;overflow:auto;box-shadow:0 20px 70px #2c1c3940}
+.modal-head{display:flex;justify-content:space-between;align-items:center}.modal h2{font:700 29px Caveat,cursive;color:#80649a;margin:0}
+.modal-list{display:flex;flex-direction:column;gap:9px;margin:15px 0}
+.modal-task{display:flex;align-items:center;gap:8px;background:#faf6fa;border-radius:10px;padding:8px}
+.modal-task input[type=checkbox]{accent-color:#a88ac4}.modal-task input[type=text]{border:0;background:transparent;outline:0;flex:1;min-width:0;font:15px 'Patrick Hand',cursive}
+.modal-add{display:flex;gap:7px}.modal-add input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:10px}
+.editor{border:1px solid #e8dfe8;border-radius:12px;padding:10px;background:white;min-height:110px;font:16px/1.4 'Patrick Hand',cursive;outline:0}
+input[type=color]{width:28px;height:26px;border:0;background:none;padding:0}
+.small-muted{font-size:10px;color:#938996}
+.hidden{display:none!important}
+.install-note{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap;background:#fff6dc;border:1px solid #f0dca4;color:#7a5f2a;border-radius:14px;padding:10px 14px;margin:0 0 14px;font-size:13px;font-weight:700}
+.install-note b{color:#5f4718}
+.install-note .btn{font-size:12px}
+.steps{margin:10px 0 0;padding-left:20px;font-size:14px;line-height:1.55}
+.steps li{margin-bottom:8px}
+.steps code{background:#f4eef6;border-radius:6px;padding:1px 6px;font-size:13px}
+.tabs-help{display:flex;gap:6px;margin:12px 0 4px;flex-wrap:wrap}
+.tabs-help .btn.on{background:#eadff6;border-color:#d9c8ee;color:#6d5589}
+.ok-pill{display:inline-block;background:#e1f1e7;color:#3f6b4f;border-radius:999px;padding:6px 11px;font-size:11px;font-weight:900}
+@media(max-width:1050px){.bottom-grid{grid-template-columns:1fr 1fr}.panel.notes{grid-column:1/-1}.notes-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));max-height:150px}} @media(max-width:900px){.day{min-height:112px}.date-num{font-size:25px}.bottom-grid{grid-template-columns:1fr 1fr}.panel.notes{grid-column:1/-1}}
+@media(max-width:620px){.bottom-grid{grid-template-columns:1fr}.panel.notes{grid-column:auto}.notes-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-height:180px}.app{padding:15px 9px 28px}.top{align-items:flex-start}.tagline{font-size:10px}.top-actions .btn{padding:7px 9px}.calendar{padding:6px}.weekdays,.days{gap:3px}.weekday{font-size:8px;padding:8px 1px}.day{min-height:82px;padding:5px 4px;border-radius:8px;gap:3px}.date-num{font-size:21px}.today .date-num{font-size:23px}.task-chip{font-size:10px;padding:3px}.holiday-name{font-size:7px}.add-day{font-size:9px}.month-title h2{font-size:29px}.legend{font-size:9px;gap:8px}}
+
+/* Desktop-window and adaptive panel layout */
+html,body{min-height:100%;width:100%}
+body{overflow-x:hidden}
+.app{width:100%;max-width:none;min-height:100vh;margin:0;padding:clamp(14px,2vw,30px) clamp(12px,2.2vw,34px) 28px;container-type:inline-size}
+.top{align-items:flex-start}
+.brand{min-width:0}
+.top-actions{justify-content:flex-end;min-width:0}
+.monthbar{min-width:0}
+.calendar{width:100%;min-width:0}
+.weekdays,.days{grid-template-columns:repeat(7,minmax(0,1fr))}
+.day{min-width:0;min-height:clamp(76px,10.5cqw,142px)}
+.bottom-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(10px,1.2vw,18px);align-items:stretch;width:100%}
+.panel{min-width:0;max-width:100%;resize:both;overflow:auto;min-height:180px;max-height: min(62vh,680px);scrollbar-width:thin;scrollbar-color:#d8c6df transparent}
+.panel.notes{grid-column:auto}
+.notes-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));max-height: min(42vh,360px)}
+.note-content{max-height:clamp(70px,12vh,150px)}
+.footer{flex-wrap:wrap}
+/* Native resize handles are enabled for panels on roomy desktop windows. */
+@media(min-width:900px){
+ .bottom-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));grid-auto-flow:row}
+ .panel{resize:both}
+}
+@media(max-width:899px){
+ .bottom-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+ .panel{resize:vertical;max-height:55vh}
+}
+@media(max-width:620px){
+ .app{padding:14px 9px 24px}
+ .top{flex-direction:column;align-items:stretch}
+ .top-actions{justify-content:flex-start}
+ .panel{resize:none;max-height:none}
+ .bottom-grid{grid-template-columns:minmax(0,1fr)}
+ .day{min-height:82px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="top">
+  <div class="brand"><div class="brand-mark">🌷</div><div><h1>little things planner</h1><div class="tagline">a cozy place for all your little plans ♡</div></div></div>
+  <div class="top-actions">
+   <button class="btn primary hidden" id="installBtn" title="Pasang sebagai aplikasi di komputer ini">⬇ Install app</button>
+   <span class="ok-pill hidden" id="installedPill">✓ Terpasang sebagai app</span>
+   <button class="btn" id="helpBtn" title="Cara memasang di komputer">? Cara install</button>
+   <button class="btn" id="todayBtn">♡ Today</button>
+   <button class="btn" id="exportBtn">↓ Backup</button>
+   <button class="btn" id="importBtn">↑ Restore</button>
+   <button class="btn primary" id="settingsBtn">⚙ Customize</button>
+   <input id="importFile" type="file" accept="application/json" class="hidden">
+  </div>
+ </header>
+ <div class="install-note hidden" id="installNote"></div>
+ <div class="monthbar">
+  <div class="month-title"><button class="navbtn" id="prevMonth">‹</button><h2 id="monthTitle">December 2026</h2><button class="navbtn" id="nextMonth">›</button></div>
+  <div class="today-pill" id="todayLabel"></div>
+ </div>
+ <div class="legend">
+  <span><i class="dot" style="background:#e8a8c2"></i>Today</span>
+  <span><i class="dot" style="background:#e8aab9"></i>National holiday</span>
+  <span><i class="dot" style="background:#e8cc7e"></i>Collective leave</span>
+  <span><i class="dot" style="background:#9db9d8"></i>Calendar event (coming soon)</span>
+ </div>
+ <section class="calendar">
+  <div class="weekdays"><div class="weekday">MON</div><div class="weekday">TUE</div><div class="weekday">WED</div><div class="weekday">THU</div><div class="weekday">FRI</div><div class="weekday">SAT</div><div class="weekday">SUN</div></div>
+  <div class="days" id="days"></div>
+ </section>
+ <section class="bottom-grid">
+  <article class="panel weekly">
+   <div class="panel-head"><div><h3>weekly little list ✿</h3><div class="panel-sub" id="weekRange"></div></div><span>🧸</span></div>
+   <div class="list" id="weeklyList"></div><button class="add-row" id="addWeekly">＋ add a weekly task</button>
+  </article>
+  <article class="panel monthly">
+   <div class="panel-head"><div><h3>monthly goals ☆</h3><div class="panel-sub" id="monthSub"></div></div><span>🎀</span></div>
+   <div class="list" id="monthlyList"></div><button class="add-row" id="addMonthly">＋ add a monthly task</button>
+  </article>
+  <article class="panel notes">
+   <div class="panel-head"><div><h3>little notes ♡</h3><div class="panel-sub">your thoughts, ideas & reminders for this month</div></div><span>📎</span></div>
+   <div class="toolbar">
+    <button class="tool" data-cmd="bold"><b>B</b></button><button class="tool" data-cmd="italic"><i>I</i></button><button class="tool" data-cmd="underline"><u>U</u></button><button class="tool" data-cmd="strikeThrough"><s>S</s></button>
+    <button class="tool" data-cmd="insertUnorderedList">• List</button><button class="tool" data-cmd="insertOrderedList">1. List</button>
+    <button class="tool" id="noteImage">＋ Image</button><button class="tool" id="addSticker">♡ Sticker</button>
+    <label class="tool">Text color <input type="color" id="noteColor" value="#514b5a"></label>
+   </div>
+   <div class="notes-grid" id="notesGrid"></div>
+   <button class="add-row" id="addNote">＋ add a sticky note</button>
+   <input type="file" id="imageFile" accept="image/*" class="hidden">
+  </article>
+ </section>
+ <div class="footer"><span>made for your little everyday moments ♡</span><span id="saveStatus">Saved on this browser</span></div>
+</div>
+
+<div class="modal-backdrop" id="dayModal">
+ <div class="modal">
+  <div class="modal-head"><div><h2 id="modalDate">A little plan</h2><div class="small-muted" id="modalHoliday"></div></div><button class="btn" id="closeModal">✕</button></div>
+  <div class="toolbar">
+   <button class="tool" data-cmd="bold"><b>B</b></button><button class="tool" data-cmd="italic"><i>I</i></button><button class="tool" data-cmd="underline"><u>U</u></button><button class="tool" data-cmd="strikeThrough"><s>S</s></button>
+   <button class="tool" data-cmd="insertUnorderedList">• List</button><button class="tool" id="dayImage">＋ Image</button><button class="tool" id="daySticker">♡ Sticker</button>
+  </div>
+  <div class="modal-list" id="dayTaskList"></div>
+  <div class="modal-add"><input id="newDayTask" placeholder="Add a little task..."><button class="btn primary" id="addDayTask">Add</button></div>
+  <div style="margin-top:14px"><div class="small-muted" style="margin-bottom:6px">DAY NOTE</div><div id="dayNote" class="editor" contenteditable="true" data-placeholder="Write a note for this day..."></div></div>
+  <div class="toolbar"><label class="tool">Add picture <input type="file" id="dayImageFile" accept="image/*" style="width:90px"></label><button class="tool" id="insertDaySticker">🌷 Flower</button><button class="tool" id="insertHeart">♡ Heart</button></div>
+ </div>
+</div>
+
+<div class="modal-backdrop" id="helpModal">
+ <div class="modal">
+  <div class="modal-head"><h2>pasang di komputer ✿</h2><button class="btn" id="closeHelp">✕</button></div>
+  <p class="small-muted" id="helpStatus"></p>
+  <div class="tabs-help"><button class="btn on" data-help="edge">Microsoft Edge</button><button class="btn" data-help="chrome">Google Chrome</button><button class="btn" data-help="host">Belum punya link https?</button></div>
+  <ol class="steps" data-panel="edge">
+   <li>Buka link planner (alamat yang diawali <code>https://</code>) di Edge.</li>
+   <li>Klik tombol <b>⬇ Install app</b> di kanan atas planner. Kalau tidak muncul, klik ikon <b>App available</b> (kotak kecil dengan tanda +) di ujung kanan kolom alamat, atau menu <b>⋯ → Apps → Install this site as an app</b>.</li>
+   <li>Klik <b>Install</b>. Planner terbuka di jendela sendiri dan muncul di Start menu.</li>
+   <li>Klik kanan ikonnya di taskbar → <b>Pin to taskbar</b>, atau centang “Create Desktop shortcut” saat diminta.</li>
+  </ol>
+  <ol class="steps hidden" data-panel="chrome">
+   <li>Buka link planner (alamat yang diawali <code>https://</code>) di Chrome.</li>
+   <li>Klik tombol <b>⬇ Install app</b> di kanan atas planner, atau ikon <b>install</b> (monitor dengan panah) di ujung kanan kolom alamat.</li>
+   <li>Kalau ikon tidak ada: menu <b>⋮ → Cast, save, and share → Install page as app</b>.</li>
+   <li>Klik <b>Install</b>. Planner muncul di Start menu dan bisa di-pin ke taskbar.</li>
+  </ol>
+  <ol class="steps hidden" data-panel="host">
+   <li>Tombol install hanya muncul kalau planner dibuka dari alamat <b>https</b>, bukan dari file di komputer.</li>
+   <li>Cara gratis tanpa perintah: upload isi folder ini ke <b>GitHub Pages</b> atau seret foldernya ke <b>Netlify Drop</b>. Panduan langkah demi langkah ada di file <code>PANDUAN-INSTALL.md</code> di dalam folder.</li>
+   <li>Setelah dapat link https, buka link itu di komputer kantor lalu ikuti tab Edge atau Chrome di atas.</li>
+  </ol>
+  <p class="small-muted" style="margin-top:12px">Install aplikasi web tidak memerlukan hak admin dan tidak menjalankan installer, karena hanya terpasang untuk akun Windows-mu. Kalau tombol install tetap tidak ada, kemungkinan dimatikan oleh IT kantor. Tetap bisa dipakai: pin tab-nya, atau jadikan halaman pembuka browser.</p>
+ </div>
+</div>
+
+<div class="modal-backdrop" id="settingsModal">
+ <div class="modal">
+  <div class="modal-head"><h2>make it yours ✿</h2><button class="btn" id="closeSettings">✕</button></div>
+  <p class="small-muted">Choose a gentle color palette and a writing style.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin:15px 0">
+   <button class="btn theme" data-theme="rose">🌸 Rose</button><button class="btn theme" data-theme="lavender">💜 Lavender</button><button class="btn theme" data-theme="mint">🍃 Mint</button><button class="btn theme" data-theme="butter">🍋 Butter</button>
+  </div>
+  <label class="small-muted">Planner title</label><input id="plannerName" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;margin:5px 0 14px" placeholder="little things planner">
+  <label class="small-muted">Handwriting style</label><select id="fontChoice" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;margin:5px 0 14px"><option value="Patrick Hand">Patrick Hand — clear handwritten</option><option value="Caveat">Caveat — playful script</option><option value="Nunito">Nunito — clean rounded</option></select>
+  <button class="btn primary" id="saveSettings">Save my style</button>
+  <p class="small-muted">Your data is stored in this browser. Use Backup regularly if this is a shared or managed work computer.</p>
+ </div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const today=new Date(); today.setHours(0,0,0,0);
+const keyDate=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const monthKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+const weekStart=d=>{let x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-(x.getDay()+6)%7);return x};
+const addDays=(d,n)=>{let x=new Date(d);x.setDate(x.getDate()+n);return x};
+const fmt=d=>new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short'}).format(d);
+const monthFmt=d=>new Intl.DateTimeFormat('en-US',{month:'long',year:'numeric'}).format(d);
+const uid=()=>Math.random().toString(36).slice(2,10);
+let view=new Date(today.getFullYear(),today.getMonth(),1), selected=new Date(today);
+let data={days:{},weekly:{},monthly:{},notes:{},settings:{theme:'rose',title:'little things planner',font:'Patrick Hand'}};
+try{const saved=JSON.parse(localStorage.getItem('littleThingsPlannerV1'));if(saved)data={...data,...saved}}catch(e){}
+const holidays={
+ "2026-01-01":["Tahun Baru 2026","national"],"2026-01-16":["Isra Mikraj Nabi Muhammad SAW","national"],
+ "2026-02-16":["Cuti Bersama Imlek","leave"],"2026-02-17":["Tahun Baru Imlek 2577","national"],
+ "2026-03-18":["Cuti Bersama Nyepi","leave"],"2026-03-19":["Hari Suci Nyepi","national"],
+ "2026-03-20":["Cuti Bersama Idulfitri","leave"],"2026-03-21":["Idulfitri 1447 H","national"],"2026-03-22":["Idulfitri 1447 H","national"],"2026-03-23":["Cuti Bersama Idulfitri","leave"],"2026-03-24":["Cuti Bersama Idulfitri","leave"],
+ "2026-04-03":["Wafat Yesus Kristus","national"],"2026-04-05":["Paskah","national"],"2026-05-01":["Hari Buruh Internasional","national"],"2026-05-14":["Kenaikan Yesus Kristus","national"],"2026-05-15":["Cuti Bersama Kenaikan Yesus Kristus","leave"],"2026-05-27":["Iduladha 1447 H","national"],"2026-05-28":["Cuti Bersama Iduladha","leave"],"2026-05-31":["Hari Raya Waisak 2570 BE","national"],
+ "2026-06-01":["Hari Lahir Pancasila","national"],"2026-06-16":["1 Muharam 1448 H","national"],"2026-08-17":["Proklamasi Kemerdekaan RI","national"],"2026-08-25":["Maulid Nabi Muhammad SAW","national"],"2026-12-24":["Cuti Bersama Natal","leave"],"2026-12-25":["Kelahiran Yesus Kristus","national"],
+ "2027-01-01":["Tahun Baru 2027","national"],"2027-01-05":["Isra Mikraj Nabi Muhammad SAW","national"],"2027-02-05":["Cuti Bersama Imlek","leave"],"2027-02-06":["Tahun Baru Imlek 2578","national"],"2027-03-08":["Hari Suci Nyepi","national"],"2027-03-09":["Cuti Bersama Idulfitri","leave"],"2027-03-10":["Idulfitri 1448 H","national"],"2027-03-11":["Idulfitri 1448 H","national"],"2027-03-12":["Cuti Bersama Idulfitri","leave"],"2027-03-15":["Cuti Bersama Idulfitri","leave"],"2027-03-25":["Cuti Bersama Wafat Yesus Kristus","leave"],"2027-03-26":["Wafat Yesus Kristus","national"],"2027-03-28":["Paskah","national"],"2027-05-01":["Hari Buruh Internasional","national"],"2027-05-06":["Kenaikan Yesus Kristus","national"],"2027-05-17":["Iduladha 1448 H","national"],"2027-05-18":["Cuti Bersama Iduladha","leave"],"2027-05-19":["Cuti Bersama Waisak","leave"],"2027-05-20":["Hari Raya Waisak 2571 BE","national"],"2027-06-01":["Hari Lahir Pancasila","national"],"2027-06-06":["1 Muharam 1449 H","national"],"2027-08-15":["Maulid Nabi Muhammad SAW","national"],"2027-08-17":["Proklamasi Kemerdekaan RI","national"],"2027-12-24":["Cuti Bersama Natal","leave"],"2027-12-25":["Kelahiran Yesus Kristus","national"],"2027-12-26":["Isra Mikraj Nabi Muhammad SAW","national"]
+};
+function save(){try{localStorage.setItem('littleThingsPlannerV1',JSON.stringify(data));$('#saveStatus').textContent='Saved just now ♡';return true}catch(e){$('#saveStatus').textContent='Storage full — export a backup';return false}}
+function safeHTML(input){const doc=new DOMParser().parseFromString(String(input||''),'text/html');const allowed=new Set(['B','STRONG','I','EM','U','BR','P','DIV','SPAN','IMG']);const walk=node=>{[...node.childNodes].forEach(child=>{if(child.nodeType===1){if(!allowed.has(child.tagName)){child.replaceWith(document.createTextNode(child.textContent||''));return} [...child.attributes].forEach(a=>{if(child.tagName==='IMG'&&a.name==='src'&&/^data:image\/(png|jpeg|webp|gif);base64,/i.test(a.value))return;child.removeAttribute(a.name)});if(child.tagName==='IMG'){child.setAttribute('alt','');child.style.maxWidth='100%';child.style.height='auto'}walk(child)}else if(child.nodeType!==3)child.remove()})};walk(doc.body);return doc.body.innerHTML}
+function getDay(k){return data.days[k]||(data.days[k]={tasks:[],note:''})}
+function getList(bucket,k){return data[bucket][k]||(data[bucket][k]=[])}
+function taskRow(t,cb){let row=document.createElement('div');row.className='todo-row'+(t.done?' done':'');let c=document.createElement('input');c.type='checkbox';c.checked=!!t.done;c.onchange=()=>{t.done=c.checked;save();cb()};let text=document.createElement('span');text.className='todo-text';text.contentEditable='true';text.spellcheck=false;text.textContent=t.text;text.onblur=()=>{t.text=text.textContent.trim();save()};let tools=document.createElement('span');tools.className='row-tools';let del=document.createElement('button');del.className='icon-btn';del.textContent='×';del.title='Delete task';del.onclick=()=>{t._delete();};tools.append(del);row.append(c,text,tools);return row}
+function renderList(el,arr,rerender){el.innerHTML='';arr.forEach((t,i)=>{t._delete=()=>{arr.splice(i,1);save();rerender()};el.append(taskRow(t,rerender))})}
+function addTask(bucket,k,rerender){let arr=getList(bucket,k);arr.push({id:uid(),text:'New task',done:false});save();rerender();let inputs=document.querySelectorAll('.todo-text');inputs[inputs.length-1]?.focus()}
+function renderBottom(){let wk=keyDate(weekStart(selected)),mk=monthKey(view);$('#weekRange').textContent=`${fmt(weekStart(selected))} – ${fmt(addDays(weekStart(selected),6))}`;$('#monthSub').textContent=monthFmt(view);renderList($('#weeklyList'),getList('weekly',wk),renderBottom);renderList($('#monthlyList'),getList('monthly',mk),renderBottom)}
+function renderCalendar(){ $('#monthTitle').textContent=monthFmt(view);$('#todayLabel').textContent='Today · '+new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short'}).format(today);$('#days').innerHTML='';
+ let first=new Date(view.getFullYear(),view.getMonth(),1), offset=(first.getDay()+6)%7, start=addDays(first,-offset);
+ for(let i=0;i<42;i++){let d=addDays(start,i),k=keyDate(d),inMonth=d.getMonth()===view.getMonth(),isToday=k===keyDate(today),h=holidays[k],el=document.createElement('div');el.className='day'+(!inMonth?' outside':'')+((d.getDay()===0||d.getDay()===6)?' weekend':'')+(isToday?' today':'')+(h?(h[1]==='leave'?' leave':' holiday'):'');
+ let head=document.createElement('div');head.className='dayhead';let num=document.createElement('span');num.className='date-num';num.textContent=d.getDate();head.append(num);
+ if(isToday){let tag=document.createElement('span');tag.className='today-tag';tag.textContent='TODAY';head.append(tag)}
+ el.append(head);
+ if(h){let label=document.createElement('div');label.className='holiday-name';label.textContent=(h[1]==='leave'?'✦ ':'♥ ')+h[0];el.append(label)}
+ let tasks=document.createElement('div');tasks.className='day-tasks';let day=getDay(k);day.tasks.slice(0,3).forEach(t=>{let chip=document.createElement('label');chip.className='task-chip'+(t.done?' done':'');chip.style.background=t.color||(['#f8e2ec','#e8e1f6','#fff0cf','#e1f0e6','#e0edf9'][day.tasks.indexOf(t)%5]);let c=document.createElement('input');c.type='checkbox';c.checked=!!t.done;c.onclick=e=>e.stopPropagation();c.onchange=e=>{t.done=e.target.checked;save();renderCalendar()};let tx=document.createElement('span');tx.textContent=t.text;chip.append(c,tx);tasks.append(chip)});if(day.tasks.length>3){let more=document.createElement('div');more.className='more';more.textContent=`+ ${day.tasks.length-3} more`;tasks.append(more)}el.append(tasks);
+ let add=document.createElement('button');add.className='add-day';add.textContent='+ add';add.onclick=()=>openDay(k);el.append(add);el.onclick=e=>{if(e.target===el||e.target===head||e.target===num||e.target===tasks){selected=new Date(d);renderBottom();openDay(k)}};$('#days').append(el)
+ }
+}
+let activeDay='';
+function openDay(k){activeDay=k;let d=new Date(k+'T12:00:00');$('#modalDate').textContent=new Intl.DateTimeFormat('en-US',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d);$('#modalHoliday').textContent=holidays[k]?holidays[k][0]:'';$('#dayNote').innerHTML=safeHTML(getDay(k).note||'');renderDayTasks();$('#dayModal').classList.add('open')}
+function renderDayTasks(){let arr=getDay(activeDay).tasks,el=$('#dayTaskList');el.innerHTML='';arr.forEach((t,i)=>{let row=document.createElement('div');row.className='modal-task';let c=document.createElement('input');c.type='checkbox';c.checked=!!t.done;c.onchange=()=>{t.done=c.checked;save();renderDayTasks();renderCalendar()};let inp=document.createElement('input');inp.type='text';inp.value=t.text;inp.onchange=()=>{t.text=inp.value;save();renderCalendar()};if(t.done)inp.style.textDecoration='line-through';let color=document.createElement('input');color.type='color';color.value=t.color||'#f8e2ec';color.oninput=()=>{t.color=color.value;save();renderCalendar()};let del=document.createElement('button');del.className='icon-btn';del.textContent='×';del.onclick=()=>{arr.splice(i,1);save();renderDayTasks();renderCalendar()};row.append(c,inp,color,del);el.append(row)})}
+$('#addDayTask').onclick=()=>{let text=$('#newDayTask').value.trim();if(!text)return;getDay(activeDay).tasks.push({id:uid(),text,done:false});$('#newDayTask').value='';save();renderDayTasks();renderCalendar()};
+$('#newDayTask').onkeydown=e=>{if(e.key==='Enter')$('#addDayTask').click()};
+$('#dayNote').oninput=()=>{getDay(activeDay).note=safeHTML($('#dayNote').innerHTML);save()};
+$('#closeModal').onclick=()=>$('#dayModal').classList.remove('open');
+$('#dayModal').onclick=e=>{if(e.target===$('#dayModal'))$('#dayModal').classList.remove('open')};
+$('#prevMonth').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);selected=new Date(view);renderAll()};
+$('#nextMonth').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);selected=new Date(view);renderAll()};
+$('#todayBtn').onclick=()=>{view=new Date(today.getFullYear(),today.getMonth(),1);selected=new Date(today);renderAll()};
+$('#addWeekly').onclick=()=>addTask('weekly',keyDate(weekStart(selected)),renderBottom);
+$('#addMonthly').onclick=()=>addTask('monthly',monthKey(view),renderBottom);
+function addNote(color='pink',html=''){let arr=data.notes[monthKey(view)]||(data.notes[monthKey(view)]=[]);arr.push({id:uid(),color,html});save();renderNotes()}
+function renderNotes(){let arr=data.notes[monthKey(view)]||(data.notes[monthKey(view)]=[]),grid=$('#notesGrid');grid.innerHTML='';arr.forEach((n,i)=>{let el=document.createElement('div');el.className='note';el.dataset.color=n.color;el.style.setProperty('--rot',`${(i%3-1)*.6}deg`);let content=document.createElement('div');content.className='note-content';content.contentEditable='true';content.innerHTML=safeHTML(n.html||'');content.oninput=()=>{n.html=safeHTML(content.innerHTML);save()};let tools=document.createElement('div');tools.className='note-tools';let color=document.createElement('select');color.innerHTML='<option value="pink">Rose</option><option value="yellow">Butter</option><option value="blue">Sky</option><option value="mint">Mint</option><option value="lav">Lavender</option>';color.value=n.color;color.onchange=()=>{n.color=color.value;el.dataset.color=n.color;save()};let del=document.createElement('button');del.className='icon-btn';del.textContent='Delete';del.onclick=()=>{arr.splice(i,1);save();renderNotes()};tools.append(color,del);el.append(content,tools);grid.append(el)})}
+$('#addNote').onclick=()=>addNote(['pink','yellow','blue','mint','lav'][data.notes[monthKey(view)]?.length%5||0]);
+document.querySelectorAll('[data-cmd]').forEach(b=>b.onclick=()=>{document.execCommand(b.dataset.cmd,false,null);save()});
+$('#noteColor').oninput=e=>{document.execCommand('foreColor',false,e.target.value);save()};
+$('#addSticker').onclick=()=>{let s=prompt('Choose a sticker: flower, heart, star, bow, cat');if(!s)return;let map={flower:'🌷',heart:'♡',star:'✦',bow:'🎀',cat:'🐱'};let v=map[s.toLowerCase()]||s;addNote('pink',v+' ');};
+function compressImage(file,done){let r=new FileReader();r.onload=()=>{let im=new Image();im.onload=()=>{let scale=Math.min(1,1000/im.width,1000/im.height),c=document.createElement('canvas');c.width=im.width*scale;c.height=im.height*scale;c.getContext('2d').drawImage(im,0,0,c.width,c.height);done(c.toDataURL('image/jpeg',.78))};im.src=r.result};r.readAsDataURL(file)}
+$('#noteImage').onclick=()=>$('#imageFile').click();$('#imageFile').onchange=e=>{let f=e.target.files[0];if(f)compressImage(f,url=>{addNote('pink',`<img src="${url}" style="max-width:100%;height:auto;border-radius:8px">`);e.target.value=''})};
+$('#dayImage').onclick=()=>$('#dayImageFile').click();$('#dayImageFile').onchange=e=>{let f=e.target.files[0];if(f)compressImage(f,url=>{getDay(activeDay).note=safeHTML(getDay(activeDay).note+`<img src="${url}" alt="">`);$('#dayNote').innerHTML=safeHTML(getDay(activeDay).note);save();e.target.value=''})};
+$('#daySticker').onclick=()=>{let s=prompt('Type flower, heart, star, bow or cat');if(s)$('#dayNote').focus(),document.execCommand('insertText',false,({flower:'🌷',heart:'♡',star:'✦',bow:'🎀',cat:'🐱'}[s]||s))};
+$('#insertDaySticker').onclick=()=>{ $('#dayNote').focus();document.execCommand('insertText',false,' 🌷 ');getDay(activeDay).note=safeHTML($('#dayNote').innerHTML);save()};
+$('#insertHeart').onclick=()=>{ $('#dayNote').focus();document.execCommand('insertText',false,' ♡ ');getDay(activeDay).note=safeHTML($('#dayNote').innerHTML);save()};
+$('#settingsBtn').onclick=()=>{$('#plannerName').value=data.settings.title;$('#fontChoice').value=data.settings.font;$('#settingsModal').classList.add('open')};
+$('#closeSettings').onclick=()=>$('#settingsModal').classList.remove('open');
+document.querySelectorAll('.theme').forEach(b=>b.onclick=()=>{data.settings.theme=b.dataset.theme;applyTheme();save()});
+$('#saveSettings').onclick=()=>{data.settings.title=$('#plannerName').value||'little things planner';data.settings.font=$('#fontChoice').value;applyTheme();save();$('#settingsModal').classList.remove('open')};
+function applyTheme(){let t=data.settings.theme;let colors={rose:['#f7dfe9','#a95478'],lavender:['#eae1f6','#745b95'],mint:['#e0f0e5','#52745d'],butter:['#fff0c9','#8e7136']};let c=colors[t]||colors.rose;document.documentElement.style.setProperty('--pink',c[0]);document.documentElement.style.setProperty('--pink-deep',c[1]);document.documentElement.style.setProperty('--lav',c[0]);document.documentElement.style.setProperty('--lav-deep',c[1]);document.documentElement.style.setProperty('--butter',c[0]);document.documentElement.style.setProperty('--butter-deep',c[1]);$('h1').textContent=data.settings.title;$('h1').style.fontFamily=`${data.settings.font},cursive`;document.querySelectorAll('.todo-text,.note-content,.task-chip,.date-num').forEach(x=>x.style.fontFamily=`${data.settings.font},cursive`)}
+$('#exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='little-things-planner-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('#importBtn').onclick=()=>$('#importFile').click();$('#importFile').onchange=e=>{let f=e.target.files[0];if(!f)return;if(f.size>5*1024*1024){alert('Backup is larger than 5 MB.');e.target.value='';return}let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x||typeof x!=='object'||!x.days||typeof x.days!=='object'||!x.weekly||typeof x.weekly!=='object'||!x.monthly||typeof x.monthly!=='object'||!x.notes||typeof x.notes!=='object'||!x.settings||typeof x.settings!=='object')throw Error();const clean={days:{},weekly:{},monthly:{},notes:{},settings:{theme:['rose','lavender','mint','butter'].includes(x.settings.theme)?x.settings.theme:'rose',title:String(x.settings.title||'little things planner').slice(0,60),font:['Patrick Hand','Caveat','Nunito'].includes(x.settings.font)?x.settings.font:'Patrick Hand'}};for(const [k,v] of Object.entries(x.days)){if(!/^\d{4}-\d{2}-\d{2}$/.test(k)||!v||!Array.isArray(v.tasks))continue;clean.days[k]={tasks:v.tasks.slice(0,200).map(t=>({id:uid(),text:String(t.text||'').slice(0,500),done:!!t.done,color:/^#[0-9a-f]{6}$/i.test(t.color||'')?t.color:undefined})),note:safeHTML(v.note||'')}}for(const b of ['weekly','monthly'])for(const [k,a] of Object.entries(x[b]))if(Array.isArray(a))clean[b][k]=a.slice(0,200).map(t=>({id:uid(),text:String(t.text||'').slice(0,500),done:!!t.done}));for(const [k,a] of Object.entries(x.notes))if(Array.isArray(a))clean.notes[k]=a.slice(0,100).map(n=>({id:uid(),color:['pink','yellow','blue','mint','lav'].includes(n.color)?n.color:'pink',html:safeHTML(n.html||'')}));data=clean;save();applyTheme();renderAll();alert('Backup restored!')}catch(err){alert('This backup file is not valid.')}};r.readAsText(f);e.target.value=''};
+function renderAll(){renderCalendar();renderBottom();renderNotes();applyTheme()}
+renderAll();
+/* ---- Install & offline support ---- */
+(()=>{
+ const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: window-controls-overlay)').matches||navigator.standalone===true;
+ const secure=window.isSecureContext&&location.protocol!=='file:';
+ let deferred=null;
+ const note=$('#installNote'),btn=$('#installBtn'),pill=$('#installedPill'),help=$('#helpBtn');
+ function showNote(html){note.innerHTML=html;note.classList.remove('hidden');const b=note.querySelector('[data-open-help]');if(b)b.onclick=()=>openHelp(b.dataset.openHelp)}
+ function refresh(){
+  if(isStandalone()){btn.classList.add('hidden');help.classList.add('hidden');pill.classList.remove('hidden');note.classList.add('hidden');return}
+  pill.classList.add('hidden');help.classList.remove('hidden');
+  btn.classList.toggle('hidden',!deferred);
+  if(location.protocol==='file:')showNote('<span>Planner ini dibuka dari <b>file di komputer</b>. Semua fitur jalan, tapi tombol <b>Install</b> hanya muncul kalau dibuka dari link <b>https</b>.</span><button class="btn" data-open-help="host">Cara dapat link https</button>');
+  else if(!secure)showNote('<span>Alamat ini belum <b>https</b>, jadi browser tidak mengizinkan install.</span><button class="btn" data-open-help="host">Lihat caranya</button>');
+  else note.classList.add('hidden');
+ }
+ function openHelp(tab){
+  $('#helpStatus').textContent=isStandalone()?'Planner sudah terpasang sebagai aplikasi di komputer ini.':deferred?'Komputer ini siap: klik tombol “⬇ Install app” di kanan atas.':secure?'Kalau tombol “⬇ Install app” belum muncul, pakai menu browser seperti di bawah.':'Planner belum dibuka dari link https, jadi install belum bisa.';
+  const ua=navigator.userAgent;tab=tab||(/Edg\//.test(ua)?'edge':/Chrome\//.test(ua)?'chrome':'edge');
+  if(!secure&&!tab)tab='host';
+  document.querySelectorAll('[data-help]').forEach(b=>b.classList.toggle('on',b.dataset.help===tab));
+  document.querySelectorAll('[data-panel]').forEach(p=>p.classList.toggle('hidden',p.dataset.panel!==tab));
+  $('#helpModal').classList.add('open');
+ }
+ document.querySelectorAll('[data-help]').forEach(b=>b.onclick=()=>openHelp(b.dataset.help));
+ help.onclick=()=>openHelp(secure?null:'host');
+ $('#closeHelp').onclick=()=>$('#helpModal').classList.remove('open');
+ $('#helpModal').onclick=e=>{if(e.target===$('#helpModal'))$('#helpModal').classList.remove('open')};
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;refresh()});
+ btn.onclick=async()=>{if(!deferred)return openHelp();deferred.prompt();try{await deferred.userChoice}catch(_){}deferred=null;refresh()};
+ window.addEventListener('appinstalled',()=>{deferred=null;$('#saveStatus').textContent='Terpasang! Cari “Little Planner” di Start menu ♡';refresh()});
+ matchMedia('(display-mode: standalone)').addEventListener?.('change',refresh);
+ refresh();
+ if(secure&&'serviceWorker' in navigator){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').then(reg=>{
+   reg.addEventListener('updatefound',()=>{const w=reg.installing;if(!w)return;w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)$('#saveStatus').textContent='Versi baru siap — tutup & buka lagi planner ♡'})});
+  }).catch(()=>{}));
+ }
+ /* ask the browser to keep planner data even when disk space is low */
+ if(navigator.storage&&navigator.storage.persist)navigator.storage.persisted().then(p=>p||navigator.storage.persist()).catch(()=>{});
+})();
+</script>
+</body></html>
