@@ -532,7 +532,7 @@ renderAll();
  document.getElementById('wallPick').onclick=()=>document.getElementById('wallFile').click();
  document.getElementById('wallClear').onclick=async()=>{wallURL=null;await iset('wall',null);st().bg='aurora';apply();save()};
  document.getElementById('wallFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=async()=>{const k=Math.min(1,2400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);wallURL=c.toDataURL('image/jpeg',.86);await iset('wall',wallURL);st().bg='img';apply();save()};im.src=r.result};r.readAsDataURL(f)};
- apply();iget('wall').then(u=>{if(u){wallURL=u;apply()}});
+ window.__glassApply=apply;apply();iget('wall').then(u=>{if(u){wallURL=u;apply()}});
 })();
 </script>
 <script>
@@ -555,4 +555,153 @@ renderAll();
  setVar();
 })();
 </script>
+<style id="cute-v08">
+.ico{width:20px;height:20px;vertical-align:-5px;margin-right:6px;flex:none}
+.btn .ico{margin-right:6px}
+.brand-mark svg{width:38px;height:38px}
+.panel-head>span svg{width:34px;height:34px;filter:drop-shadow(0 2px 3px rgba(60,30,70,.18));transition:transform .2s}
+.panel:hover .panel-head>span svg{transform:rotate(-8deg) scale(1.08)}
+.cstk{position:absolute;right:5px;bottom:4px;display:flex;gap:1px;pointer-events:none}
+.cstk img{width:30px;height:30px;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(60,30,70,.18))}
+.cstk img.ph{border-radius:5px;border:2px solid #fff;object-fit:cover}
+.stk-modal .modal{width:min(640px,100%)}
+.stk-tabs,.tpl-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.stk-tabs .on,.tpl-tabs .on{box-shadow:0 0 0 3px #ff7fb0!important}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px;max-height:52vh;overflow:auto;padding:4px}
+.sgrid button{border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.65);border-radius:16px;padding:6px;cursor:pointer;aspect-ratio:1;display:grid;place-items:center;transition:transform .15s}
+.sgrid button:hover{transform:translateY(-3px) rotate(-4deg);background:#fff}
+.sgrid svg{width:100%;height:100%}
+.sgrid.lbl{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.sgrid.lbl button{aspect-ratio:auto;height:64px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;max-height:56vh;overflow:auto;padding:4px}
+.tcard{border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.65);border-radius:18px;padding:12px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;min-height:120px}
+.tcard:hover{background:#fff;transform:translateY(-2px)}
+.tcard .sw{height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:4px}
+.tcard .sw svg{width:30px;height:30px}
+.tcard b{font:700 20px Caveat,cursive;color:#5b4466;line-height:1}
+.tcard small{font-size:12px;color:#7a6f86;line-height:1.35}
+body.lightink .modal .btn,body.lightink .modal .tool,body.lightink .modal .todo-text,body.lightink .modal .date-num{color:#4f4560!important;text-shadow:none!important}
+.tcard .to{font-size:11px;font-weight:800;color:#a05a86;background:#ffe4ef;border-radius:999px;padding:2px 8px;align-self:flex-start}
+</style>
+<div class="modal-backdrop stk-modal" id="stkModal"><div class="modal">
+ <div class="modal-head"><h2>stiker lucu ✿</h2><button class="btn" id="closeStk">✕</button></div>
+ <p class="small-muted" id="stkTarget">Klik stiker untuk menempelkannya.</p>
+ <div class="stk-tabs"><button class="btn on" data-st="char">Karakter</button><button class="btn" data-st="label">Label</button></div>
+ <div class="sgrid" id="sgrid"></div>
+</div></div>
+<div class="modal-backdrop" id="tplModal"><div class="modal" style="width:min(720px,100%)">
+ <div class="modal-head"><h2>template ✧</h2><button class="btn" id="closeTpl">✕</button></div>
+ <div class="tpl-tabs"><button class="btn on" data-tt="look">Gaya tampilan</button><button class="btn" data-tt="fill">Paket to-do</button></div>
+ <p class="small-muted" id="tplHint"></p>
+ <div class="tgrid" id="tgrid"></div>
+</div></div>
+<script>
+/* ---- v0.8: cute icons, sticker drawer, templates ---- */
+(()=>{
+ const O='#5b4466';
+ const face=(x,y,k=1,c=O)=>`<circle cx="${x-6*k}" cy="${y}" r="${2*k}" fill="${c}"/><circle cx="${x+6*k}" cy="${y}" r="${2*k}" fill="${c}"/><circle cx="${x-5.3*k}" cy="${y-.8*k}" r="${.6*k}" fill="#fff"/><circle cx="${x+6.7*k}" cy="${y-.8*k}" r="${.6*k}" fill="#fff"/><path d="M${x-2.6*k} ${y+3.4*k}q${2.6*k} ${2.6*k} ${5.2*k} 0" fill="none" stroke="${c}" stroke-width="${1.8*k}" stroke-linecap="round"/><ellipse cx="${x-10.5*k}" cy="${y+3.5*k}" rx="${3*k}" ry="${1.8*k}" fill="#ff8fb5" opacity=".55"/><ellipse cx="${x+10.5*k}" cy="${y+3.5*k}" rx="${3*k}" ry="${1.8*k}" fill="#ff8fb5" opacity=".55"/>`;
+ const S=`stroke="${O}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"`;
+ const ST={
+  strawberry:`<path d="M32 58C17 50 9 38 11 28c2-8 11-12 21-9 10-3 19 1 21 9 2 10-6 22-21 30z" fill="#ff7a93" ${S}/><path d="M20 20c3-6 8-7 12-3 4-4 9-3 12 3-4 2-8 3-12 3s-8-1-12-3z" fill="#7bd389" ${S}/><path d="M32 17v-6" ${S} fill="none"/>${[[20,30],[44,30],[24,46],[40,46],[32,50]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="1.4" ry="2" fill="#ffe7a0"/>`).join('')}${face(32,35)}`,
+  cloud:`<path d="M15 48c-7 0-11-5-11-10 0-6 5-10 10-9 1-9 9-14 17-12 4-6 14-6 18 1 8 1 12 8 10 14 5 1 7 5 7 9 0 5-4 7-9 7z" fill="#fff" stroke="#7fa9dc" stroke-width="2.4" stroke-linejoin="round"/>${face(32,37)}`,
+  star:`<path d="M32 6l7.6 15.8 17.4 2.3-12.7 12.1 3.2 17.3L32 45.2 16.5 53.5l3.2-17.3L7 24.1l17.4-2.3z" fill="#ffd86b" ${S}/>${face(32,32,.85)}`,
+  heart:`<path d="M32 55C16 45 7 35 7 24c0-8 6-14 13-14 5 0 9 3 12 7 3-4 7-7 12-7 7 0 13 6 13 14 0 11-9 21-25 31z" fill="#ff9cc2" ${S}/><ellipse cx="19" cy="20" rx="4" ry="2.5" fill="#fff" opacity=".7" transform="rotate(-30 19 20)"/>${face(32,31)}`,
+  cat:`<path d="M12 30L10 9l15 10M52 30l2-21-15 10" fill="#ffe4c8" ${S}/><ellipse cx="32" cy="37" rx="23" ry="19" fill="#ffe4c8" ${S}/><path d="M14 14l4 8M50 14l-4 8" stroke="#ffb3c7" stroke-width="3" stroke-linecap="round"/>${face(32,37)}<path d="M8 38h8M8 43l8-2M56 38h-8M56 43l-8-2" stroke="${O}" stroke-width="1.6" stroke-linecap="round"/>`,
+  bunny:`<ellipse cx="23" cy="17" rx="6" ry="15" fill="#fff" ${S}/><ellipse cx="41" cy="17" rx="6" ry="15" fill="#fff" ${S}/><ellipse cx="23" cy="18" rx="2.5" ry="10" fill="#ffc2d6"/><ellipse cx="41" cy="18" rx="2.5" ry="10" fill="#ffc2d6"/><circle cx="32" cy="41" r="19" fill="#fff" ${S}/>${face(32,41)}`,
+  bear:`<circle cx="14" cy="18" r="8" fill="#d9a679" ${S}/><circle cx="50" cy="18" r="8" fill="#d9a679" ${S}/><circle cx="14" cy="18" r="3.5" fill="#f5d6b8"/><circle cx="50" cy="18" r="3.5" fill="#f5d6b8"/><circle cx="32" cy="36" r="22" fill="#d9a679" ${S}/><ellipse cx="32" cy="43" rx="9" ry="7" fill="#f5dcc0"/><ellipse cx="32" cy="40" rx="2.6" ry="1.8" fill="${O}"/><circle cx="25" cy="32" r="2" fill="${O}"/><circle cx="39" cy="32" r="2" fill="${O}"/><path d="M29.5 44q2.5 2 5 0" fill="none" stroke="${O}" stroke-width="1.8" stroke-linecap="round"/><ellipse cx="18" cy="39" rx="3" ry="1.8" fill="#ff8fb5" opacity=".5"/><ellipse cx="46" cy="39" rx="3" ry="1.8" fill="#ff8fb5" opacity=".5"/>`,
+  flower:`${[0,72,144,216,288].map(a=>`<circle cx="${32+15*Math.sin(a*Math.PI/180)}" cy="${32-15*Math.cos(a*Math.PI/180)}" r="12" fill="#ffb3cf" ${S}/>`).join('')}<circle cx="32" cy="32" r="12" fill="#ffe08a" ${S}/>${face(32,32,.62)}`,
+  coffee:`<path d="M44 30h5a7 7 0 010 14h-5" fill="none" ${S}/><path d="M12 24h34l-3 26a6 6 0 01-6 5H21a6 6 0 01-6-5z" fill="#fff" ${S}/><ellipse cx="29" cy="24" rx="17" ry="4" fill="#b07a5a" ${S}/><path d="M22 16c-2-3 2-5 0-8M30 16c-2-3 2-5 0-8M38 16c-2-3 2-5 0-8" fill="none" stroke="#c9b3d9" stroke-width="2.2" stroke-linecap="round"/>${face(29,38,.85)}`,
+  boba:`<path d="M38 4l-4 18" stroke="#ff9cc2" stroke-width="5" stroke-linecap="round"/><path d="M14 20h36l-4 34a5 5 0 01-5 4H23a5 5 0 01-5-4z" fill="#f3dcc6" ${S}/><path d="M13 20h38" ${S}/>${[[23,50],[30,52],[37,50],[42,46],[26,45],[34,47]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.6" fill="${O}"/>`).join('')}${face(32,32,.85)}`,
+  cake:`<path d="M8 40l42-16 6 6v20H8z" fill="#fff4dc" ${S}/><path d="M8 40l42-16 6 6-48 10z" fill="#ffc2d6" ${S}/><path d="M8 50h48" stroke="#ffb3c7" stroke-width="3"/><circle cx="46" cy="18" r="6" fill="#ff7a93" ${S}/><path d="M46 12c1-3 4-4 6-3" stroke="#7bd389" stroke-width="2.4" fill="none" stroke-linecap="round"/>${face(30,46,.7)}`,
+  rainbow:`${['#ff9cc2','#ffd86b','#9be3b9','#9cc8ff'].map((c,i)=>`<path d="M${8+i*5} 44a${24-i*5} ${24-i*5} 0 01${48-i*10} 0" fill="none" stroke="${c}" stroke-width="5"/>`).join('')}<path d="M4 50c0-4 3-7 7-6 1-4 7-5 9-1 4 0 5 4 4 7z" fill="#fff" ${S}/><path d="M40 50c0-4 3-7 7-6 1-4 7-5 9-1 4 0 5 4 4 7z" fill="#fff" ${S}/>`,
+  moon:`<path d="M40 8a24 24 0 100 48 20 20 0 010-48z" fill="#fff1a8" ${S}/><path d="M50 14l1.5 3 3 1.5-3 1.5-1.5 3-1.5-3-3-1.5 3-1.5zM56 34l1 2 2 1-2 1-1 2-1-2-2-1 2-1z" fill="#ffd86b"/>${face(26,34,.8)}`,
+  sun:`${Array.from({length:8},(_,i)=>{const a=i*Math.PI/4;return `<path d="M${32+22*Math.cos(a)} ${32+22*Math.sin(a)}L${32+29*Math.cos(a)} ${32+29*Math.sin(a)}" stroke="#ffb84d" stroke-width="4" stroke-linecap="round"/>`}).join('')}<circle cx="32" cy="32" r="17" fill="#ffd86b" ${S}/>${face(32,32,.8)}`,
+  mushroom:`<path d="M6 32C6 16 18 8 32 8s26 8 26 24z" fill="#ff8a8a" ${S}/><circle cx="20" cy="20" r="4" fill="#fff"/><circle cx="40" cy="16" r="3" fill="#fff"/><circle cx="48" cy="26" r="3.4" fill="#fff"/><path d="M20 32h24v16a8 8 0 01-8 8h-8a8 8 0 01-8-8z" fill="#fff4e4" ${S}/>${face(32,42,.65)}`,
+  plant:`<path d="M32 30c-2-9-10-14-18-12 1 8 8 13 18 12zM32 30c2-11 11-17 20-14-2 9-10 15-20 14z" fill="#8edc9f" ${S}/><path d="M32 30v8" ${S}/><path d="M16 38h32l-4 18H20z" fill="#f6b38f" ${S}/>${face(32,46,.7)}`,
+  bow:`<path d="M32 32C22 18 8 18 8 30s14 14 24 2zM32 32c10-14 24-14 24-2s-14 14-24 2z" fill="#ff9cc2" ${S}/><path d="M28 34l-8 18 6-3 3 6 3-19M36 34l8 18-6-3-3 6-3-19" fill="#ff9cc2" ${S}/><rect x="27" y="27" width="10" height="10" rx="4" fill="#ffc2d6" ${S}/>`,
+  letter:`<rect x="7" y="16" width="50" height="34" rx="6" fill="#fff" ${S}/><path d="M8 19l24 18 24-18" fill="none" ${S}/><path d="M32 46c-6-4-9-7-9-10 0-3 2-5 4.5-5 2 0 3.5 1 4.5 3 1-2 2.5-3 4.5-3 2.5 0 4.5 2 4.5 5 0 3-3 6-9 10z" fill="#ff7a93" ${S} stroke-width="1.6"/>`,
+  pencil:`<g transform="rotate(-40 32 32)"><rect x="12" y="25" width="34" height="14" rx="2" fill="#9fd3ff" ${S}/><rect x="6" y="25" width="8" height="14" rx="3" fill="#ffb3cf" ${S}/><path d="M46 25l12 7-12 7z" fill="#ffe4c8" ${S}/><path d="M54 30l4 2-4 2z" fill="${O}"/></g>`,
+  sparkle:`<path d="M24 6c2 12 6 16 18 18-12 2-16 6-18 18-2-12-6-16-18-18 12-2 16-6 18-18z" fill="#ffd86b" ${S}/><path d="M48 34c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9z" fill="#ffb3cf" ${S}/><circle cx="50" cy="14" r="3" fill="#b9a7ff"/>`,
+  check:`<circle cx="32" cy="32" r="24" fill="#b9ecd7" ${S}/><path d="M20 33l8 8 16-17" fill="none" stroke="${O}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`,
+  bell:`<path d="M32 8a4 4 0 014 4c9 2 13 10 13 18v10l5 6H10l5-6V30c0-8 4-16 13-18a4 4 0 014-4z" fill="#ffd86b" ${S}/><circle cx="32" cy="51" r="5" fill="#ffb84d" ${S}/>${face(32,34,.7)}`,
+  gift:`<rect x="10" y="26" width="44" height="30" rx="4" fill="#ff9cc2" ${S}/><rect x="7" y="18" width="50" height="10" rx="3" fill="#ffc2d6" ${S}/><path d="M32 18v38" stroke="#fff1a8" stroke-width="6"/><path d="M32 18c-4-10-16-10-14-3 1 3 8 3 14 3zM32 18c4-10 16-10 14-3-1 3-8 3-14 3z" fill="#fff1a8" ${S}/>${face(21,42,.6)}`,
+  chick:`<ellipse cx="32" cy="38" rx="21" ry="19" fill="#ffe27a" ${S}/><path d="M30 19c0-6 4-9 6-8-3 2-2 5 0 7" fill="#ffe27a" ${S}/><path d="M50 36c4 0 7 4 5 7-3 1-6 0-7-2" fill="#ffd34d" ${S}/><path d="M28 40l4 4 4-4z" fill="#ffa24d" ${S} stroke-width="1.6"/><circle cx="25" cy="34" r="2" fill="${O}"/><circle cx="39" cy="34" r="2" fill="${O}"/><ellipse cx="20" cy="40" rx="3" ry="1.8" fill="#ff8fb5" opacity=".55"/><ellipse cx="44" cy="40" rx="3" ry="1.8" fill="#ff8fb5" opacity=".55"/>`,
+  ghost:`<path d="M12 56V30a20 20 0 0140 0v26l-6-5-7 5-7-5-7 5-7-5z" fill="#fff" ${S}/>${face(32,32)}`,
+  petals:`${[[18,20,20],[44,16,-30],[40,44,60],[16,46,120]].map(([x,y,r])=>`<path d="M${x} ${y-9}c6 3 7 11 0 16-7-5-6-13 0-16z" fill="#ffc2d6" ${S} stroke-width="1.8" transform="rotate(${r} ${x} ${y})"/>`).join('')}<circle cx="31" cy="31" r="3" fill="#ffd86b"/>`,
+  donut:`<circle cx="32" cy="34" r="22" fill="#f2c58f" ${S}/><path d="M12 32c2-12 12-18 20-18s18 6 20 18c-4 4-8 2-10 6-3-3-7 0-10-2-3 3-7 0-10 2-2-4-6-2-10-6z" fill="#ff9cc2" ${S}/><circle cx="32" cy="34" r="6" fill="#fff" ${S}/>${[[20,26,'#9cc8ff'],[42,24,'#ffd86b'],[36,22,'#9be3b9'],[25,32,'#fff']].map(([x,y,c])=>`<rect x="${x}" y="${y}" width="5" height="2" rx="1" fill="${c}" transform="rotate(30 ${x} ${y})"/>`).join('')}`
+ };
+ const NAMES={strawberry:'Stroberi',cloud:'Awan',star:'Bintang',heart:'Hati',cat:'Kucing',bunny:'Kelinci',bear:'Beruang',flower:'Bunga',coffee:'Kopi',boba:'Boba',cake:'Kue',rainbow:'Pelangi',moon:'Bulan',sun:'Matahari',mushroom:'Jamur',plant:'Tanaman',bow:'Pita',letter:'Surat',pencil:'Pensil',sparkle:'Kilau',check:'Beres',bell:'Pengingat',gift:'Hadiah',chick:'Anak ayam',ghost:'Hantu imut',petals:'Kelopak',donut:'Donat'};
+ const LB=[['Penting!','#ff9cc2'],['Deadline','#ff8a8a'],['Meeting','#9cc8ff'],['Gajian ✓','#9be3b9'],['Libur!','#ffd86b'],['Yay!','#c9b3ff'],['Jangan lupa','#ffc2a8'],['Selesai ✓','#b9ecd7']];
+ const svg=(k,sz=64)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="${sz}" height="${sz}">${ST[k]}</svg>`;
+ const lsvg=([t,c],w=220,h=72)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><rect x="5" y="9" width="${w-10}" height="${h-18}" rx="${(h-18)/2}" fill="${c}" stroke="${O}" stroke-width="3"/><rect x="${w/2-26}" y="3" width="52" height="12" rx="2" fill="#fff" opacity=".75" transform="rotate(-4 ${w/2} 9)"/><text x="${w/2}" y="${h/2+9}" text-anchor="middle" font-family="'Arial Rounded MT Bold','Segoe UI',Arial,sans-serif" font-weight="700" font-size="26" fill="${O}">${t}</text></svg>`;
+ const toPng=(s,w,h)=>new Promise(ok=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);ok(c.toDataURL('image/png'))};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)});
+ window.cuteIcon=(k,cls='ico')=>svg(k).replace('<svg ',`<svg class="${cls}" aria-hidden="true" `);
+ /* icons on buttons and panels */
+ const setBtn=(id,k,label)=>{const b=document.getElementById(id);if(b)b.innerHTML=cuteIcon(k)+label};
+ setBtn('todayBtn','sun','Today');setBtn('exportBtn','cloud','Backup');setBtn('importBtn','letter','Restore');setBtn('settingsBtn','flower','Customize');setBtn('helpBtn','gift','Cara install');setBtn('installBtn','star','Install app');
+ const top=document.querySelector('.top-actions');const tb=document.createElement('button');tb.className='btn';tb.id='tplBtn';tb.innerHTML=cuteIcon('sparkle')+'Template';top.insertBefore(tb,document.getElementById('todayBtn'));
+ const bm=document.querySelector('.brand-mark');if(bm)bm.innerHTML=svg('strawberry',38);
+ [['.panel.weekly','bear'],['.panel.monthly','bow'],['.panel.notes','bunny']].forEach(([q,k])=>{const s=document.querySelector(q+' .panel-head>span');if(s)s.innerHTML=svg(k,34)});
+ ['addSticker','daySticker'].forEach(id=>{const b=document.getElementById(id);if(b)b.innerHTML=cuteIcon('heart')+'Stiker'});
+ const fb=document.getElementById('insertDaySticker');if(fb)fb.innerHTML=cuteIcon('flower')+'Bunga';
+ const hb=document.getElementById('insertHeart');if(hb)hb.innerHTML=cuteIcon('bow')+'Label';
+ /* stickers in calendar cells */
+ function decorate(){const first=new Date(view.getFullYear(),view.getMonth(),1),start=addDays(first,-((first.getDay()+6)%7));
+  [...document.querySelectorAll('#days .day')].forEach((el,i)=>{const d=data.days[keyDate(addDays(start,i))];if(!d||!d.note||d.note.indexOf('<img')<0)return;const srcs=[...new DOMParser().parseFromString(d.note,'text/html').images].slice(0,2).map(x=>x.getAttribute('src'));if(!srcs.length)return;const w=document.createElement('div');w.className='cstk';srcs.forEach(src=>{const im=document.createElement('img');im.src=src;im.alt='';if(/^data:image\/jpeg/.test(src))im.className='ph';w.append(im)});el.append(w)})}
+ const _rc=renderCalendar;window.renderCalendar=renderCalendar=function(){_rc();decorate()};
+ /* sticker drawer */
+ let target='note',lastNote=null,tab='char';
+ document.addEventListener('focusin',e=>{if(e.target.classList&&e.target.classList.contains('note-content'))lastNote=e.target});
+ function drawS(){const g=document.getElementById('sgrid');g.classList.toggle('lbl',tab==='label');
+  g.innerHTML=tab==='char'?Object.keys(ST).map(k=>`<button data-sk="${k}" title="${NAMES[k]}">${svg(k)}</button>`).join(''):LB.map((l,i)=>`<button data-sl="${i}" title="${l[0]}">${lsvg(l).replace('<svg ','<svg style="width:100%;height:100%" ')}</button>`).join('');
+  document.querySelectorAll('[data-st]').forEach(b=>b.classList.toggle('on',b.dataset.st===tab))}
+ function openS(t,startTab){target=t;tab=startTab||tab;document.getElementById('stkTarget').textContent=t==='day'?'Klik stiker untuk menempelkannya di catatan hari ini (juga muncul di kotak tanggal).':'Klik stiker untuk menempelkannya di sticky note.';drawS();document.getElementById('stkModal').classList.add('open')}
+ const closeS=()=>document.getElementById('stkModal').classList.remove('open');
+ async function put(html){
+  if(target==='day'){const n=document.getElementById('dayNote');n.innerHTML+=html;n.dispatchEvent(new Event('input'));renderCalendar()}
+  else if(lastNote&&lastNote.isConnected){lastNote.innerHTML+=html;lastNote.dispatchEvent(new Event('input'))}
+  else addNote(['pink','yellow','blue','mint','lav'][(data.notes[monthKey(view)]||[]).length%5],html)}
+ document.getElementById('sgrid').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;let png;
+  if(b.dataset.sk)png=await toPng(svg(b.dataset.sk,64),112,112);else{const l=LB[+b.dataset.sl];png=await toPng(lsvg(l),176,58)}
+  await put(`<img src="${png}">`);$('#saveStatus').textContent='Stiker ditempel ♡';closeS()});
+ document.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{tab=b.dataset.st;drawS()});
+ document.getElementById('closeStk').onclick=closeS;document.getElementById('stkModal').onclick=e=>{if(e.target.id==='stkModal')closeS()};
+ document.getElementById('addSticker').onclick=()=>openS('note','char');
+ document.getElementById('daySticker').onclick=()=>openS('day','char');
+ if(fb)fb.onclick=async()=>{target='day';await put(`<img src="${await toPng(svg('flower',64),112,112)}">`)};
+ if(hb)hb.onclick=()=>openS('day','label');
+ /* templates */
+ const uidT=()=>Math.random().toString(36).slice(2,10);
+ const LOOK=[
+  {n:'Sakura Dream',d:'Pink lembut, kaca sangat bening, tulisan rapi.',bg:'sakura',op:16,bl:32,f:'Patrick Hand',t:'rose',ic:['strawberry','flower','heart'],c:'linear-gradient(135deg,#ffe3ec,#ffb8d1,#f7d6ff)'},
+  {n:'Night Galaxy',d:'Langit malam ungu, tulisan putih bercahaya.',bg:'night',op:16,bl:32,f:'Gochi Hand',t:'lavender',ic:['moon','star','sparkle'],c:'linear-gradient(135deg,#2b2350,#6b4c9a,#e48bb8)'},
+  {n:'Minimal Glass',d:'Aurora pastel, kaca seimbang, huruf Kalam.',bg:'aurora',op:34,bl:24,f:'Kalam',t:'lavender',ic:['cloud','pencil','check'],c:'linear-gradient(135deg,#ffc8dd,#cdb8ff,#b9ecd7)'},
+  {n:'Butter Café',d:'Senja hangat, kaca lembut, huruf sambung Caveat.',bg:'dusk',op:55,bl:16,f:'Caveat',t:'butter',ic:['coffee','donut','cake'],c:'linear-gradient(135deg,#ffd1b8,#f6a6c8,#9d8bd8)'},
+  {n:'Mint Garden',d:'Segar kehijauan, huruf Handlee.',bg:'aurora',op:34,bl:24,f:'Handlee',t:'mint',ic:['plant','mushroom','sun'],c:'linear-gradient(135deg,#d9f6e8,#b9ecd7,#fff4c9)'},
+  {n:'Boba Pop',d:'Ceria dan bulat, huruf spidol Itim.',bg:'sakura',op:34,bl:24,f:'Itim',t:'rose',ic:['boba','bunny','chick'],c:'linear-gradient(135deg,#fff0f5,#ffd0e2,#e9dcff)'}];
+ const T=(a)=>a.map(x=>({id:uidT(),text:x,done:false}));
+ const FILL=[
+  {n:'Minggu kerja kantor',to:'To-do minggu ini',ic:'bear',d:'Rapat mingguan, laporan, follow up klien, beres-beres file.',run:()=>getList('weekly',keyDate(weekStart(selected))).push(...T(['Rapat mingguan tim','Kirim laporan mingguan','Follow up email klien','Rapikan file & folder kerja','Rencana minggu depan']))},
+  {n:'Target bulanan',to:'Monthly goals',ic:'star',d:'Tiga target utama dan evaluasi akhir bulan.',run:()=>getList('monthly',monthKey(view)).push(...T(['Target utama #1','Target utama #2','Target utama #3','Evaluasi akhir bulan']))},
+  {n:'Rutinitas harian',to:'Hari yang dipilih',ic:'sun',d:'Cek email pagi, 3 prioritas, minum air, catat progres.',run:()=>{getDay(keyDate(selected)).tasks.push(...T(['Cek email pagi','Pilih 3 tugas prioritas','Minum air 8 gelas','Istirahat sejenak','Catat progres hari ini']))}},
+  {n:'Self-care minggu ini',to:'To-do minggu ini',ic:'heart',d:'Tidur cukup, jalan kaki, me-time, kabari keluarga.',run:()=>getList('weekly',keyDate(weekStart(selected))).push(...T(['Tidur sebelum jam 11','Jalan kaki 20 menit','Me-time tanpa HP','Telepon keluarga']))},
+  {n:'Deadline proyek',to:'Monthly goals',ic:'pencil',d:'Bahan, draft, review, revisi, kirim final.',run:()=>getList('monthly',monthKey(view)).push(...T(['Kumpulkan bahan proyek','Draft pertama','Review dengan atasan','Revisi','Kirim versi final']))},
+  {n:'Keuangan bulanan',to:'Monthly goals',ic:'gift',d:'Gaji, tagihan, tabungan, dana darurat.',run:()=>getList('monthly',monthKey(view)).push(...T(['Catat gaji masuk','Bayar listrik & internet','Transfer ke tabungan','Sisihkan dana darurat','Cek pengeluaran bulan ini']))},
+  {n:'Catatan bulan baru',to:'Sticky note',ic:'letter',d:'Sticky note berisi pertanyaan untuk refleksi bulan ini.',run:()=>addNote('lav','<b>Bulan ini aku ingin…</b><br>• <br><b>Yang bikin aku senang:</b><br>• <br><b>Kebiasaan yang mau dicoba:</b><br>• ')}];
+ let tt='look';
+ function drawT(){const g=document.getElementById('tgrid');document.querySelectorAll('[data-tt]').forEach(b=>b.classList.toggle('on',b.dataset.tt===tt));
+  document.getElementById('tplHint').textContent=tt==='look'?'Klik untuk langsung mengganti latar, tingkat kaca, huruf, dan warna sekaligus. Wallpaper fotomu tidak terhapus.':'Klik untuk menambahkan to-do siap pakai. To-do yang sudah ada tidak dihapus.';
+  g.innerHTML=tt==='look'?LOOK.map((x,i)=>`<button class="tcard" data-li="${i}"><div class="sw" style="background:${x.c}">${x.ic.map(k=>svg(k,30)).join('')}</div><b>${x.n}</b><small>${x.d}</small></button>`).join(''):FILL.map((x,i)=>`<button class="tcard" data-fi="${i}"><div class="sw" style="background:rgba(255,255,255,.6)">${svg(x.ic,34)}</div><b>${x.n}</b><span class="to">→ ${x.to}</span><small>${x.d}</small></button>`).join('')}
+ document.getElementById('tgrid').addEventListener('click',e=>{const b=e.target.closest('.tcard');if(!b)return;
+  if(b.dataset.li){const x=LOOK[+b.dataset.li],g=data.settings.glass||(data.settings.glass={wb:0,wd:100,v:2});g.bg=x.bg;g.op=x.op;g.blur=x.bl;g.v=2;data.settings.font=x.f;data.settings.theme=x.t;save();if(window.__glassApply)window.__glassApply();applyTheme();$('#saveStatus').textContent='Gaya “'+x.n+'” dipakai ♡'}
+  else{const x=FILL[+b.dataset.fi];x.run();save();renderAll();$('#saveStatus').textContent='Template “'+x.n+'” ditambahkan ♡'}
+  document.getElementById('tplModal').classList.remove('open')});
+ document.querySelectorAll('[data-tt]').forEach(b=>b.onclick=()=>{tt=b.dataset.tt;drawT()});
+ tb.onclick=()=>{drawT();document.getElementById('tplModal').classList.add('open')};
+ document.getElementById('closeTpl').onclick=()=>document.getElementById('tplModal').classList.remove('open');
+ document.getElementById('tplModal').onclick=e=>{if(e.target.id==='tplModal')e.target.classList.remove('open')};
+ decorate();
+})();
+</script>
+
 </body></html>
