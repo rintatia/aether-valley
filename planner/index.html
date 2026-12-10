@@ -223,6 +223,27 @@ h1{color:#6f4f92!important;text-shadow:0 1px 0 rgba(255,255,255,.6)}
  .wco{display:flex;position:fixed;left:env(titlebar-area-x,0);top:env(titlebar-area-y,0);width:env(titlebar-area-width,100%);height:env(titlebar-area-height,33px);-webkit-app-region:drag;app-region:drag;align-items:center;gap:8px;padding-left:14px;font:700 13px Nunito,sans-serif;color:#4f4560;z-index:30;background:rgba(255,255,255,calc(var(--op) * .5));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
  .app{padding-top:calc(env(titlebar-area-height,33px) + 12px)!important}
 }
+/* ---- v0.6 very-glass layer ---- */
+.glass,.top,.monthbar,.calendar,.panel,.install-note{background:linear-gradient(135deg,rgba(255,255,255,calc(var(--op) + .14)),rgba(255,255,255,calc(var(--op) * .55)) 55%,rgba(255,255,255,calc(var(--op) * .8)))!important;border:1px solid rgba(255,255,255,.55)!important;box-shadow:0 22px 60px rgba(20,8,40,.25),inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.18),inset 1px 0 0 rgba(255,255,255,.35)!important}
+.day{background:linear-gradient(150deg,rgba(255,255,255,calc(var(--op) + .16)),rgba(255,255,255,calc(var(--op) * .6)) 60%)!important;border:1px solid rgba(255,255,255,.5)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 4px 14px rgba(20,8,40,.08)!important}
+.day:hover{background:linear-gradient(150deg,rgba(255,255,255,calc(var(--op) + .34)),rgba(255,255,255,calc(var(--op) + .1)))!important}
+.day.holiday{background:linear-gradient(150deg,rgba(255,214,228,calc(var(--op) + .2)),rgba(255,255,255,calc(var(--op) * .5)))!important}
+.day.leave{background:linear-gradient(150deg,rgba(255,238,190,calc(var(--op) + .2)),rgba(255,255,255,calc(var(--op) * .5)))!important}
+.day.today{background:linear-gradient(150deg,rgba(255,206,226,calc(var(--op) + .3)),rgba(255,255,255,calc(var(--op) + .05)))!important}
+.weekday{background-color:transparent;opacity:.92}
+.task-chip{background:rgba(255,255,255,calc(var(--op) + .1))!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.date-num,.month-title h2,h1,.panel h3{text-shadow:0 1px 2px rgba(255,255,255,.55)}
+.btn,.navbtn,.tool,.add-row,.today-pill,.footer,.legend{background:rgba(255,255,255,calc(var(--op) + .12))!important}
+body.lightink .date-num,body.lightink h1,body.lightink .month-title h2,body.lightink .panel h3,body.lightink .todo-text,body.lightink .task-chip,body.lightink .tagline,body.lightink .legend,body.lightink .panel-sub,body.lightink .footer,body.lightink .weekday,body.lightink .todo-row,body.lightink .more,body.lightink .add-day{color:#fff!important;text-shadow:0 1px 3px rgba(20,8,40,.55)!important}
+body.lightink .today .date-num{color:#ffd1e3!important}
+body.lightink .btn,body.lightink .navbtn,body.lightink .tool,body.lightink .add-row{color:#fff!important}
+body.lightink .weekday{background-color:rgba(255,255,255,.14)!important}
+body.lightink .holiday-name{background:rgba(255,255,255,.8)!important}
+body.lightink .task-chip.done span:last-child,body.lightink .todo-row.done .todo-text{color:rgba(255,255,255,.62)!important;text-shadow:none!important;text-decoration-color:#ffb3d1!important}
+body.lightink .task-chip{background:rgba(255,255,255,.16)!important;border-color:rgba(255,255,255,.35)!important}
+body.lightink .day.today{background:linear-gradient(150deg,rgba(255,120,175,.42),rgba(255,255,255,.12))!important}
+.glv{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.glv button.on{box-shadow:0 0 0 3px #ff7fb0!important}
 @media (max-width:620px){.grow{grid-template-columns:96px minmax(0,1fr) 40px}.monthbar .legend{justify-content:flex-start}}
 </style>
 </head>
@@ -333,6 +354,7 @@ h1{color:#6f4f92!important;text-shadow:0 1px 0 rgba(255,255,255,.6)}
   <label class="small-muted">Handwriting style</label><select id="fontChoice" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;margin:5px 0 14px"><option value="Patrick Hand">Patrick Hand — clear handwritten</option><option value="Caveat">Caveat — playful script</option><option value="Nunito">Nunito — clean rounded</option></select>
   <div class="gset">
    <h4>latar &amp; kaca ✧</h4>
+   <div class="glv" id="glv"><button class="btn" data-lv="soft">Kaca lembut</button><button class="btn" data-lv="glass">Kaca</button><button class="btn" data-lv="max">Sangat kaca ✧</button></div>
    <div class="gpre" id="gpre">
     <button data-bg="aurora" title="Aurora pastel" style="background:linear-gradient(135deg,#ffc8dd,#cdb8ff,#b9ecd7)"></button>
     <button data-bg="sakura" title="Sakura" style="background:linear-gradient(135deg,#ffe3ec,#ffb8d1,#f7d6ff)"></button>
@@ -342,7 +364,7 @@ h1{color:#6f4f92!important;text-shadow:0 1px 0 rgba(255,255,255,.6)}
    </div>
    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px"><button class="btn" id="wallPick">🖼 Pakai wallpaper-ku</button><button class="btn hidden" id="wallClear">Hapus foto</button><input type="file" id="wallFile" accept="image/*" class="hidden"></div>
    <p class="small-muted" style="margin:0 0 8px">Pilih gambar yang sama dengan wallpaper desktopmu supaya planner terlihat tembus pandang.</p>
-   <label class="grow">Kejernihan kaca <input type="range" id="gOp" min="15" max="90" step="1"><span id="gOpV"></span></label>
+   <label class="grow">Kejernihan kaca <input type="range" id="gOp" min="4" max="90" step="1"><span id="gOpV"></span></label>
    <label class="grow">Blur kaca <input type="range" id="gBlur" min="0" max="40" step="1"><span id="gBlurV"></span></label>
    <label class="grow">Blur latar <input type="range" id="gWb" min="0" max="20" step="1"><span id="gWbV"></span></label>
    <label class="grow">Terang latar <input type="range" id="gWd" min="50" max="120" step="1"><span id="gWdV"></span></label>
@@ -472,7 +494,8 @@ renderAll();
 <script>
 /* ---- Glass v0.5: wallpaper, presets & sliders ---- */
 (()=>{
- const st=()=>data.settings.glass||(data.settings.glass={bg:'aurora',op:56,blur:18,wb:0,wd:100});
+ const st=()=>{let g=data.settings.glass||(data.settings.glass={bg:'aurora',op:22,blur:28,wb:0,wd:100,v:2});if(g.v!==2){g.op=22;g.blur=28;g.v=2}return g};
+ const LV={soft:[55,16],glass:[34,24],max:[16,32]};let lum=1;
  const BG={aurora:null,
   sakura:'radial-gradient(40% 45% at 15% 20%,#ffd0e2 0,transparent 70%),radial-gradient(40% 45% at 85% 20%,#ffb3cf 0,transparent 70%),radial-gradient(50% 50% at 60% 90%,#f3d3ff 0,transparent 70%),linear-gradient(135deg,#fff0f5,#ffe1ec 50%,#f6e6ff)',
   dusk:'radial-gradient(45% 50% at 10% 15%,#ffd1b8 0,transparent 70%),radial-gradient(45% 50% at 90% 20%,#f6a6c8 0,transparent 70%),radial-gradient(55% 55% at 50% 95%,#9d8bd8 0,transparent 70%),linear-gradient(160deg,#ffe0cf,#f2b6cf 50%,#b6a5e6)',
@@ -482,21 +505,24 @@ renderAll();
  const idb=()=>new Promise((ok,no)=>{const r=indexedDB.open('littlePlannerWall',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
  const iget=async k=>{try{const db=await idb();return await new Promise(ok=>{const q=db.transaction('k').objectStore('k').get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)})}catch(e){return null}};
  const iset=async(k,v)=>{try{const db=await idb();await new Promise(ok=>{const t=db.transaction('k','readwrite');v==null?t.objectStore('k').delete(k):t.objectStore('k').put(v,k);t.oncomplete=ok;t.onerror=ok})}catch(e){}};
- function tint(src){const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=8;const x=c.getContext('2d');x.drawImage(im,0,0,8,8);const d=x.getImageData(0,0,8,2).data;let r=0,g=0,b=0,n=0;for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2];n++}const f=v=>Math.round(v/n).toString(16).padStart(2,'0');meta.content='#'+f(r)+f(g)+f(b)};im.src=src}
+ function tint(src){const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=8;const x=c.getContext('2d');x.drawImage(im,0,0,8,8);const d=x.getImageData(0,0,8,2).data;let r=0,g=0,b=0,n=0;for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2];n++}const f=v=>Math.round(v/n).toString(16).padStart(2,'0');meta.content='#'+f(r)+f(g)+f(b);const q=c.getContext('2d').getImageData(0,0,8,8).data;let L=0,m=0;for(let i=0;i<q.length;i+=4){L+=(.2126*q[i]+.7152*q[i+1]+.0722*q[i+2])/255;m++}lum=L/m;ink()};im.src=src}
+ function ink(){const g=st(),dark=(g.bg==='night')||(g.bg==='img'&&lum*(g.wd/100)<.42);document.body.classList.toggle('lightink',dark&&g.op<=40)}
  function apply(){const g=st(),R=document.documentElement.style;
   R.setProperty('--op',(g.op/100).toFixed(2));R.setProperty('--blur',g.blur+'px');R.setProperty('--wb',g.wb+'px');R.setProperty('--wd',(g.wd/100).toFixed(2));
   if(g.bg==='img'&&wallURL){wall.classList.add('img');wall.style.background='';wall.style.setProperty('--wimg',`url("${wallURL}")`);tint(wallURL)}
   else{wall.classList.remove('img');wall.style.background=BG[g.bg]||'';meta.content={sakura:'#ffe3ec',dusk:'#f6c3cf',night:'#2b2350'}[g.bg]||'#efe6f6'}
   document.querySelectorAll('#gpre [data-bg]').forEach(b=>b.classList.toggle('on',b.dataset.bg===g.bg));
+  document.querySelectorAll('#glv [data-lv]').forEach(b=>b.classList.toggle('on',LV[b.dataset.lv][0]===g.op&&LV[b.dataset.lv][1]===g.blur));if(g.bg!=='img')lum=1;ink();
   const mine=document.getElementById('bgMine');if(wallURL){mine.style.background=`url("${wallURL}") center/cover`;mine.textContent=''}else{mine.style.background='#fff';mine.textContent='foto'}
   document.getElementById('wallClear').classList.toggle('hidden',!wallURL);
   [['gOp','op','%'],['gBlur','blur','px'],['gWb','wb','px'],['gWd','wd','%']].forEach(([id,k,u])=>{document.getElementById(id).value=g[k];document.getElementById(id+'V').textContent=g[k]+u});
   const t=document.getElementById('wcoTitle');if(t&&data.settings.title)t.textContent=data.settings.title}
+ document.querySelectorAll('#glv [data-lv]').forEach(b=>b.onclick=()=>{const [o,bl]=LV[b.dataset.lv];st().op=o;st().blur=bl;apply();save()});
  document.querySelectorAll('#gpre [data-bg]').forEach(b=>b.onclick=()=>{if(b.dataset.bg==='img'&&!wallURL)return document.getElementById('wallFile').click();st().bg=b.dataset.bg;apply();save()});
  [['gOp','op'],['gBlur','blur'],['gWb','wb'],['gWd','wd']].forEach(([id,k])=>document.getElementById(id).oninput=e=>{st()[k]=+e.target.value;apply();save()});
  document.getElementById('wallPick').onclick=()=>document.getElementById('wallFile').click();
  document.getElementById('wallClear').onclick=async()=>{wallURL=null;await iset('wall',null);st().bg='aurora';apply();save()};
- document.getElementById('wallFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=async()=>{const k=Math.min(1,2400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);wallURL=c.toDataURL('image/jpeg',.86);await iset('wall',wallURL);st().bg='img';if(st().op>60)st().op=48;apply();save()};im.src=r.result};r.readAsDataURL(f)};
+ document.getElementById('wallFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=async()=>{const k=Math.min(1,2400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);wallURL=c.toDataURL('image/jpeg',.86);await iset('wall',wallURL);st().bg='img';apply();save()};im.src=r.result};r.readAsDataURL(f)};
  apply();iget('wall').then(u=>{if(u){wallURL=u;apply()}});
 })();
 </script>
