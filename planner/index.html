@@ -143,6 +143,15 @@ body{overflow-x:hidden}
  .day{min-height:82px}
 }
 </style>
+<style id="fonts-v07">
+.todo-text,.note-content,.task-chip,.task-chip span,.date-num,.editor,.modal-task input[type=text],.notes-grid .note-content{font-family:var(--hw,'Patrick Hand'),'Segoe Print','Comic Sans MS',cursive!important}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;max-height:290px;overflow:auto;padding:4px 2px 6px;margin:6px 0 14px}
+.fcard{border:1px solid rgba(255,255,255,.8);background:rgba(255,255,255,.7);border-radius:14px;padding:9px 10px 7px;text-align:left;cursor:pointer;min-height:70px;display:flex;flex-direction:column;justify-content:space-between;gap:4px}
+.fcard:hover{background:#fff}
+.fcard.on{box-shadow:0 0 0 3px #ff7fb0;background:#fff}
+.fcard b{font-weight:400;font-size:21px;line-height:1.15;color:#433a4f;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.fcard small{font:600 11px Nunito,sans-serif;color:#8a7f95}
+</style>
 <style id="glass-v05">
 /* ===== Glass v0.5 — frosted glass over your own wallpaper ===== */
 :root{--op:.56;--blur:18px;--wb:0px;--wd:1;--edge:rgba(255,255,255,.62);--shade:0 18px 48px rgba(28,12,44,.22)}
@@ -351,7 +360,7 @@ body.lightink .day.today{background:linear-gradient(150deg,rgba(255,120,175,.42)
    <button class="btn theme" data-theme="rose">🌸 Rose</button><button class="btn theme" data-theme="lavender">💜 Lavender</button><button class="btn theme" data-theme="mint">🍃 Mint</button><button class="btn theme" data-theme="butter">🍋 Butter</button>
   </div>
   <label class="small-muted">Planner title</label><input id="plannerName" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;margin:5px 0 14px" placeholder="little things planner">
-  <label class="small-muted">Handwriting style</label><select id="fontChoice" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;margin:5px 0 14px"><option value="Patrick Hand">Patrick Hand — clear handwritten</option><option value="Caveat">Caveat — playful script</option><option value="Nunito">Nunito — clean rounded</option></select>
+  <label class="small-muted">Handwriting style — klik salah satu untuk mencoba</label><div class="fgrid" id="fgrid"></div><select id="fontChoice" class="hidden" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;margin:5px 0 14px"><option value="Patrick Hand">Patrick Hand — clear handwritten</option><option value="Caveat">Caveat — playful script</option><option value="Nunito">Nunito — clean rounded</option></select>
   <div class="gset">
    <h4>latar &amp; kaca ✧</h4>
    <div class="glv" id="glv"><button class="btn" data-lv="soft">Kaca lembut</button><button class="btn" data-lv="glass">Kaca</button><button class="btn" data-lv="max">Sangat kaca ✧</button></div>
@@ -524,6 +533,26 @@ renderAll();
  document.getElementById('wallClear').onclick=async()=>{wallURL=null;await iset('wall',null);st().bg='aurora';apply();save()};
  document.getElementById('wallFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=async()=>{const k=Math.min(1,2400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);wallURL=c.toDataURL('image/jpeg',.86);await iset('wall',wallURL);st().bg='img';apply();save()};im.src=r.result};r.readAsDataURL(f)};
  apply();iget('wall').then(u=>{if(u){wallURL=u;apply()}});
+})();
+</script>
+<script>
+/* ---- v0.7: many handwriting fonts ---- */
+(()=>{
+ const F=['Patrick Hand','Caveat','Gochi Hand','Indie Flower','Shadows Into Light','Kalam','Handlee','Architects Daughter','Gloria Hallelujah','Coming Soon','Schoolbell','Short Stack','Neucha','Delius','Itim','Mali','Sriracha','Comic Neue','Klee One','Grape Nuts','Annie Use Your Telescope','Covered By Your Grace','Just Another Hand','Reenie Beanie','Nanum Pen Script','Sue Ellen Francisco','Amatic SC','Permanent Marker','Rock Salt','Dancing Script','Pacifico','Satisfy','Sacramento','Homemade Apple','La Belle Aurore','Kristi','Great Vibes','Nunito'];
+ const enc=f=>f.replace(/ /g,'+');
+ const loaded=new Set();
+ function loadFont(f){if(loaded.has(f))return;loaded.add(f);const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+enc(f)+'&display=swap';document.head.appendChild(l)}
+ const sample='Rapat jam 10 ✓';
+ const pv=document.createElement('link');pv.rel='stylesheet';pv.href='https://fonts.googleapis.com/css2?'+F.map(f=>'family='+enc(f)).join('&')+'&text='+encodeURIComponent(sample+'abcdefghijklmnopqrstuvwxyz')+'&display=swap';
+ let pvOn=false;
+ function setVar(){const f=data.settings.font||'Patrick Hand';loadFont(f);document.documentElement.style.setProperty('--hw',`'${f}'`)}
+ const sel=document.getElementById('fontChoice'),grid=document.getElementById('fgrid');
+ sel.innerHTML=F.map(f=>`<option value="${f}">${f}</option>`).join('');
+ function draw(){const cur=data.settings.font||'Patrick Hand';grid.innerHTML=F.map(f=>`<button type="button" class="fcard${f===cur?' on':''}" data-font="${f}"><b style="font-family:'${f}',cursive">${sample}</b><small>${f}</small></button>`).join('');sel.value=cur}
+ grid.addEventListener('click',e=>{const b=e.target.closest('[data-font]');if(!b)return;data.settings.font=b.dataset.font;sel.value=b.dataset.font;setVar();applyTheme();save();draw()});
+ document.getElementById('settingsBtn').addEventListener('click',()=>{if(!pvOn){document.head.appendChild(pv);pvOn=true}draw()});
+ const _apply=applyTheme;window.applyTheme=applyTheme=function(){_apply();setVar()};
+ setVar();
 })();
 </script>
 </body></html>
