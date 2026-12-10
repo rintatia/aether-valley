@@ -3,7 +3,7 @@
      kalau offline pakai salinan tersimpan.
    - File aplikasi lain: dari salinan tersimpan, diperbarui diam-diam di belakang.
    - Font Google: disimpan setelah kunjungan pertama, jadi tetap cantik saat offline. */
-const VERSION = 'v8';
+const VERSION = 'v10';
 const CACHE = 'little-things-' + VERSION;
 const FONT_CACHE = 'little-things-fonts';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
